@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (2026-12-05)
+
+### מה חדש
+- הפלאגין שומר עותק משלו של מפתח החיבור לטלוויזיה, בתוך תיקיית Homebridge. ככה המפתח נכלל בגיבוי של Homebridge, והפלאגין ממשיך לעבוד גם אם מסירים את homebridge-webos-tv.
+- הגדרה חדשה: **טקסט לפני שם כל מתג**. למשל LGTV יוצר "LGTV Netflix". שם שכבר מתחיל בטקסט הזה לא משתנה.
+
+### What's new
+- The plugin keeps its own copy of the TV pairing key inside the Homebridge folder, so it is included in Homebridge backups and keeps working even if homebridge-webos-tv is removed.
+- New option: **Text before every switch name**, for example LGTV gives "LGTV Netflix". Names that already start with it are left as they are.
+
 ## 1.0.0 (2026-12-05)
 
 ### מה חדש

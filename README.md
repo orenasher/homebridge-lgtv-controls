@@ -35,7 +35,7 @@
 3. בוחרים **הוסף אפליקציה** לכל אפליקציה וממלאים **שם** ו-**App ID**. ה-App ID של כל אפליקציה מופיע בלוג של homebridge-webos-tv, בשורה "App launched, current appId: …", כשפותחים אותה בטלוויזיה.
 4. מומלץ להריץ את הפלאגין כ-**Child Bridge**.
 5. שומרים ומפעילים מחדש את Homebridge.
-6. **חיבור לטלוויזיה:** אם homebridge-webos-tv כבר מחובר לאותה טלוויזיה, המפתח שלו נמצא ומשמש אוטומטית, וזה הכל. אחרת, מופיעה בטלוויזיה בקשת חיבור, ומאשרים אותה בשלט פעם אחת.
+6. **חיבור לטלוויזיה:** אם homebridge-webos-tv כבר מחובר לאותה טלוויזיה, המפתח שלו נמצא ומשמש אוטומטית, וזה הכל. הפלאגין שומר עותק של המפתח בתיקיית Homebridge, כך שהוא נכלל בגיבוי. אחרת, מופיעה בטלוויזיה בקשת חיבור, ומאשרים אותה בשלט פעם אחת.
 7. אם צריך, מוסיפים את ה-Child Bridge באפליקציית Home עם הקוד שמופיע ב-Homebridge UI.
 
 ### מעבר מ-appButtons של homebridge-webos-tv
@@ -46,6 +46,7 @@
 ### הגדרות נוספות
 | הגדרה | מה זה |
 |---|---|
+| טקסט לפני שם כל מתג | למשל `LGTV` יוצר "LGTV Netflix" |
 | כשמכבים מתג | **לא לעשות כלום** (ברירת מחדל, המתג חוזר למצב דלוק), **לחזור למסך הבית**, או **לכבות את הטלוויזיה** |
 | חיבור מאובטח | אוטומטי (ברירת מחדל). בטלוויזיות חדשות אפשר לבחור "תמיד" |
 | כתובת שידור ל-Wake-on-LAN | ברירת מחדל `255.255.255.255` |
@@ -80,7 +81,7 @@ It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-we
 3. Click **Add app** for each app and enter a **Name** and **App ID**. To find an app's App ID, open it on the TV and look in the homebridge-webos-tv log for "App launched, current appId: …".
 4. Running the plugin as a **Child Bridge** is recommended.
 5. Save and restart Homebridge.
-6. **Pairing:** if homebridge-webos-tv is already paired with the same TV, its key is found and reused automatically, and you're done. Otherwise the TV shows a connection request: accept it once with the remote.
+6. **Pairing:** if homebridge-webos-tv is already paired with the same TV, its key is found and reused automatically, and you're done. The plugin keeps a copy of the key in the Homebridge folder, so it is part of your Homebridge backup. Otherwise the TV shows a connection request: accept it once with the remote.
 7. If needed, add the Child Bridge in the Home app with the code shown in the Homebridge UI.
 
 ### Moving from homebridge-webos-tv appButtons
@@ -91,6 +92,7 @@ It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-we
 ### Options
 | Option | Meaning |
 |---|---|
+| Text before every switch name | For example `LGTV` gives "LGTV Netflix" |
 | When a switch is turned off | **Do nothing** (default, the switch returns to on), **Go to the TV home screen**, or **Turn the TV off** |
 | Secure connection | Automatic (default). Choose "Always" for newer TVs if needed |
 | Wake-on-LAN broadcast address | Default `255.255.255.255` |

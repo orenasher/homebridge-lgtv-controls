@@ -1,7 +1,7 @@
 {
   "name": "homebridge-lgtv-controls",
   "displayName": "LG TV Controls",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Stable Apple Home switches for the apps on your LG webOS TV. Each app is a regular switch, not part of a TV accessory, so your automations stay put.",
   "type": "module",
   "main": "index.js",

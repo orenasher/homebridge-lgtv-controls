@@ -38,6 +38,12 @@
               "placeholder": "A8:23:FE:5C:D9:26",
               "pattern": "^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$"
             },
+            "namePrefix": {
+              "title": "Text before every switch name / טקסט לפני שם כל מתג",
+              "type": "string",
+              "placeholder": "LGTV",
+              "description": "Example: LGTV → \"LGTV Netflix\""
+            },
             "offAction": {
               "title": "When a switch is turned off / כשמכבים מתג",
               "type": "string",
@@ -114,6 +120,7 @@
           "flex-flow": "row wrap",
           "items": ["tvs[].ip", "tvs[].mac"]
         },
+        "tvs[].namePrefix",
         "tvs[].offAction",
         {
           "key": "tvs[].apps",

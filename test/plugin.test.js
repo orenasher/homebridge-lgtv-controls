@@ -215,3 +215,51 @@ test('turns the TV on with Wake-on-LAN, then opens the app', async () => {
     await tv.stop().catch(() => {});
   }
 });
+
+test('keeps its own copy of the homebridge-webos-tv key', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { platform, storage } = setup({ tv, apps: APPS });
+  try {
+    await waitFor(() => platform.tvs[0].client.connected);
+    const own = path.join(storage, '.lgtvControls', 'keyFile_A823FE5CD926');
+    await waitFor(() => fs.existsSync(own));
+    assert.equal(fs.readFileSync(own, 'utf8'), 'KEY-OLD');
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+
+  // homebridge-webos-tv removed: still connects without asking to pair
+  const tv2 = new FakeTv();
+  await tv2.start();
+  const storage2 = fs.mkdtempSync(path.join(os.tmpdir(), 'hb-'));
+  fs.mkdirSync(path.join(storage2, '.lgtvControls'));
+  fs.writeFileSync(path.join(storage2, '.lgtvControls', 'keyFile_A823FE5CD926'), 'KEY-OLD');
+  const api2 = fakeApi(storage2);
+  const p2 = new LGTVControlsPlatform(fakeLog(), { tvs: [{ name: 'LG', ip: '127.0.0.1', mac: MAC, port: tv2.port, apps: APPS }] }, api2);
+  api2.emit('didFinishLaunching');
+  try {
+    await waitFor(() => p2.tvs[0].client.connected);
+    assert.deepEqual(tv2.registrations, ['KEY-OLD']);
+  } finally {
+    p2.tvs.forEach((t) => t.client.stop());
+    await tv2.stop();
+  }
+});
+
+test('namePrefix is added once to every switch name', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const apps = [{ name: 'Netflix', appId: 'netflix' }, { name: 'LGTV YouTube', appId: 'youtube.leanback.v4' }, { name: 'רשת 13', appId: 'reshet13' }];
+  const { api, platform } = setup({ tv, apps, extra: { namePrefix: 'LGTV' } });
+  try {
+    const acc = api.registered[0];
+    const names = acc.services.filter((s) => s.UUID === api.hap.Service.Switch.UUID)
+      .map((s) => s.getCharacteristic(api.hap.Characteristic.ConfiguredName).value);
+    assert.deepEqual(names, ['LGTV Netflix', 'LGTV YouTube', 'LGTV רשת 13']);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

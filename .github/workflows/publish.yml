@@ -35,7 +35,8 @@ jobs:
       - if: steps.check.outputs.skip != 'true'
         run: |
           if npm view homebridge-lgtv-controls name >/dev/null 2>&1; then
-            npm publish --provenance --access public --tag latest
+            # trusted publishing; if npm refuses, stage the version for approval on npmjs.com
+            npm publish --provenance --access public --tag latest || npm stage publish --access public
           else
             # first version of a new package: stage it, then approve it on npmjs.com
             npm stage publish --access public
