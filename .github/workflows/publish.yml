@@ -30,3 +30,6 @@ jobs:
           fi
       - if: steps.check.outputs.skip != 'true'
         run: npm publish --provenance --access public --tag latest
+        env:
+          # only needed for the very first version; after that npm trusted publishing is used
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
