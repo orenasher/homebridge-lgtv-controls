@@ -45,8 +45,8 @@ jobs:
             exit 0
           fi
           awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
-          if ! grep -q "מה חדש" notes.md; then
-            echo "::error::CHANGELOG.md has no 'מה חדש' section for $V - not publishing."
+          if ! grep -q "What's new" notes.md || ! grep -q "מה חדש" notes.md; then
+            echo "::error::CHANGELOG.md needs both 'What's new' and 'מה חדש' for $V - not publishing."
             exit 1
           fi
           gh release create "v$V" --title "v$V" --notes-file notes.md --latest

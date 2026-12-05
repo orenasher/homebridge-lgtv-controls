@@ -1,22 +1,26 @@
 # Changelog
 
-## 2.1.1 (2026-12-05)
+## 2.2.0 (2026-12-05)
+
+### What's new
+- The settings screen opens in **English** by default. A button at the top switches it to **Hebrew** (and back), and the choice is remembered.
+- Release notes and this changelog now list English first, then Hebrew.
+- The README guide is now English first, then Hebrew.
 
 ### מה חדש
-- תיקון: שגיאה אדומה (EPIPE) בלוג כשנסגר מסך ההגדרות של הפלאגין. השגיאה לא השפיעה על הטלוויזיות.
+- מסך ההגדרות נפתח ב**אנגלית** כברירת מחדל. כפתור למעלה מחליף ל**עברית** (ובחזרה), והבחירה נשמרת.
+- "מה חדש" בכל עדכון כתוב עכשיו קודם באנגלית ואחר כך בעברית.
+- המדריך ב-README כתוב עכשיו קודם באנגלית ואחר כך בעברית.
+
+## 2.1.1 (2026-12-05)
 
 ### What's new
 - Fix: a red error (EPIPE) in the log when the plugin settings screen closed. It did not affect the TVs.
 
-## 2.1.0 (2026-12-05)
-
 ### מה חדש
-- **מסך הגדרות חדש ונקי:** כל טלוויזיה בכרטיס משלה, ומסמנים במתג מה רוצים: אביזר טלוויזיה, עוצמת הקול, הודעות על המסך ומתגי אפליקציות.
-- **"בתוך אביזר הטלוויזיה" או קבוצה נפרדת:** מתג אחד לעוצמת הקול ולהודעות.
-- **שינוי שם במתג:** מסמנים "שינוי שם" ומופיע שדה לשם.
-- **חיפוש טלוויזיות אוטומטי:** כפתור "חיפוש טלוויזיות" מוצא טלוויזיות LG ברשת, כולל כתובת IP ו-MAC.
-- **מתגי אפליקציות בלי להקליד App ID:** כל האפליקציות שהטלוויזיה כבר הכירה מופיעות ברשימה, ומסמנים רק את מה שרוצים כמתג.
-- אזהרה כשמשנים משהו שאוטומציות קיימות משתמשות בו.
+- תיקון: שגיאה אדומה (EPIPE) בלוג כשנסגר מסך ההגדרות של הפלאגין. השגיאה לא השפיעה על הטלוויזיות.
+
+## 2.1.0 (2026-12-05)
 
 ### What's new
 - **New, clean settings screen:** each TV gets its own card, and you pick what you want with switches: TV accessory, volume, on-screen messages and app switches.
@@ -26,15 +30,15 @@
 - **App switches without typing App IDs:** every app the TV already reported is listed; just tick the ones you want as switches.
 - A warning when you change something existing automations use.
 
-## 2.0.0 (2026-12-05)
-
 ### מה חדש
-- **אביזר טלוויזיה:** הדלקה וכיבוי, שלט ב-iPhone ובחירת מקור.
-- **מקורות שנלמדים לבד:** כל האפליקציות והכניסות שמותקנות בטלוויזיה מופיעות כמקורות, ואפליקציה חדשה נוספת אוטומטית.
-- **עמעם "עוצמת הקול":** בהירות היא הווליום, כיבוי הוא השתקה. בתוך הטלוויזיה או כאביזר נפרד.
-- **הודעות על מסך הטלוויזיה:** מתג לכל הודעה. בתוך הטלוויזיה או כקבוצה נפרדת.
-- **מעבר מלא מ-homebridge-webos-tv בלי לבנות אוטומציות מחדש:** אותה זהות HomeKit, אותם שירותים ואותם מספרי מקורות. פקודת מעבר אחת מעבירה את כל הטלוויזיות.
-- מתגי האפליקציות נשארים בדיוק כמו שהיו. לשם הקבוצה יש עכשיו הגדרה משלה ("שם קבוצת מתגי האפליקציות").
+- **מסך הגדרות חדש ונקי:** כל טלוויזיה בכרטיס משלה, ומסמנים במתג מה רוצים: אביזר טלוויזיה, עוצמת הקול, הודעות על המסך ומתגי אפליקציות.
+- **"בתוך אביזר הטלוויזיה" או קבוצה נפרדת:** מתג אחד לעוצמת הקול ולהודעות.
+- **שינוי שם במתג:** מסמנים "שינוי שם" ומופיע שדה לשם.
+- **חיפוש טלוויזיות אוטומטי:** כפתור "חיפוש טלוויזיות" מוצא טלוויזיות LG ברשת, כולל כתובת IP ו-MAC.
+- **מתגי אפליקציות בלי להקליד App ID:** כל האפליקציות שהטלוויזיה כבר הכירה מופיעות ברשימה, ומסמנים רק את מה שרוצים כמתג.
+- אזהרה כשמשנים משהו שאוטומציות קיימות משתמשות בו.
+
+## 2.0.0 (2026-12-05)
 
 ### What's new
 - **TV accessory:** power, the iPhone remote and input selection.
@@ -44,34 +48,35 @@
 - **Full move from homebridge-webos-tv without rebuilding automations:** same HomeKit identity, same services and same input numbers. One migration command moves all TVs.
 - App switches stay exactly as they were. The group name now has its own option ("App switches group name").
 
-## 1.1.1 (2026-12-05)
-
 ### מה חדש
-- כל מה שב-1.1.0 (עותק של מפתח החיבור בגיבוי של Homebridge, וטקסט לפני שם כל מתג).
-- עדכונים מתפרסמים מעכשיו אוטומטית מ-GitHub (Trusted Publishing).
+- **אביזר טלוויזיה:** הדלקה וכיבוי, שלט ב-iPhone ובחירת מקור.
+- **מקורות שנלמדים לבד:** כל האפליקציות והכניסות שמותקנות בטלוויזיה מופיעות כמקורות, ואפליקציה חדשה נוספת אוטומטית.
+- **עמעם "עוצמת הקול":** בהירות היא הווליום, כיבוי הוא השתקה. בתוך הטלוויזיה או כאביזר נפרד.
+- **הודעות על מסך הטלוויזיה:** מתג לכל הודעה. בתוך הטלוויזיה או כקבוצה נפרדת.
+- **מעבר מלא מ-homebridge-webos-tv בלי לבנות אוטומציות מחדש:** אותה זהות HomeKit, אותם שירותים ואותם מספרי מקורות. פקודת מעבר אחת מעבירה את כל הטלוויזיות.
+- מתגי האפליקציות נשארים בדיוק כמו שהיו. לשם הקבוצה יש עכשיו הגדרה משלה ("שם קבוצת מתגי האפליקציות").
+
+## 1.1.1 (2026-12-05)
 
 ### What's new
 - Everything in 1.1.0 (own copy of the pairing key in the Homebridge backup, and text before every switch name).
 - Updates are now published automatically from GitHub (trusted publishing).
 
-## 1.1.0 (2026-12-05)
-
 ### מה חדש
-- הפלאגין שומר עותק משלו של מפתח החיבור לטלוויזיה, בתוך תיקיית Homebridge. ככה המפתח נכלל בגיבוי של Homebridge, והפלאגין ממשיך לעבוד גם אם מסירים את homebridge-webos-tv.
-- הגדרה חדשה: **טקסט לפני שם כל מתג**. למשל LGTV יוצר "LGTV Netflix". שם שכבר מתחיל בטקסט הזה לא משתנה.
+- כל מה שב-1.1.0 (עותק של מפתח החיבור בגיבוי של Homebridge, וטקסט לפני שם כל מתג).
+- עדכונים מתפרסמים מעכשיו אוטומטית מ-GitHub (Trusted Publishing).
+
+## 1.1.0 (2026-12-05)
 
 ### What's new
 - The plugin keeps its own copy of the TV pairing key inside the Homebridge folder, so it is included in Homebridge backups and keeps working even if homebridge-webos-tv is removed.
 - New option: **Text before every switch name**, for example LGTV gives "LGTV Netflix". Names that already start with it are left as they are.
 
-## 1.0.0 (2026-12-05)
-
 ### מה חדש
-- גרסה ראשונה: מתג לכל אפליקציה בטלוויזיית LG, כקבוצת מתגים רגילה ויציבה ב-Apple Home.
-- הדלקת מתג פותחת את האפליקציה, ומדליקה קודם את הטלוויזיה אם היא כבויה.
-- המתג של האפליקציה שפתוחה עכשיו דלוק, וכל השאר כבויים.
-- המפתח של homebridge-webos-tv משמש אוטומטית, כך שהטלוויזיה לא מבקשת אישור חיבור מחדש.
-- שמות עם סימנים לא חוקיים, כמו "+", מתוקנים אוטומטית (למשל "Disney+" הופך ל-"Disney Plus").
+- הפלאגין שומר עותק משלו של מפתח החיבור לטלוויזיה, בתוך תיקיית Homebridge. ככה המפתח נכלל בגיבוי של Homebridge, והפלאגין ממשיך לעבוד גם אם מסירים את homebridge-webos-tv.
+- הגדרה חדשה: **טקסט לפני שם כל מתג**. למשל LGTV יוצר "LGTV Netflix". שם שכבר מתחיל בטקסט הזה לא משתנה.
+
+## 1.0.0 (2026-12-05)
 
 ### What's new
 - First release: one switch per app on an LG TV, as a regular, stable switch group in Apple Home.
@@ -79,3 +84,10 @@
 - The switch of the app on screen is on, and all others are off.
 - The pairing key of homebridge-webos-tv is reused automatically, so the TV does not ask to pair again.
 - Names with invalid symbols such as "+" are fixed automatically ("Disney+" becomes "Disney Plus").
+
+### מה חדש
+- גרסה ראשונה: מתג לכל אפליקציה בטלוויזיית LG, כקבוצת מתגים רגילה ויציבה ב-Apple Home.
+- הדלקת מתג פותחת את האפליקציה, ומדליקה קודם את הטלוויזיה אם היא כבויה.
+- המתג של האפליקציה שפתוחה עכשיו דלוק, וכל השאר כבויים.
+- המפתח של homebridge-webos-tv משמש אוטומטית, כך שהטלוויזיה לא מבקשת אישור חיבור מחדש.
+- שמות עם סימנים לא חוקיים, כמו "+", מתוקנים אוטומטית (למשל "Disney+" הופך ל-"Disney Plus").

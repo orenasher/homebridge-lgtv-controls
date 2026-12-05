@@ -230,6 +230,25 @@
             }
           }
         }
+      },
+      "language": {
+        "title": "Settings screen language",
+        "type": "string",
+        "default": "en",
+        "oneOf": [
+          {
+            "title": "English",
+            "enum": [
+              "en"
+            ]
+          },
+          {
+            "title": "עברית",
+            "enum": [
+              "he"
+            ]
+          }
+        ]
       }
     }
   },

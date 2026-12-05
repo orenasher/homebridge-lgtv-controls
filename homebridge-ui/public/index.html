@@ -100,14 +100,14 @@
       newTv: 'New TV', count: (n) => `${n} apps`,
     },
   };
-  let lang = 'en';
-  try { lang = String(await homebridge.i18nCurrentLang()).startsWith('he') ? 'he' : 'en'; } catch (e) {}
-  const t = T[lang];
-  const app = document.getElementById('app');
-  app.dir = lang === 'he' ? 'rtl' : 'ltr';
-
   const cfgs = await homebridge.getPluginConfig();
   const cfg = cfgs[0] || { platform: 'LGTVControls', name: 'LG TV Controls', tvs: [] };
+  // English by default; the choice is kept in the plugin settings
+  let lang = cfg.language === 'he' ? 'he' : 'en';
+  let t = T[lang];
+  const app = document.getElementById('app');
+  const setLang = (l) => { lang = l; t = T[l]; app.dir = l === 'he' ? 'rtl' : 'ltr'; };
+  setLang(lang);
   cfg.tvs = cfg.tvs || [];
   const original = JSON.parse(JSON.stringify(cfg.tvs));
   const open = new Set(cfg.tvs.length === 1 ? [0] : []);
@@ -166,7 +166,7 @@
         if (tv.notificationsName !== undefined) h += `<div class="field"><input class="in-x" data-f="notificationsName" value="${esc(tv.notificationsName)}" placeholder="הודעות"></div>`;
       }
       (tv.notifications || []).forEach((m, j) => {
-        h += `<div class="msg"><input class="in-x" data-msg="${j}" value="${esc(m)}" placeholder="${t.msgPh}"><button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
+        h += `<div class="msg"><input class="in-x" dir="auto" data-msg="${j}" value="${esc(m)}" placeholder="${t.msgPh}"><button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
       });
       h += `<button class="btn-x small" data-act="addMsg">＋ ${t.addMsg}</button></div>`;
     }
@@ -223,7 +223,8 @@
   function render() {
     let h = `<div class="top"><h4>${t.title}</h4>
       <button class="btn-x primary" data-act="find" ${found === 'busy' ? 'disabled' : ''}>🔍 ${found === 'busy' ? t.searching : t.find}</button>
-      <button class="btn-x" data-act="addManual">＋ ${t.addManual}</button></div>`;
+      <button class="btn-x" data-act="addManual">＋ ${t.addManual}</button>
+      <button class="btn-x small" data-act="lang" title="Language / שפה">${lang === 'he' ? 'English' : 'עברית'}</button></div>`;
     if (Array.isArray(found)) {
       const fresh = found.filter((f) => !cfg.tvs.some((tv) => tv.ip === f.ip || (f.mac && macKey(tv.mac) === macKey(f.mac))));
       h += `<div class="found"><b>${t.found}</b>`;
@@ -283,6 +284,10 @@
       case 'delMsg':
         tv.notifications.splice(Number(el.dataset.j), 1); save(); render(); break;
       case 'loadApps': loadApps(tv, true); break;
+      case 'lang':
+        setLang(lang === 'he' ? 'en' : 'he');
+        if (lang === 'he') cfg.language = 'he'; else delete cfg.language;
+        save(); render(); break;
       case 'removeTv':
         if (confirm(t.removeQ)) { cfg.tvs.splice(i, 1); open.clear(); save(); render(); }
         break;
