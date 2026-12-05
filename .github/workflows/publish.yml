@@ -32,18 +32,9 @@ jobs:
             echo "Version $V already published - nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.check.outputs.skip != 'true'
-        run: |
-          if npm view homebridge-lgtv-controls name >/dev/null 2>&1; then
-            # trusted publishing; if npm refuses, stage the version for approval on npmjs.com
-            npm publish --provenance --access public --tag latest || npm stage publish --access public
-          else
-            # first version of a new package: stage it, then approve it on npmjs.com
-            npm stage publish --access public
-          fi
-
       # "What's new" for every version: a GitHub release with this version's
-      # CHANGELOG section (Homebridge UI shows it as the release notes)
+      # CHANGELOG section (Homebridge UI shows it as the release notes).
+      # Created before npm, so the notes are there when the update appears.
       - name: Create the GitHub release with what's new
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,4 +45,18 @@ jobs:
             exit 0
           fi
           awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
+          if ! grep -q "מה חדש" notes.md; then
+            echo "::error::CHANGELOG.md has no 'מה חדש' section for $V - not publishing."
+            exit 1
+          fi
           gh release create "v$V" --title "v$V" --notes-file notes.md --latest
+
+      - if: steps.check.outputs.skip != 'true'
+        run: |
+          if npm view homebridge-lgtv-controls name >/dev/null 2>&1; then
+            # trusted publishing; if npm refuses, stage the version for approval on npmjs.com
+            npm publish --provenance --access public --tag latest || npm stage publish --access public
+          else
+            # first version of a new package: stage it, then approve it on npmjs.com
+            npm stage publish --access public
+          fi
