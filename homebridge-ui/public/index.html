@@ -1,0 +1,353 @@
+<style>
+  :root { --acc: #f5a623; --ok: #34c759; --line: rgba(127,127,127,.25); --muted: rgba(127,127,127,.95); --card: rgba(127,127,127,.08); }
+  #app { font-size: 15px; line-height: 1.45; }
+  #app[dir="rtl"] { text-align: right; }
+  .top { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .top h4 { margin: 0; flex: 1 1 auto; font-weight: 600; }
+  .btn-x { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 10px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+  .btn-x.primary { background: var(--acc); border-color: var(--acc); color: #111; font-weight: 600; }
+  .btn-x.small { padding: 4px 10px; font-size: 13px; }
+  .btn-x.danger { color: #ff453a; border-color: rgba(255,69,58,.5); }
+  .btn-x:disabled { opacity: .5; }
+  .card-x { border: 1px solid var(--line); background: var(--card); border-radius: 16px; margin-bottom: 14px; overflow: hidden; }
+  .card-h { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; }
+  .card-h .tv-ico { font-size: 22px; }
+  .card-h .t { flex: 1; min-width: 0; }
+  .card-h .t b { display: block; font-size: 16px; }
+  .card-h .t small { color: var(--muted); }
+  .chev { transition: transform .2s; color: var(--muted); }
+  .open .chev { transform: rotate(90deg); }
+  [dir="rtl"] .chev { transform: scaleX(-1); }
+  [dir="rtl"] .open .chev { transform: rotate(90deg); }
+  .card-b { display: none; padding: 0 16px 10px; }
+  .open .card-b { display: block; }
+  .row-x { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .row-x .lbl { flex: 1; min-width: 0; }
+  .row-x .lbl small { display: block; color: var(--muted); font-size: 12.5px; }
+  .sub { margin-inline-start: 8px; padding-inline-start: 14px; border-inline-start: 2px solid var(--line); }
+  .sub .row-x { padding: 8px 0; font-size: 14px; }
+  #app, .in-x { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  .sw { position: relative; width: 50px; height: 30px; flex: 0 0 50px; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw span { position: absolute; inset: 0; background: rgba(127,127,127,.45); border-radius: 30px; transition: .2s; cursor: pointer; }
+  .sw span:before { content: ""; position: absolute; width: 26px; height: 26px; top: 2px; left: 2px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .sw input:checked + span { background: var(--ok); }
+  .sw input:checked + span:before { transform: translateX(20px); }
+  .in-x { width: 100%; border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+  select.in-x option { color: #000; }
+  .field { padding: 6px 0 10px; }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .sec { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 16px 0 2px; }
+  .note { font-size: 12.5px; color: #ff9f0a; padding: 0 0 8px; }
+  .apps { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin: 6px 0 10px; }
+  .app { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--line); }
+  .app:first-child { border-top: 0; }
+  .app input[type=text] { flex: 1; }
+  .app .id { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); display: block; direction: ltr; text-align: start; }
+  .app .nm { flex: 1; min-width: 0; }
+  .msg { display: flex; gap: 8px; margin: 6px 0; }
+  .found { border: 1px dashed var(--acc); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+  .found .f { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .found .f div { flex: 1; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .ltr { direction: ltr; unicode-bidi: plaintext; }
+  details summary { cursor: pointer; color: var(--muted); padding: 10px 0; }
+</style>
+
+<div id="app"></div>
+
+<script>
+(async () => {
+  const T = {
+    he: {
+      title: 'הטלוויזיות שלך', find: 'חיפוש טלוויזיות', searching: 'מחפש…', addManual: 'הוספה ידנית',
+      found: 'נמצאו ברשת', noneFound: 'לא נמצאו טלוויזיות חדשות. טלוויזיה כבויה לא תמיד עונה, אפשר להדליק ולחפש שוב.',
+      add: 'הוסף', tvAcc: 'אביזר טלוויזיה', tvAccHint: 'הדלקה, שלט, ומקורות שנלמדים לבד מכל האפליקציות בטלוויזיה',
+      volume: 'עוצמת הקול', volumeHint: 'עמעם: בהירות = ווליום, כיבוי = השתקה',
+      inside: 'בתוך אביזר הטלוויזיה', insideOff: 'כבוי = קבוצה נפרדת',
+      rename: 'שינוי שם', notes: 'הודעות על המסך', notesHint: 'מתג לכל הודעה שמופיעה על הטלוויזיה',
+      addMsg: 'הוסף הודעה', msgPh: 'למשל: האוכל מוכן',
+      apps: 'מתגי אפליקציות', appsHint: 'קבוצת מתגים נפרדת, מתג לכל אפליקציה',
+      loadApps: 'רענון רשימת האפליקציות', loading: 'טוען…',
+      appsEmpty: 'הרשימה תתמלא לבד אחרי שהטלוויזיה תידלק פעם אחת עם הפלאגין.', appsOff: 'הטלוויזיה כבויה. מוצגות האפליקציות שכבר נבחרו.',
+      prefix: 'טקסט לפני שם כל מתג', offAction: 'כשמכבים מתג',
+      offNone: 'לא לעשות כלום', offHome: 'לחזור למסך הבית', offOff: 'לכבות את הטלוויזיה',
+      details: 'פרטי הטלוויזיה', name: 'שם', ip: 'כתובת IP', mac: 'כתובת MAC', advanced: 'מתקדם',
+      ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
+      inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
+      removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
+      selected: 'נבחרו', saveHint: 'בסיום לוחצים "שמור" למטה ומפעילים מחדש את Homebridge.',
+      newTv: 'טלוויזיה חדשה', count: (n) => `${n} אפליקציות`,
+    },
+    en: {
+      title: 'Your TVs', find: 'Find TVs', searching: 'Searching…', addManual: 'Add manually',
+      found: 'Found on your network', noneFound: 'No new TVs found. A TV that is off may not answer; turn it on and search again.',
+      add: 'Add', tvAcc: 'TV accessory', tvAccHint: 'Power, remote, and inputs learned automatically from every app on the TV',
+      volume: 'Volume', volumeHint: 'Dimmer: brightness = volume, off = mute',
+      inside: 'Inside the TV accessory', insideOff: 'Off = its own group',
+      rename: 'Rename', notes: 'On-screen messages', notesHint: 'One switch per message shown on the TV',
+      addMsg: 'Add message', msgPh: 'e.g. Dinner is ready',
+      apps: 'App switches', appsHint: 'A separate switch group, one switch per app',
+      loadApps: 'Refresh app list', loading: 'Loading…',
+      appsEmpty: 'The list fills in by itself once the TV has been on with the plugin running.', appsOff: 'The TV is off. Showing the apps already chosen.',
+      prefix: 'Text before every switch name', offAction: 'When a switch is turned off',
+      offNone: 'Do nothing', offHome: 'Go to the home screen', offOff: 'Turn the TV off',
+      details: 'TV details', name: 'Name', ip: 'IP address', mac: 'MAC address', advanced: 'Advanced',
+      ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
+      inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
+      removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
+      selected: 'selected', saveHint: 'When done, tap "Save" below and restart Homebridge.',
+      newTv: 'New TV', count: (n) => `${n} apps`,
+    },
+  };
+  let lang = 'en';
+  try { lang = String(await homebridge.i18nCurrentLang()).startsWith('he') ? 'he' : 'en'; } catch (e) {}
+  const t = T[lang];
+  const app = document.getElementById('app');
+  app.dir = lang === 'he' ? 'rtl' : 'ltr';
+
+  const cfgs = await homebridge.getPluginConfig();
+  const cfg = cfgs[0] || { platform: 'LGTVControls', name: 'LG TV Controls', tvs: [] };
+  cfg.tvs = cfg.tvs || [];
+  const original = JSON.parse(JSON.stringify(cfg.tvs));
+  const open = new Set(cfg.tvs.length === 1 ? [0] : []);
+  const appsCache = {};
+  let found = null;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const macKey = (m) => String(m || '').replace(/[^0-9a-f]/gi, '').toUpperCase();
+  const orig = (tv) => original.find((o) => macKey(o.mac) === macKey(tv.mac)) || {};
+
+  let saveTimer;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => homebridge.updatePluginConfig([cfg]), 150);
+  }
+
+  const sw = (id, on) => `<label class="sw"><input type="checkbox" data-k="${id}" ${on ? 'checked' : ''}><span></span></label>`;
+  const row = (title, hint, id, on) => `<div class="row-x"><div class="lbl">${title}${hint ? `<small>${hint}</small>` : ''}</div>${sw(id, on)}</div>`;
+
+  function tvCard(tv, i) {
+    const o = orig(tv);
+    const volOn = tv.volume === 'inside' || tv.volume === 'separate';
+    const notesOn = tv.notificationsMode !== 'none' && (tv.notifications || []).length > 0;
+    const appsOn = tv.appsEnabled !== false && ((tv.apps || []).length > 0 || !!tv._appsOn);
+    const lost = (wasOn, isOn) => (wasOn && !isOn ? `<div class="note sub">${t.moveNote}</div>` : '');
+    const moved = (key, now) => o[key] && o[key] !== now && o[key] !== 'none';
+    let h = `<div class="card-x ${open.has(i) ? 'open' : ''}" data-i="${i}">
+      <div class="card-h" data-act="toggle"><span class="tv-ico">📺</span>
+        <div class="t"><b>${esc(tv.name || t.newTv)}</b><small class="ltr">${esc(tv.ip || '')}</small></div><span class="chev">›</span></div>
+      <div class="card-b">`;
+
+    // TV accessory
+    h += row(`📺 ${t.tvAcc}`, t.tvAccHint, 'tvAccessory', !!tv.tvAccessory);
+    h += lost(o.tvAccessory, tv.tvAccessory);
+
+    // volume
+    h += row(`🔊 ${t.volume}`, t.volumeHint, 'volOn', volOn);
+    h += lost(o.volume && o.volume !== 'none', volOn);
+    if (volOn) {
+      h += `<div class="sub">` + row(t.inside, t.insideOff, 'volInside', tv.volume === 'inside');
+      if (moved('volume', tv.volume)) h += `<div class="note">${t.moveNote}</div>`;
+      h += row(t.rename, '', 'volRename', tv.volumeName !== undefined);
+      if (tv.volumeName !== undefined) h += `<div class="field"><input class="in-x" data-f="volumeName" value="${esc(tv.volumeName)}" placeholder="עוצמת הקול"></div>`;
+      h += `</div>`;
+    }
+
+    // notifications
+    h += row(`💬 ${t.notes}`, t.notesHint, 'notesOn', notesOn);
+    h += lost(o.notificationsMode !== 'none' && (o.notifications || []).length, notesOn);
+    if (notesOn) {
+      const mode = tv.notificationsMode || 'separate';
+      h += `<div class="sub">` + row(t.inside, t.insideOff, 'notesInside', mode === 'inside');
+      if (moved('notificationsMode', mode)) h += `<div class="note">${t.moveNote}</div>`;
+      if (mode !== 'inside') {
+        h += row(t.rename, '', 'notesRename', tv.notificationsName !== undefined);
+        if (tv.notificationsName !== undefined) h += `<div class="field"><input class="in-x" data-f="notificationsName" value="${esc(tv.notificationsName)}" placeholder="הודעות"></div>`;
+      }
+      (tv.notifications || []).forEach((m, j) => {
+        h += `<div class="msg"><input class="in-x" data-msg="${j}" value="${esc(m)}" placeholder="${t.msgPh}"><button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
+      });
+      h += `<button class="btn-x small" data-act="addMsg">＋ ${t.addMsg}</button></div>`;
+    }
+
+    // app switches
+    h += row(`🔘 ${t.apps}`, t.appsHint, 'appsOn', appsOn);
+    h += lost(o.appsEnabled !== false && (o.apps || []).length, appsOn);
+    if (appsOn) {
+      h += `<div class="sub">` + row(t.rename, '', 'appsRename', tv.appsName !== undefined);
+      if (tv.appsName !== undefined) h += `<div class="field"><input class="in-x" data-f="appsName" value="${esc(tv.appsName)}" placeholder="LG Salon App"></div>`;
+      h += `<div class="field"><label>${t.prefix}</label><input class="in-x ltr" data-f="namePrefix" value="${esc(tv.namePrefix || '')}" placeholder="LGTV"></div>`;
+      h += `<div class="field"><label>${t.offAction}</label><select class="in-x" data-f="offAction">
+          <option value="none" ${(tv.offAction || 'none') === 'none' ? 'selected' : ''}>${t.offNone}</option>
+          <option value="home" ${tv.offAction === 'home' ? 'selected' : ''}>${t.offHome}</option>
+          <option value="off" ${tv.offAction === 'off' ? 'selected' : ''}>${t.offOff}</option></select></div>`;
+      const c = appsCache[macKey(tv.mac) || tv.ip];
+      const chosen = new Map((tv.apps || []).map((a) => [a.appId, a]));
+      const list = [...(c?.apps || [])];
+      for (const a of tv.apps || []) if (!list.some((x) => x.appId === a.appId)) list.push({ appId: a.appId, name: a.name });
+      list.sort((a, b) => (chosen.has(b.appId) - chosen.has(a.appId)) || String(a.name).localeCompare(String(b.name)));
+      h += `<div class="muted">${t.count(chosen.size)} ${t.selected}${c?.loading ? ' · ' + t.loading : ''}</div>`;
+      if (!list.length) h += `<div class="muted" style="padding:8px 0">${c?.reason === 'off' ? t.appsOff : t.appsEmpty}</div>`;
+      else {
+        h += `<div class="apps">`;
+        for (const a of list) {
+          const sel = chosen.get(a.appId);
+          h += `<div class="app">${sw('app:' + a.appId, !!sel)}<div class="nm">${sel
+            ? `<input class="in-x" dir="auto" data-appname="${esc(a.appId)}" value="${esc(sel.name)}">`
+            : `<span dir="auto">${esc(a.name)}</span>`}<span class="id">${esc(a.appId)}</span></div></div>`;
+        }
+        h += `</div>`;
+      }
+      h += `<button class="btn-x small" data-act="loadApps">↻ ${t.loadApps}</button></div>`;
+    }
+
+    // details
+    h += `<details><summary>⚙️ ${t.details}</summary>
+      <div class="field"><label>${t.name}</label><input class="in-x" data-f="name" value="${esc(tv.name)}"></div>
+      <div class="field"><label>${t.ip}</label><input class="in-x ltr" data-f="ip" value="${esc(tv.ip)}" inputmode="decimal"></div>
+      <div class="field"><label>${t.mac}</label><input class="in-x ltr" data-f="mac" value="${esc(tv.mac)}"></div>
+      <div class="sec">${t.advanced}</div>
+      <div class="field"><label>${t.ssl}</label><select class="in-x" data-f="ssl">
+        <option value="auto" ${(tv.ssl || 'auto') === 'auto' ? 'selected' : ''}>${t.auto}</option>
+        <option value="true" ${tv.ssl === 'true' ? 'selected' : ''}>${t.always}</option>
+        <option value="false" ${tv.ssl === 'false' ? 'selected' : ''}>${t.never}</option></select></div>
+      <div class="field"><label>${t.wake}</label><input class="in-x" type="number" min="5" max="120" data-n="wakeTimeout" value="${esc(tv.wakeTimeout ?? 30)}"></div>
+      <div class="field"><label>${t.inputs}</label><input class="in-x" type="number" min="1" max="100" data-n="inputsLimit" value="${esc(tv.inputsLimit ?? 45)}"></div>
+      <div class="field"><label>${t.keyFile}</label><input class="in-x ltr" data-f="keyFile" value="${esc(tv.keyFile || '')}"></div>
+      <button class="btn-x small danger" data-act="removeTv">🗑 ${t.remove}</button>
+    </details>`;
+    return h + `</div></div>`;
+  }
+
+  function render() {
+    let h = `<div class="top"><h4>${t.title}</h4>
+      <button class="btn-x primary" data-act="find" ${found === 'busy' ? 'disabled' : ''}>🔍 ${found === 'busy' ? t.searching : t.find}</button>
+      <button class="btn-x" data-act="addManual">＋ ${t.addManual}</button></div>`;
+    if (Array.isArray(found)) {
+      const fresh = found.filter((f) => !cfg.tvs.some((tv) => tv.ip === f.ip || (f.mac && macKey(tv.mac) === macKey(f.mac))));
+      h += `<div class="found"><b>${t.found}</b>`;
+      if (!fresh.length) h += `<div class="muted">${t.noneFound}</div>`;
+      fresh.forEach((f) => {
+        h += `<div class="f"><div>📺 ${esc(f.name)}<div class="muted ltr">${esc(f.ip)} ${esc(f.mac)}</div></div>
+          <button class="btn-x small primary" data-act="addFound" data-ip="${esc(f.ip)}">${t.add}</button></div>`;
+      });
+      h += `</div>`;
+    }
+    cfg.tvs.forEach((tv, i) => { h += tvCard(tv, i); });
+    h += `<div class="muted">${t.saveHint}</div>`;
+    app.innerHTML = h;
+  }
+
+  async function loadApps(tv, force) {
+    const k = macKey(tv.mac) || tv.ip;
+    if (!force && appsCache[k] && !appsCache[k].loading) return;
+    appsCache[k] = { ...(appsCache[k] || {}), loading: true };
+    render();
+    try {
+      const r = await homebridge.request('/apps', { ip: tv.ip, mac: tv.mac, keyFile: tv.keyFile });
+      appsCache[k] = { apps: r.apps || [], reason: r.reason };
+    } catch (e) {
+      appsCache[k] = { apps: [], reason: 'error' };
+    }
+    render();
+  }
+
+  app.addEventListener('click', async (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const card = el.closest('[data-i]');
+    const i = card ? Number(card.dataset.i) : -1;
+    const tv = cfg.tvs[i];
+    switch (el.dataset.act) {
+      case 'toggle':
+        open.has(i) ? open.delete(i) : open.add(i);
+        render();
+        if (open.has(i) && tv.appsEnabled !== false && (tv.apps || []).length) loadApps(tv);
+        break;
+      case 'find':
+        found = 'busy'; render();
+        try { found = await homebridge.request('/discover'); } catch (err) { found = []; }
+        render(); break;
+      case 'addFound': {
+        const f = found.find((x) => x.ip === el.dataset.ip);
+        cfg.tvs.push({ name: f.name || 'LG TV', ip: f.ip, mac: f.mac, tvAccessory: true, volume: 'separate' });
+        open.add(cfg.tvs.length - 1); save(); render(); break;
+      }
+      case 'addManual':
+        cfg.tvs.push({ name: 'LG TV', ip: '', mac: '', tvAccessory: true, volume: 'separate' });
+        open.add(cfg.tvs.length - 1); save(); render(); break;
+      case 'addMsg':
+        tv.notifications = [...(tv.notifications || []), '']; save(); render();
+        app.querySelector(`[data-i="${i}"] [data-msg="${tv.notifications.length - 1}"]`)?.focus(); break;
+      case 'delMsg':
+        tv.notifications.splice(Number(el.dataset.j), 1); save(); render(); break;
+      case 'loadApps': loadApps(tv, true); break;
+      case 'removeTv':
+        if (confirm(t.removeQ)) { cfg.tvs.splice(i, 1); open.clear(); save(); render(); }
+        break;
+    }
+  });
+
+  app.addEventListener('change', (e) => {
+    const el = e.target;
+    const card = el.closest('[data-i]');
+    if (!card) return;
+    const tv = cfg.tvs[Number(card.dataset.i)];
+    const k = el.dataset.k;
+    if (k) {
+      const on = el.checked;
+      if (k === 'tvAccessory') tv.tvAccessory = on;
+      else if (k === 'volOn') tv.volume = on ? (orig(tv).volume && orig(tv).volume !== 'none' ? orig(tv).volume : 'separate') : 'none';
+      else if (k === 'volInside') tv.volume = on ? 'inside' : 'separate';
+      else if (k === 'volRename') { if (on) tv.volumeName = 'עוצמת הקול'; else delete tv.volumeName; }
+      else if (k === 'notesOn') {
+        tv.notificationsMode = on ? (orig(tv).notificationsMode && orig(tv).notificationsMode !== 'none' ? orig(tv).notificationsMode : 'separate') : 'none';
+        if (on && !(tv.notifications || []).length) tv.notifications = [''];
+      }
+      else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : 'separate';
+      else if (k === 'notesRename') { if (on) tv.notificationsName = 'הודעות'; else delete tv.notificationsName; }
+      else if (k === 'appsOn') { tv.appsEnabled = on; tv._appsOn = on; if (on) loadApps(tv); }
+      else if (k === 'appsRename') { if (on) tv.appsName = tv.appsName || `${tv.name} Apps`; else delete tv.appsName; }
+      else if (k.startsWith('app:')) {
+        const appId = k.slice(4);
+        tv.apps = tv.apps || [];
+        if (on) {
+          const c = appsCache[macKey(tv.mac) || tv.ip]?.apps?.find((a) => a.appId === appId);
+          tv.apps.push({ name: c?.name || appId, appId });
+        } else {
+          tv.apps = tv.apps.filter((a) => a.appId !== appId);
+        }
+      }
+      save(); render(); return;
+    }
+    if (el.dataset.f) {
+      const v = el.value.trim();
+      if (v || el.dataset.f === 'name') tv[el.dataset.f] = v; else delete tv[el.dataset.f];
+    } else if (el.dataset.n) {
+      const v = Number(el.value); if (Number.isFinite(v) && v > 0) tv[el.dataset.n] = v;
+    } else if (el.dataset.msg !== undefined) {
+      tv.notifications[Number(el.dataset.msg)] = el.value;
+    } else if (el.dataset.appname) {
+      const a = (tv.apps || []).find((x) => x.appId === el.dataset.appname); if (a) a.name = el.value.trim() || a.appId;
+    } else return;
+    save();
+    if (el.dataset.f === 'name' || el.dataset.f === 'ip') render();
+  });
+
+  // clean up before saving: no empty messages, no helper flags
+  const origUpdate = homebridge.updatePluginConfig.bind(homebridge);
+  homebridge.updatePluginConfig = (arr) => {
+    const out = JSON.parse(JSON.stringify(arr));
+    for (const tv of out[0].tvs || []) {
+      delete tv._appsOn;
+      if (tv.notifications) tv.notifications = tv.notifications.map((m) => String(m).trim()).filter(Boolean);
+      if (tv.appsEnabled !== false) delete tv.appsEnabled;
+    }
+    return origUpdate(out);
+  };
+
+  render();
+  for (const i of open) if ((cfg.tvs[i].apps || []).length) loadApps(cfg.tvs[i]);
+})();
+</script>

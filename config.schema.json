@@ -191,6 +191,12 @@
                   "enum": [
                     "inside"
                   ]
+                },
+                {
+                  "title": "Off / כבוי",
+                  "enum": [
+                    "none"
+                  ]
                 }
               ]
             },
@@ -216,6 +222,11 @@
               "title": "homebridge-webos-tv data folder (migration)",
               "type": "string",
               "description": "Where homebridge-webos-tv saved the inputs (prefsDir). Empty = the default .webosTv folder."
+            },
+            "appsEnabled": {
+              "title": "App switches on",
+              "type": "boolean",
+              "default": true
             }
           }
         }
@@ -312,5 +323,6 @@
         }
       ]
     }
-  ]
+  ],
+  "customUi": true
 }

@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0 (2026-12-05)
+
+### מה חדש
+- **מסך הגדרות חדש ונקי:** כל טלוויזיה בכרטיס משלה, ומסמנים במתג מה רוצים: אביזר טלוויזיה, עוצמת הקול, הודעות על המסך ומתגי אפליקציות.
+- **"בתוך אביזר הטלוויזיה" או קבוצה נפרדת:** מתג אחד לעוצמת הקול ולהודעות.
+- **שינוי שם במתג:** מסמנים "שינוי שם" ומופיע שדה לשם.
+- **חיפוש טלוויזיות אוטומטי:** כפתור "חיפוש טלוויזיות" מוצא טלוויזיות LG ברשת, כולל כתובת IP ו-MAC.
+- **מתגי אפליקציות בלי להקליד App ID:** כל האפליקציות שהטלוויזיה כבר הכירה מופיעות ברשימה, ומסמנים רק את מה שרוצים כמתג.
+- אזהרה כשמשנים משהו שאוטומציות קיימות משתמשות בו.
+
+### What's new
+- **New, clean settings screen:** each TV gets its own card, and you pick what you want with switches: TV accessory, volume, on-screen messages and app switches.
+- **"Inside the TV accessory" or its own group:** one switch for volume and for messages.
+- **Rename with a switch:** turn on "Rename" and a name field appears.
+- **Automatic TV discovery:** "Find TVs" finds LG TVs on your network, with IP and MAC.
+- **App switches without typing App IDs:** every app the TV already reported is listed; just tick the ones you want as switches.
+- A warning when you change something existing automations use.
+
 ## 2.0.0 (2026-12-05)
 
 ### מה חדש
