@@ -1,7 +1,5 @@
 name: Publish to npm
 
-# Runs when a GitHub release is published. Uses npm trusted publishing
-# (no npm token needed) and publishes as the regular "latest" version.
 on:
   release:
     types: [published]
@@ -16,17 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-
-      - name: Update npm (trusted publishing needs npm 11.5+)
-        run: npm install -g npm@latest
-
-      - name: Test
-        run: npm test
-
-      - name: Publish
-        run: npm publish --access public --tag latest
+      - run: npm install -g npm@latest
+      - run: npm test
+      - name: Skip if this version is already on npm (e.g. published from the Pi)
+        id: check
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if npm view "homebridge-lgtv-controls@$V" version >/dev/null 2>&1; then
+            echo "Version $V already published - nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.skip != 'true'
+        run: npm publish --provenance --access public --tag latest
