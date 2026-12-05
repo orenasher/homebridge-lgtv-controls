@@ -20,7 +20,7 @@
           "type": "object",
           "properties": {
             "name": {
-              "title": "TV name / שם הטלוויזיה",
+              "title": "Name in Apple Home / שם ב-Apple Home",
               "type": "string",
               "required": true,
               "placeholder": "LG TV"
@@ -233,6 +233,72 @@
               "title": "App switches on",
               "type": "boolean",
               "default": true
+            },
+            "label": {
+              "title": "Name in the plugin / שם בפלאגין",
+              "type": "string",
+              "description": "Only in the plugin and the log. / רק בפלאגין ובלוג."
+            },
+            "sleepTimer": {
+              "title": "Sleep timer / טיימר שינה",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "minutes": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 600
+                  }
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            },
+            "bedtime": {
+              "title": "Bedtime / הגבלת זמן",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "from": {
+                  "type": "string",
+                  "default": "21:30"
+                },
+                "to": {
+                  "type": "string",
+                  "default": "07:00"
+                },
+                "days": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  }
+                },
+                "message": {
+                  "type": "string"
+                },
+                "graceMinutes": {
+                  "type": "number",
+                  "default": 1
+                },
+                "warnMinutes": {
+                  "type": "number",
+                  "default": 5
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
             }
           }
         }
@@ -252,6 +318,25 @@
             "title": "עברית",
             "enum": [
               "he"
+            ]
+          }
+        ]
+      },
+      "messagesLanguage": {
+        "title": "Language of messages the plugin shows on the TV",
+        "type": "string",
+        "default": "he",
+        "oneOf": [
+          {
+            "title": "עברית",
+            "enum": [
+              "he"
+            ]
+          },
+          {
+            "title": "English",
+            "enum": [
+              "en"
             ]
           }
         ]

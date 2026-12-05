@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import register from '../index.js';
 import { LGTVControlsPlatform, sanitizeName } from '../lib/platform.js';
+import { inWindow } from '../lib/Timers.js';
 import { FakeTv, fakeApi, fakeLog, waitFor, sleep } from './helpers.js';
 
 const MAC = 'A8:23:FE:5C:D9:26';
@@ -397,6 +398,63 @@ test('messages in both places while moving', async () => {
     svc(group, S.Switch, 'notify:0').getCharacteristic(C.On).setter(true);
     await waitFor(() => tv.toasts.includes('שקט'));
   } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('bedtime window, including across midnight and chosen days', () => {
+  const at = (day, h, m) => new Date(2026, 11, 6 + day, h, m); // 6 Dec 2026 is a Sunday
+  assert.equal(inWindow(at(0, 22, 0), '21:30', '07:00'), true);
+  assert.equal(inWindow(at(1, 6, 59), '21:30', '07:00'), true);
+  assert.equal(inWindow(at(1, 7, 0), '21:30', '07:00'), false);
+  assert.equal(inWindow(at(0, 21, 29), '21:30', '07:00'), false);
+  assert.equal(inWindow(at(0, 14, 0), '13:00', '16:00'), true);
+  // only Sunday nights (day 0): Monday 06:00 counts, Monday 22:00 does not
+  assert.equal(inWindow(at(1, 6, 0), '21:30', '07:00', [0]), true);
+  assert.equal(inWindow(at(1, 22, 0), '21:30', '07:00', [0]), false);
+});
+
+test('sleep timer and bedtime turn the TV off, as their own accessories', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({
+    tv,
+    apps: [],
+    extra: { label: 'חדר הורים', sleepTimer: { enabled: true, minutes: [30, 60] }, bedtime: { enabled: true, from: '21:30', to: '07:00', graceMinutes: 0, message: 'לילה טוב' } },
+  });
+  const { Service: S, Characteristic: C } = api.hap;
+  const dev = platform.tvs[0];
+  try {
+    assert.equal(dev.tag, 'חדר הורים');
+    assert.equal(dev.name, 'LG TV', 'Apple Home name unchanged');
+    const sleepAcc = api.registered.find((a) => a.displayName === 'טיימר שינה');
+    const bedAcc = api.registered.find((a) => a.displayName === 'הגבלת זמן');
+    assert.ok(sleepAcc && bedAcc);
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+
+    // bedtime off for the test start
+    svc(bedAcc, S.Switch, 'bedtime').getCharacteristic(C.On).setter(false);
+
+    const sw30 = svc(sleepAcc, S.Switch, 'sleep:30');
+    sw30.getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.some((m) => m.includes('30')));
+    assert.equal(sleepAcc.context.sleep.minutes, 30);
+    dev.sleep._schedule(30, Date.now() + 150);
+    await waitFor(() => tv.power === 'Suspend');
+    await waitFor(() => sw30.getCharacteristic(C.On).value === false);
+    assert.equal(sleepAcc.context.sleep, undefined);
+
+    // bedtime: TV on during the window -> message, then off
+    tv.setPower('Active');
+    await waitFor(() => dev.client.isOn);
+    dev.bedtime.now = () => new Date(2026, 11, 6, 22, 0);
+    svc(bedAcc, S.Switch, 'bedtime').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.includes('לילה טוב'));
+    await waitFor(() => tv.power === 'Suspend');
+  } finally {
+    dev.bedtime?.stop();
+    dev.sleep?.stop();
     platform.tvs.forEach((t) => t.client.stop());
     await tv.stop();
   }

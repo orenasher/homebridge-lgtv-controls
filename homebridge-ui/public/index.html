@@ -51,6 +51,10 @@
   .found .f div { flex: 1; }
   .muted { color: var(--muted); font-size: 13px; }
   .ltr { direction: ltr; unicode-bidi: plaintext; }
+  .days { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day { border: 1px solid var(--line); border-radius: 18px; padding: 5px 0; width: 36px; text-align: center; cursor: pointer; font-size: 13px; user-select: none; }
+  .day.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .two { display: flex; gap: 10px; } .two .field { flex: 1; }
   details summary { cursor: pointer; color: var(--muted); padding: 10px 0; }
 </style>
 
@@ -77,6 +81,12 @@
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
       selected: 'נבחרו',
+      label: 'שם בפלאגין', labelHint: 'רק כאן ובלוג, כדי להבדיל בין הטלוויזיות', labelPh: 'למשל: חדר הורים',
+      homeName: 'שם ב-Apple Home', homeNameHint: 'שינוי כאן משנה את השם גם ב-Home',
+      sleep: 'טיימר שינה', sleepHint: 'מתג לכל משך זמן. בסוף הזמן הטלוויזיה נכבית', sleepMin: 'דקות (מופרד בפסיקים)',
+      bed: 'הגבלת זמן', bedHint: 'בשעות האלה הטלוויזיה נכבית, גם אם מדליקים אותה שוב. מתג ב-Home מפעיל ומבטל',
+      from: 'משעה', to: 'עד שעה', days: 'בלילות של', bedMsg: 'הודעה על המסך', bedMsgPh: 'הגיע הזמן לכבות את הטלוויזיה',
+      grace: 'דקות עד הכיבוי, אחרי ההודעה', warn: 'אזהרה מראש (דקות לפני)', dayNames: ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'],
       keepInside: 'להשאיר גם בתוך הטלוויזיה (בזמן המעבר)', keepInsideHint: 'ההודעות יופיעו בשני המקומות. אחרי שתעביר את האוטומציות למתגים החדשים, כבה את זה.', saveHint: 'בסיום לוחצים "שמור" למטה ומפעילים מחדש את Homebridge.',
       newTv: 'טלוויזיה חדשה', count: (n) => `${n} אפליקציות`,
     },
@@ -98,6 +108,12 @@
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
       selected: 'selected',
+      label: 'Name in the plugin', labelHint: 'Only here and in the log, to tell your TVs apart', labelPh: 'e.g. Parents bedroom',
+      homeName: 'Name in Apple Home', homeNameHint: 'Changing it also renames the TV in Home',
+      sleep: 'Sleep timer', sleepHint: 'One switch per duration. When time is up, the TV turns off', sleepMin: 'Minutes (comma separated)',
+      bed: 'Bedtime', bedHint: 'During these hours the TV turns off, even if turned on again. A switch in Home turns it on and off',
+      from: 'From', to: 'Until', days: 'On the nights of', bedMsg: 'Message on the screen', bedMsgPh: 'Time to turn off the TV',
+      grace: 'Minutes until off, after the message', warn: 'Warning before (minutes)', dayNames: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
       keepInside: 'Keep a copy inside the TV (while moving)', keepInsideHint: 'Messages appear in both places. After moving your automations to the new switches, turn this off.', saveHint: 'When done, tap "Save" below and restart Homebridge.',
       newTv: 'New TV', count: (n) => `${n} apps`,
     },
@@ -138,8 +154,12 @@
     const moved = (key, now) => o[key] && o[key] !== now && o[key] !== 'none';
     let h = `<div class="card-x ${open.has(i) ? 'open' : ''}" data-i="${i}">
       <div class="card-h" data-act="toggle"><span class="tv-ico">📺</span>
-        <div class="t"><b>${esc(tv.name || t.newTv)}</b><small class="ltr">${esc(tv.ip || '')}</small></div><span class="chev">›</span></div>
+        <div class="t"><b>${esc(tv.label || tv.name || t.newTv)}</b><small>${tv.label ? `🏠 ${esc(tv.name)} · ` : ''}<span class="ltr">${esc(tv.ip || '')}</span></small></div><span class="chev">›</span></div>
       <div class="card-b">`;
+
+    // names
+    h += `<div class="two"><div class="field"><label>${t.label}</label><input class="in-x" dir="auto" data-f="label" value="${esc(tv.label || '')}" placeholder="${t.labelPh}"><small class="muted">${t.labelHint}</small></div>
+      <div class="field"><label>${t.homeName}</label><input class="in-x" dir="auto" data-f="name" value="${esc(tv.name)}"><small class="muted">${t.homeNameHint}</small></div></div>`;
 
     // TV accessory
     h += row(`📺 ${t.tvAcc}`, t.tvAccHint, 'tvAccessory', !!tv.tvAccessory);
@@ -207,9 +227,35 @@
       h += `<button class="btn-x small" data-act="loadApps">↻ ${t.loadApps}</button></div>`;
     }
 
+    // sleep timer
+    const st = tv.sleepTimer || {};
+    h += row(`⏲️ ${t.sleep}`, t.sleepHint, 'sleepOn', !!st.enabled);
+    if (st.enabled) {
+      h += `<div class="sub"><div class="field"><label>${t.sleepMin}</label><input class="in-x ltr" data-sleepmin="1" inputmode="numeric" value="${esc((st.minutes || [30, 60, 90]).join(', '))}"></div>`;
+      h += row(t.rename, '', 'sleepRename', st.name !== undefined);
+      if (st.name !== undefined) h += `<div class="field"><input class="in-x" dir="auto" data-sub="sleepTimer.name" value="${esc(st.name)}"></div>`;
+      h += `</div>`;
+    }
+
+    // bedtime
+    const bt = tv.bedtime || {};
+    h += row(`🌙 ${t.bed}`, t.bedHint, 'bedOn', !!bt.enabled);
+    if (bt.enabled) {
+      const days = Array.isArray(bt.days) && bt.days.length ? bt.days : [0, 1, 2, 3, 4, 5, 6];
+      h += `<div class="sub"><div class="two">
+          <div class="field"><label>${t.from}</label><input class="in-x" type="time" data-sub="bedtime.from" value="${esc(bt.from || '21:30')}"></div>
+          <div class="field"><label>${t.to}</label><input class="in-x" type="time" data-sub="bedtime.to" value="${esc(bt.to || '07:00')}"></div></div>
+        <div class="field"><label>${t.days}</label><div class="days">${t.dayNames.map((n, d) => `<span class="day ${days.includes(d) ? 'on' : ''}" data-act="day" data-d="${d}">${n}</span>`).join('')}</div></div>
+        <div class="field"><label>${t.bedMsg}</label><input class="in-x" dir="auto" data-sub="bedtime.message" value="${esc(bt.message || '')}" placeholder="${t.bedMsgPh}"></div>
+        <div class="two"><div class="field"><label>${t.grace}</label><input class="in-x" type="number" min="0" max="30" data-subn="bedtime.graceMinutes" value="${esc(bt.graceMinutes ?? 1)}"></div>
+          <div class="field"><label>${t.warn}</label><input class="in-x" type="number" min="0" max="60" data-subn="bedtime.warnMinutes" value="${esc(bt.warnMinutes ?? 5)}"></div></div>`;
+      h += row(t.rename, '', 'bedRename', bt.name !== undefined);
+      if (bt.name !== undefined) h += `<div class="field"><input class="in-x" dir="auto" data-sub="bedtime.name" value="${esc(bt.name)}"></div>`;
+      h += `</div>`;
+    }
+
     // details
     h += `<details><summary>⚙️ ${t.details}</summary>
-      <div class="field"><label>${t.name}</label><input class="in-x" data-f="name" value="${esc(tv.name)}"></div>
       <div class="field"><label>${t.ip}</label><input class="in-x ltr" data-f="ip" value="${esc(tv.ip)}" inputmode="decimal"></div>
       <div class="field"><label>${t.mac}</label><input class="in-x ltr" data-f="mac" value="${esc(tv.mac)}"></div>
       <div class="sec">${t.advanced}</div>
@@ -289,6 +335,14 @@
       case 'delMsg':
         tv.notifications.splice(Number(el.dataset.j), 1); save(); render(); break;
       case 'loadApps': loadApps(tv, true); break;
+      case 'day': {
+        const d = Number(el.dataset.d);
+        const cur = Array.isArray(tv.bedtime.days) && tv.bedtime.days.length ? [...tv.bedtime.days] : [0, 1, 2, 3, 4, 5, 6];
+        const next = cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d].sort();
+        if (next.length) tv.bedtime.days = next.length === 7 ? undefined : next;
+        if (!tv.bedtime.days) delete tv.bedtime.days;
+        save(); render(); break;
+      }
       case 'lang':
         setLang(lang === 'he' ? 'en' : 'he');
         if (lang === 'he') cfg.language = 'he'; else delete cfg.language;
@@ -318,6 +372,10 @@
       else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : (orig(tv).notificationsMode === 'inside' ? 'both' : 'separate');
       else if (k === 'notesBoth') tv.notificationsMode = on ? 'both' : 'separate';
       else if (k === 'notesRename') { if (on) tv.notificationsName = 'הודעות'; else delete tv.notificationsName; }
+      else if (k === 'sleepOn') tv.sleepTimer = { minutes: [30, 60, 90], ...(tv.sleepTimer || {}), enabled: on };
+      else if (k === 'sleepRename') { if (on) tv.sleepTimer.name = T.he === t ? 'טיימר שינה' : 'Sleep timer'; else delete tv.sleepTimer.name; }
+      else if (k === 'bedOn') tv.bedtime = { from: '21:30', to: '07:00', ...(tv.bedtime || {}), enabled: on };
+      else if (k === 'bedRename') { if (on) tv.bedtime.name = T.he === t ? 'הגבלת זמן' : 'Bedtime'; else delete tv.bedtime.name; }
       else if (k === 'appsOn') { tv.appsEnabled = on; tv._appsOn = on; if (on) loadApps(tv); }
       else if (k === 'appsRename') { if (on) tv.appsName = tv.appsName || `${tv.name} Apps`; else delete tv.appsName; }
       else if (k.startsWith('app:')) {
@@ -335,6 +393,14 @@
     if (el.dataset.f) {
       const v = el.value.trim();
       if (v || el.dataset.f === 'name') tv[el.dataset.f] = v; else delete tv[el.dataset.f];
+    } else if (el.dataset.sleepmin) {
+      const list = el.value.split(/[,\s]+/).map(Number).filter((n) => n > 0 && n <= 600);
+      tv.sleepTimer.minutes = [...new Set(list.map(Math.round))].sort((a, b) => a - b);
+      if (!tv.sleepTimer.minutes.length) tv.sleepTimer.minutes = [30, 60, 90];
+    } else if (el.dataset.sub || el.dataset.subn) {
+      const [obj, key] = (el.dataset.sub || el.dataset.subn).split('.');
+      const v = el.dataset.subn ? Number(el.value) : el.value.trim();
+      if (el.dataset.subn ? Number.isFinite(v) && v >= 0 : v) tv[obj][key] = v; else if (key !== 'name') delete tv[obj][key];
     } else if (el.dataset.n) {
       const v = Number(el.value); if (Number.isFinite(v) && v > 0) tv[el.dataset.n] = v;
     } else if (el.dataset.msg !== undefined) {
@@ -343,7 +409,7 @@
       const a = (tv.apps || []).find((x) => x.appId === el.dataset.appname); if (a) a.name = el.value.trim() || a.appId;
     } else return;
     save();
-    if (el.dataset.f === 'name' || el.dataset.f === 'ip') render();
+    if (['name', 'ip', 'label'].includes(el.dataset.f) || el.dataset.sleepmin) render();
   });
 
   // clean up before saving: no empty messages, no helper flags

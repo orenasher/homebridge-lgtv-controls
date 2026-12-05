@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.4.0 (2026-12-05)
+
+### What's new
+- **Two names per TV:** "Name in the plugin" (only in the settings screen and the log, e.g. "Parents bedroom") and "Name in Apple Home". Now you can tell apart TVs that all have the same name in Home.
+- **Sleep timer:** one switch per duration (default 30, 60, 90 minutes). A message shows on the TV when it starts and one minute before the end, then the TV turns off. Survives a Homebridge restart.
+- **Bedtime:** set hours and nights when a TV turns off, even if someone turns it on again. A message shows first, with a warning a few minutes before. A "Bedtime" switch in Home turns the limit on and off (for a special evening).
+- Both are their own accessories in the bridge, so the TV accessory and existing automations are not touched.
+
+### מה חדש
+- **שני שמות לכל טלוויזיה:** "שם בפלאגין" (רק במסך ההגדרות ובלוג, למשל "חדר הורים") ו"שם ב-Apple Home". עכשיו אפשר להבדיל בין טלוויזיות שלכולן אותו שם ב-Home.
+- **טיימר שינה:** מתג לכל משך זמן (ברירת מחדל 30, 60, 90 דקות). הודעה על המסך כשהטיימר מתחיל ודקה לפני הסוף, ואז הטלוויזיה נכבית. ממשיך גם אחרי הפעלה מחדש של Homebridge.
+- **הגבלת זמן:** שעות ולילות שבהם הטלוויזיה נכבית, גם אם מדליקים אותה שוב. קודם מופיעה הודעה, ואזהרה כמה דקות לפני. מתג "הגבלת זמן" ב-Home מפעיל ומבטל (לערב מיוחד).
+- שניהם אביזרים נפרדים בגשר, כך שאביזר הטלוויזיה והאוטומציות הקיימות לא משתנים.
+
 ## 2.3.0 (2026-12-05)
 
 ### What's new

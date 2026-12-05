@@ -37,8 +37,11 @@ Homebridge UI → Plugins → LG TV Controls → Settings:
 2. In each TV's card, switch on what you want: **TV accessory**, **Volume**, **On-screen messages**, **App switches**.
 3. For volume and messages: **Inside the TV accessory** on = inside the TV, off = its own group.
 4. **Rename** shows a field for a new name.
-5. For app switches, tick apps from the list. The list fills in by itself once the TV has been on with the plugin running.
-6. Tap **Save** and restart Homebridge.
+5. **Name in the plugin** is only for you (settings screen and log). **Name in Apple Home** is what Home shows.
+6. **Sleep timer:** switch it on and choose the minutes. Each duration becomes a switch in the "Sleep timer" group.
+7. **Bedtime:** choose the hours, the nights and the message. A "Bedtime" switch in Home turns the limit on and off.
+8. For app switches, tick apps from the list. The list fills in by itself once the TV has been on with the plugin running.
+9. Tap **Save** and restart Homebridge.
 
 ### Installation, step by step
 1. In the Homebridge UI open **Plugins**, search for `LG TV Controls` and click **Install**.
@@ -146,8 +149,11 @@ Tested on an LG webOS 4.0 TV.
 2. בכרטיס של כל טלוויזיה מסמנים במתג מה רוצים: **אביזר טלוויזיה**, **עוצמת הקול**, **הודעות על המסך**, **מתגי אפליקציות**.
 3. לעוצמת הקול ולהודעות: **בתוך אביזר הטלוויזיה** דלוק = בתוך הטלוויזיה, כבוי = קבוצה נפרדת.
 4. **שינוי שם** מציג שדה לשם חדש.
-5. במתגי האפליקציות מסמנים את האפליקציות מהרשימה. הרשימה מתמלאת לבד אחרי שהטלוויזיה דולקת פעם אחת עם הפלאגין.
-6. לוחצים **שמור** ומפעילים מחדש את Homebridge.
+5. **שם בפלאגין** הוא רק בשבילך (מסך ההגדרות והלוג). **שם ב-Apple Home** הוא מה ש-Home מציג.
+6. **טיימר שינה:** מדליקים ובוחרים דקות. כל משך זמן הופך למתג בקבוצת "טיימר שינה".
+7. **הגבלת זמן:** בוחרים שעות, לילות והודעה. מתג "הגבלת זמן" ב-Home מפעיל ומבטל.
+8. במתגי האפליקציות מסמנים את האפליקציות מהרשימה. הרשימה מתמלאת לבד אחרי שהטלוויזיה דולקת פעם אחת עם הפלאגין.
+9. לוחצים **שמור** ומפעילים מחדש את Homebridge.
 
 ### התקנה, צעד אחר צעד
 1. ב-Homebridge UI נכנסים ל**פלאגינים**, מחפשים `LG TV Controls` ולוחצים **התקנה**.
