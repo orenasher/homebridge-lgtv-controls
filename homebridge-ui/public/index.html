@@ -74,7 +74,7 @@
       apps: 'מתגי אפליקציות', appsHint: 'קבוצת מתגים נפרדת, מתג לכל אפליקציה',
       loadApps: 'רענון רשימת האפליקציות', loading: 'טוען…',
       appsEmpty: 'הרשימה תתמלא לבד אחרי שהטלוויזיה תידלק פעם אחת עם הפלאגין.', appsOff: 'הטלוויזיה כבויה. מוצגות האפליקציות שכבר נבחרו.',
-      prefix: 'טקסט לפני שם כל מתג', offAction: 'כשמכבים מתג',
+      prefix: 'להוסיף מילה בתחילת שם כל מתג', prefixHint: 'למשל LGTV, כדי שיהיה קל למצוא אותם ב-Home', offAction: 'כשמכבים מתג',
       offNone: 'לא לעשות כלום', offHome: 'לחזור למסך הבית', offOff: 'לכבות את הטלוויזיה',
       details: 'פרטי הטלוויזיה', name: 'שם', ip: 'כתובת IP', mac: 'כתובת MAC', advanced: 'מתקדם',
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
@@ -101,7 +101,7 @@
       apps: 'App switches', appsHint: 'A separate switch group, one switch per app',
       loadApps: 'Refresh app list', loading: 'Loading…',
       appsEmpty: 'The list fills in by itself once the TV has been on with the plugin running.', appsOff: 'The TV is off. Showing the apps already chosen.',
-      prefix: 'Text before every switch name', offAction: 'When a switch is turned off',
+      prefix: 'Add a word before every switch name', prefixHint: 'e.g. LGTV, so they are easy to find in Home', offAction: 'When a switch is turned off',
       offNone: 'Do nothing', offHome: 'Go to the home screen', offOff: 'Turn the TV off',
       details: 'TV details', name: 'Name', ip: 'IP address', mac: 'MAC address', advanced: 'Advanced',
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
@@ -144,6 +144,14 @@
 
   const sw = (id, on) => `<label class="sw"><input type="checkbox" data-k="${id}" ${on ? 'checked' : ''}><span></span></label>`;
   const row = (title, hint, id, on) => `<div class="row-x"><div class="lbl">${title}${hint ? `<small>${hint}</small>` : ''}</div>${sw(id, on)}</div>`;
+
+  // switch + word side by side: "add a word before the names"
+  const prefixRow = (key, field, value) => `<div class="row-x"><div class="lbl">${t.prefix}<small>${t.prefixHint}</small></div>
+      ${value !== undefined ? `<input class="in-x ltr" style="width:96px;flex:0 0 96px" data-f="${field}" value="${esc(value)}" placeholder="LGTV">` : ''}${sw(key, value !== undefined)}</div>`;
+  const stripWord = (name, word) => {
+    const w = String(word || '').trim();
+    return w && String(name).toLowerCase().startsWith(w.toLowerCase() + ' ') ? String(name).slice(w.length + 1) : name;
+  };
 
   function tvCard(tv, i) {
     const o = orig(tv);
@@ -190,6 +198,7 @@
         h += row(t.rename, '', 'notesRename', tv.notificationsName !== undefined);
         if (tv.notificationsName !== undefined) h += `<div class="field"><input class="in-x" data-f="notificationsName" value="${esc(tv.notificationsName)}" placeholder="הודעות"></div>`;
       }
+      h += prefixRow('notesPrefixOn', 'notificationsPrefix', tv.notificationsPrefix);
       (tv.notifications || []).forEach((m, j) => {
         h += `<div class="msg"><input class="in-x" dir="auto" data-msg="${j}" value="${esc(m)}" placeholder="${t.msgPh}"><button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
       });
@@ -202,7 +211,7 @@
     if (appsOn) {
       h += `<div class="sub">` + row(t.rename, '', 'appsRename', tv.appsName !== undefined);
       if (tv.appsName !== undefined) h += `<div class="field"><input class="in-x" data-f="appsName" value="${esc(tv.appsName)}" placeholder="LG Salon App"></div>`;
-      h += `<div class="field"><label>${t.prefix}</label><input class="in-x ltr" data-f="namePrefix" value="${esc(tv.namePrefix || '')}" placeholder="LGTV"></div>`;
+      h += prefixRow('appsPrefixOn', 'namePrefix', tv.namePrefix);
       h += `<div class="field"><label>${t.offAction}</label><select class="in-x" data-f="offAction">
           <option value="none" ${(tv.offAction || 'none') === 'none' ? 'selected' : ''}>${t.offNone}</option>
           <option value="home" ${tv.offAction === 'home' ? 'selected' : ''}>${t.offHome}</option>
@@ -372,6 +381,14 @@
       else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : (orig(tv).notificationsMode === 'inside' ? 'both' : 'separate');
       else if (k === 'notesBoth') tv.notificationsMode = on ? 'both' : 'separate';
       else if (k === 'notesRename') { if (on) tv.notificationsName = 'הודעות'; else delete tv.notificationsName; }
+      else if (k === 'appsPrefixOn') {
+        if (on) tv.namePrefix = tv.namePrefix || 'LGTV';
+        else { (tv.apps || []).forEach((a) => { a.name = stripWord(a.name, tv.namePrefix); }); delete tv.namePrefix; }
+      }
+      else if (k === 'notesPrefixOn') {
+        if (on) tv.notificationsPrefix = tv.notificationsPrefix || 'LGTV';
+        else delete tv.notificationsPrefix;
+      }
       else if (k === 'sleepOn') tv.sleepTimer = { minutes: [30, 60, 90], ...(tv.sleepTimer || {}), enabled: on };
       else if (k === 'sleepRename') { if (on) tv.sleepTimer.name = T.he === t ? 'טיימר שינה' : 'Sleep timer'; else delete tv.sleepTimer.name; }
       else if (k === 'bedOn') tv.bedtime = { from: '21:30', to: '07:00', ...(tv.bedtime || {}), enabled: on };
@@ -390,6 +407,7 @@
       }
       save(); render(); return;
     }
+    if (el.dataset.f === 'namePrefix') (tv.apps || []).forEach((a) => { a.name = stripWord(a.name, tv.namePrefix); });
     if (el.dataset.f) {
       const v = el.value.trim();
       if (v || el.dataset.f === 'name') tv[el.dataset.f] = v; else delete tv[el.dataset.f];

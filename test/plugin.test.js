@@ -459,3 +459,21 @@ test('sleep timer and bedtime turn the TV off, as their own accessories', async 
     await tv.stop();
   }
 });
+
+test('optional word before message switch names', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { notifications: ['שקט', 'LGTV כבר יש'], notificationsPrefix: 'LGTV' } });
+  const { Service: S, Characteristic: C } = api.hap;
+  try {
+    const group = api.registered.find((a) => a.displayName === 'הודעות');
+    assert.equal(svc(group, S.Switch, 'notify:0').getCharacteristic(C.ConfiguredName).value, 'LGTV שקט');
+    assert.equal(svc(group, S.Switch, 'notify:1').getCharacteristic(C.ConfiguredName).value, 'LGTV כבר יש', 'not added twice');
+    await waitFor(() => platform.tvs[0].client.connected);
+    svc(group, S.Switch, 'notify:0').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.includes('שקט')); // the TV shows the message without the word
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

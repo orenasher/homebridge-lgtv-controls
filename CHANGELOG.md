@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.5.0 (2026-12-05)
+
+### What's new
+- **A word before message switch names:** like the app switches, message switches can start with a word, e.g. "LGTV דלת הכניסה נפתחה", so they are easy to find in Home. The TV still shows only the message itself.
+- **A switch and a field, side by side:** for both app switches and message switches, "Add a word before every switch name" is now a switch, with the word right next to it. Turning it off also removes the word from the app switch names.
+
+### מה חדש
+- **מילה בתחילת שם מתגי ההודעות:** כמו במתגי האפליקציות, מתגי ההודעות יכולים להתחיל במילה, למשל "LGTV דלת הכניסה נפתחה", כדי שיהיה קל למצוא אותם ב-Home. על הטלוויזיה מופיעה רק ההודעה עצמה.
+- **מתג ושדה זה לצד זה:** גם במתגי האפליקציות וגם במתגי ההודעות, "להוסיף מילה בתחילת שם כל מתג" הוא עכשיו מתג, והמילה בשדה לידו. כיבוי המתג מוריד את המילה גם משמות מתגי האפליקציות.
+
 ## 2.4.0 (2026-12-05)
 
 ### What's new

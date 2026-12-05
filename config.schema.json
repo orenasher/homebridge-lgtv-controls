@@ -299,6 +299,11 @@
                   "type": "string"
                 }
               }
+            },
+            "notificationsPrefix": {
+              "title": "Word before every message switch name / מילה בתחילת שם כל מתג הודעה",
+              "type": "string",
+              "placeholder": "LGTV"
             }
           }
         }
