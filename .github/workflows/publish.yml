@@ -33,7 +33,13 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.check.outputs.skip != 'true'
-        run: npm publish --provenance --access public --tag latest
+        run: |
+          if npm view homebridge-lgtv-controls name >/dev/null 2>&1; then
+            npm publish --provenance --access public --tag latest
+          else
+            # first version of a new package: stage it, then approve it on npmjs.com
+            npm stage publish --access public
+          fi
         env:
           # only needed for the very first version; after that npm trusted publishing is used
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
