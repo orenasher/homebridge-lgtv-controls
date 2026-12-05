@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 (2026-12-05)
+
+### מה חדש
+- כל מה שב-1.1.0 (עותק של מפתח החיבור בגיבוי של Homebridge, וטקסט לפני שם כל מתג).
+- עדכונים מתפרסמים מעכשיו אוטומטית מ-GitHub (Trusted Publishing).
+
+### What's new
+- Everything in 1.1.0 (own copy of the pairing key in the Homebridge backup, and text before every switch name).
+- Updates are now published automatically from GitHub (trusted publishing).
+
 ## 1.1.0 (2026-12-05)
 
 ### מה חדש

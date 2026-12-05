@@ -41,6 +41,3 @@ jobs:
             # first version of a new package: stage it, then approve it on npmjs.com
             npm stage publish --access public
           fi
-        env:
-          # only needed for the very first version; after that npm trusted publishing is used
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
