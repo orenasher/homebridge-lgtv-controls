@@ -16,7 +16,13 @@
 ## עברית
 
 ### מה הפלאגין עושה
-מתג ב-Apple Home לכל אפליקציה בטלוויזיית LG (webOS): נטפליקס, יוטיוב, דיסני ועוד.
+טלוויזיות LG (webOS) ב-Apple Home, עם ארבעה חלקים. כל אחד מהם אפשר להפעיל לכל טלוויזיה בנפרד:
+- **אביזר טלוויזיה:** הדלקה וכיבוי, שלט ב-iPhone, ובחירת מקור. **המקורות נלמדים לבד** מהאפליקציות שמותקנות בטלוויזיה, ואפליקציה חדשה שמתקינים נוספת אוטומטית.
+- **עמעם "עוצמת הקול":** הבהירות היא הווליום, והכיבוי הוא השתקה. אפשר בתוך אביזר הטלוויזיה או כאביזר נפרד.
+- **הודעות על המסך:** מתג לכל הודעה. הדלקה מציגה את ההודעה על הטלוויזיה. אפשר בתוך אביזר הטלוויזיה או כקבוצה נפרדת.
+- **מתגי אפליקציות:** קבוצת מתגים רגילה, מתג לכל אפליקציה (מפורט למטה).
+
+**מתגי האפליקציות:** מתג ב-Apple Home לכל אפליקציה בטלוויזיה: נטפליקס, יוטיוב, דיסני ועוד.
 - **הדלקת מתג** פותחת את האפליקציה. אם הטלוויזיה כבויה, הפלאגין מדליק אותה קודם (Wake-on-LAN).
 - **המתג של האפליקציה שפתוחה עכשיו דלוק**, וכל השאר כבויים. אפשר להשתמש בזה כטריגר לאוטומציות, למשל "כשנטפליקס נפתח, להחשיך את האור".
 - כל טלוויזיה מופיעה ב-Home כ**קבוצת מתגים אחת**, למשל "LG Salon App".
@@ -25,7 +31,7 @@
 בפלאגינים של טלוויזיה, מתגי האפליקציות יושבים **בתוך אביזר הטלוויזיה**. אפליקציית Home לא תמיד מטפלת בזה טוב: מדי פעם המתגים נעלמים, ואיתם כל האוטומציות שבנית עליהם.
 כאן המתגים הם **אביזר רגיל ונפרד**, כמו כל מתג אחר בבית, ולכן הם יציבים.
 
-הפלאגין עובד לצד [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv), שממשיך לנהל את הטלוויזיה עצמה (הדלקה, ווליום, כניסות). הטלוויזיה מקבלת כמה חיבורים במקביל, אז אין התנגשות.
+מגרסה 2.0 הפלאגין מחליף לגמרי את [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv), ויש כלי מעבר שמשאיר את כל האוטומציות (ראה למטה).
 
 ### התקנה, צעד אחר צעד
 1. ב-Homebridge UI נכנסים ל**פלאגינים**, מחפשים `LG TV Controls` ולוחצים **התקנה**.
@@ -38,14 +44,28 @@
 6. **חיבור לטלוויזיה:** אם homebridge-webos-tv כבר מחובר לאותה טלוויזיה, המפתח שלו נמצא ומשמש אוטומטית, וזה הכל. הפלאגין שומר עותק של המפתח בתיקיית Homebridge, כך שהוא נכלל בגיבוי. אחרת, מופיעה בטלוויזיה בקשת חיבור, ומאשרים אותה בשלט פעם אחת.
 7. אם צריך, מוסיפים את ה-Child Bridge באפליקציית Home עם הקוד שמופיע ב-Homebridge UI.
 
-### מעבר מ-appButtons של homebridge-webos-tv
-1. מגדירים את האפליקציות בפלאגין הזה, באותם שמות ו-App ID.
-2. מוודאים שהמתגים החדשים עובדים ב-Home, ובונים עליהם את האוטומציות.
-3. מוחקים את ה-`appButtons` מההגדרות של homebridge-webos-tv ומפעילים מחדש.
+### מעבר מלא מ-homebridge-webos-tv בלי לבנות אוטומציות מחדש
+אביזר הטלוויזיה נבנה עם **אותה זהות בדיוק** כמו בפלאגין הישן: אותו מזהה (מ-MAC ו-IP), אותם שירותים ואותם מספרי מקורות. לכן Home רואה את אותן טלוויזיות, באותם חדרים ועם אותן אוטומציות.
+1. מגבים את Homebridge (הגדרות ← גיבוי).
+2. מתקינים את LG TV Controls 2.0 ומוודאים שהוא רץ כ-Child Bridge.
+3. מריצים בטרמינל של Homebridge UI פקודה אחת. היא מעבירה את כל הטלוויזיות מההגדרות הישנות לחדשות ושומרת גיבוי של config.json:
+   ```
+   node /var/lib/homebridge/node_modules/homebridge-lgtv-controls/bin/migrate.js /var/lib/homebridge
+   ```
+4. מפעילים מחדש את Homebridge. הטלוויזיות מופיעות ב-Home כמו קודם.
+5. כשהכל עובד, מסירים את homebridge-webos-tv.
+
+**חשוב:** אסור ששני הפלאגינים יפרסמו את אותה טלוויזיה באותו זמן. הפקודה מוחקת את הטלוויזיות מההגדרות של הפלאגין הישן באותו צעד.
+אחרי המעבר אפשר להעביר את העוצמה וההודעות לאביזרים נפרדים (**אביזר נפרד** / **קבוצה נפרדת**). שים לב: אוטומציות שהשתמשו בעמעם או בהודעות שהיו בתוך הטלוויזיה יצטרכו לבחור אותם מחדש.
 
 ### הגדרות נוספות
 | הגדרה | מה זה |
 |---|---|
+| אביזר טלוויזיה | הדלקה, מקורות ושלט |
+| עמעם עוצמת קול | ללא, **אביזר נפרד**, או **בתוך אביזר הטלוויזיה**. השם ברירת מחדל: "עוצמת הקול" |
+| הודעות על המסך | רשימת הודעות, כ**קבוצה נפרדת** או **בתוך אביזר הטלוויזיה** |
+| שם קבוצת מתגי האפליקציות | למשל `LG Salon App` |
+| מספר מקורות מרבי | ברירת מחדל 45. במעבר נשמר המספר מהפלאגין הישן |
 | טקסט לפני שם כל מתג | למשל `LGTV` יוצר "LGTV Netflix" |
 | כשמכבים מתג | **לא לעשות כלום** (ברירת מחדל, המתג חוזר למצב דלוק), **לחזור למסך הבית**, או **לכבות את הטלוויזיה** |
 | חיבור מאובטח | אוטומטי (ברירת מחדל). בטלוויזיות חדשות אפשר לבחור "תמיד" |
@@ -53,9 +73,7 @@
 | זמן המתנה להדלקה | כמה שניות לחכות שהטלוויזיה תידלק לפני פתיחת האפליקציה (ברירת מחדל 30) |
 
 ### מה מתוכנן
-- אביזר טלוויזיה (הדלקה וכיבוי)
-- הודעות על מסך הטלוויזיה
-- שליטה בעוצמת הקול
+- רעיונות? אפשר לפתוח Issue ב-GitHub.
 
 ### תמיכה
 אם הפלאגין עוזר לך, אפשר לתמוך ב-[PayPal](https://paypal.me/orenasher) ❤️
@@ -67,7 +85,13 @@
 ## English
 
 ### What it does
-One Apple Home switch per app on your LG webOS TV (Netflix, YouTube, Disney Plus…).
+LG webOS TVs in Apple Home, in four parts. Each one can be turned on per TV:
+- **TV accessory:** power, the iPhone remote and input selection. **Inputs are learned automatically** from the apps installed on the TV, and a newly installed app is added by itself.
+- **"עוצמת הקול" volume dimmer:** brightness is the volume, off is mute. Inside the TV accessory or as its own accessory.
+- **On-screen messages:** one switch per message; turning it on shows the message on the TV. Inside the TV accessory or as its own group.
+- **App switches:** a regular switch group, one switch per app (details below).
+
+**App switches:** one Apple Home switch per app on your LG webOS TV (Netflix, YouTube, Disney Plus…).
 - **Turning a switch on** opens the app. If the TV is off, it is turned on first with Wake-on-LAN.
 - **The switch of the app currently on screen is on**, and all others are off. You can use this as an automation trigger, for example "when Netflix opens, dim the lights".
 - Each TV appears in Home as **one group of switches**, for example "LG Salon App".
@@ -76,7 +100,7 @@ One Apple Home switch per app on your LG webOS TV (Netflix, YouTube, Disney Plus
 TV plugins usually put the app switches **inside the Television accessory**. Apple Home does not always handle that well: now and then the switches disappear, together with every automation built on them.
 Here the switches are a **regular, separate accessory**, like any other switch in your home, so they stay stable.
 
-It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv), which keeps handling the TV itself (power, volume, inputs). The TV accepts several connections at once, so the two plugins don't conflict.
+Since 2.0 the plugin fully replaces [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv), with a migration tool that keeps all your automations (see below).
 
 ### Installation, step by step
 1. In the Homebridge UI open **Plugins**, search for `LG TV Controls` and click **Install**.
@@ -89,14 +113,28 @@ It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-we
 6. **Pairing:** if homebridge-webos-tv is already paired with the same TV, its key is found and reused automatically, and you're done. The plugin keeps a copy of the key in the Homebridge folder, so it is part of your Homebridge backup. Otherwise the TV shows a connection request: accept it once with the remote.
 7. If needed, add the Child Bridge in the Home app with the code shown in the Homebridge UI.
 
-### Moving from homebridge-webos-tv appButtons
-1. Add the same apps here, with the same names and App IDs.
-2. Check that the new switches work in Home and build your automations on them.
-3. Remove `appButtons` from the homebridge-webos-tv settings and restart.
+### Moving from homebridge-webos-tv without rebuilding automations
+The TV accessory is built with **exactly the same identity** as in the old plugin: same id (from MAC and IP), same services and same input numbers. Home sees the very same TVs, in the same rooms, with the same automations.
+1. Back up Homebridge (Settings → Backup).
+2. Install LG TV Controls 2.0 and make sure it runs as a Child Bridge.
+3. Run one command in the Homebridge UI terminal. It moves every TV from the old settings to the new ones and keeps a backup of config.json:
+   ```
+   node /var/lib/homebridge/node_modules/homebridge-lgtv-controls/bin/migrate.js /var/lib/homebridge
+   ```
+4. Restart Homebridge. The TVs show up in Home as before.
+5. Once everything works, uninstall homebridge-webos-tv.
+
+**Important:** both plugins must never publish the same TV at the same time. The command removes the TVs from the old plugin's settings in the same step.
+After the move you can switch volume and messages to their own accessories (**Its own accessory** / **Their own group**). Automations that used the volume dimmer or message switches inside the TV will then need them picked again.
 
 ### Options
 | Option | Meaning |
 |---|---|
+| TV accessory | Power, inputs and remote |
+| Volume dimmer | None, **Its own accessory** or **Inside the TV accessory**. Default name "עוצמת הקול" |
+| On-screen messages | List of messages, as **their own group** or **inside the TV accessory** |
+| App switches group name | For example `LG Salon App` |
+| Max inputs | Default 45. The migration keeps the old plugin's number |
 | Text before every switch name | For example `LGTV` gives "LGTV Netflix" |
 | When a switch is turned off | **Do nothing** (default, the switch returns to on), **Go to the TV home screen**, or **Turn the TV off** |
 | Secure connection | Automatic (default). Choose "Always" for newer TVs if needed |
@@ -110,9 +148,14 @@ It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-we
   "name": "LG TV Controls",
   "tvs": [
     {
-      "name": "LG Salon App",
+      "name": "LG TV",
       "ip": "192.168.1.50",
       "mac": "A8:23:FE:5C:D9:26",
+      "tvAccessory": true,
+      "volume": "separate",
+      "notifications": ["Dinner is ready"],
+      "notificationsMode": "separate",
+      "appsName": "LG Salon App",
       "offAction": "none",
       "apps": [
         { "name": "Netflix", "appId": "netflix" },
@@ -125,12 +168,10 @@ It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-we
 ```
 
 ### Roadmap
-- TV accessory (power on and off)
-- Notifications on the TV screen
-- Volume control
+- Ideas? Open an issue on GitHub.
 
 ### Credits
-The webOS pairing manifest comes from [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv) by merdok (MIT). Using the same manifest is what lets this plugin reuse that plugin's pairing key.
+The webOS pairing manifest, and the HomeKit layout of the TV accessory (so migrations keep automations), come from [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv) by merdok (MIT). Using the same manifest is what lets this plugin reuse that plugin's pairing key.
 
 ### Support
 If this plugin helps you, you can support it on [PayPal](https://paypal.me/orenasher) ❤️

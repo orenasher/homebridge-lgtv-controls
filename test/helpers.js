@@ -55,6 +55,11 @@ export class FakeTv {
     this.sockets = new Set();
     this.subs = new Map(); // socket -> { fg, power }
     this.launches = [];
+    this.volume = 10;
+    this.mute = false;
+    this.toasts = [];
+    this.launchPoints = [{ appId: 'netflix', name: 'Netflix' }, { appId: 'youtube.leanback.v4', name: 'YouTube' }];
+    this.externalInputs = [{ appId: 'com.webos.app.hdmi1', name: 'HDMI 1' }];
     this.registrations = [];
     this.bigLaunchList = bigLaunchList;
     this.ssl = ssl;
@@ -131,6 +136,34 @@ export class FakeTv {
       setTimeout(() => this.setApp(payload.id), 50);
       return;
     }
+    if (type === 'subscribe' && uri === 'ssap://audio/getStatus') {
+      subs.audio = id;
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, volume: this.volume, mute: this.mute } });
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://audio/setVolume') {
+      this._send(socket, { type: 'response', id, payload: { returnValue: true } });
+      this.setAudio(payload.volume, this.mute);
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://audio/setMute') {
+      this._send(socket, { type: 'response', id, payload: { returnValue: true } });
+      this.setAudio(this.volume, payload.mute);
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://system.notifications/createToast') {
+      this.toasts.push(payload.message);
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, toastId: '1' } });
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://com.webos.applicationManager/listLaunchPoints') {
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, launchPoints: this.launchPoints.map((a) => ({ id: a.appId, title: a.name })) } });
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://tv/getExternalInputList') {
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, devices: this.externalInputs.map((a) => ({ id: a.appId, appId: a.appId, label: a.name })) } });
+      return;
+    }
     if (type === 'request' && uri === 'ssap://system/turnOff') {
       this._send(socket, { type: 'response', id, payload: { returnValue: true } });
       this.setPower('Suspend');
@@ -143,6 +176,14 @@ export class FakeTv {
     this.appId = appId;
     for (const [socket, s] of this.subs) {
       if (s.fg) this._send(socket, { type: 'response', id: s.fg, payload: { returnValue: true, appId } });
+    }
+  }
+
+  setAudio(volume, mute) {
+    this.volume = volume;
+    this.mute = mute;
+    for (const [socket, s] of this.subs) {
+      if (s.audio) this._send(socket, { type: 'response', id: s.audio, payload: { returnValue: true, volume, mute } });
     }
   }
 
@@ -164,9 +205,10 @@ class FakeCharacteristic {
   setValue(v) { this.value = v; return this; }
 }
 
-function charType(name, UUID) {
+function charType(name, UUID, consts = {}) {
   const C = class extends FakeCharacteristic { constructor() { super(name, UUID); } };
   C.UUID = UUID;
+  Object.assign(C, consts);
   return C;
 }
 
@@ -176,6 +218,7 @@ class FakeService {
     this.subtype = subtype;
     this.UUID = this.constructor.UUID;
     this.characteristics = new Map();
+    this.linked = [];
   }
   getCharacteristic(C) {
     if (!this.characteristics.has(C.UUID)) this.characteristics.set(C.UUID, new C());
@@ -183,7 +226,9 @@ class FakeService {
   }
   setCharacteristic(C, v) { this.getCharacteristic(C).value = v; return this; }
   testCharacteristic(C) { return this.characteristics.has(C.UUID); }
+  addCharacteristic(C) { return this.getCharacteristic(typeof C === 'function' ? C : C.constructor); }
   addOptionalCharacteristic() {}
+  addLinkedService(s) { this.linked.push(s); }
 }
 
 function serviceType(UUID) {
@@ -192,7 +237,14 @@ function serviceType(UUID) {
   return S;
 }
 
-const Service = { Switch: serviceType('49'), AccessoryInformation: serviceType('3E') };
+const Service = {
+  Switch: serviceType('49'),
+  AccessoryInformation: serviceType('3E'),
+  Television: serviceType('D8'),
+  TelevisionSpeaker: serviceType('113'),
+  InputSource: serviceType('D9'),
+  Lightbulb: serviceType('43'),
+};
 const Characteristic = {
   On: charType('On', '25'),
   Name: charType('Name', '23'),
@@ -201,18 +253,34 @@ const Characteristic = {
   Model: charType('Model', '21'),
   SerialNumber: charType('SerialNumber', '30'),
   FirmwareRevision: charType('FirmwareRevision', '52'),
+  Active: charType('Active', 'B0', { INACTIVE: 0, ACTIVE: 1 }),
+  ActiveIdentifier: charType('ActiveIdentifier', 'E7'),
+  SleepDiscoveryMode: charType('SleepDiscoveryMode', 'E8', { NOT_DISCOVERABLE: 0, ALWAYS_DISCOVERABLE: 1 }),
+  RemoteKey: charType('RemoteKey', 'E1', { REWIND: 0, FAST_FORWARD: 1, NEXT_TRACK: 2, PREVIOUS_TRACK: 3, ARROW_UP: 4, ARROW_DOWN: 5, ARROW_LEFT: 6, ARROW_RIGHT: 7, SELECT: 8, BACK: 9, EXIT: 10, PLAY_PAUSE: 11, INFORMATION: 15 }),
+  PowerModeSelection: charType('PowerModeSelection', 'DF'),
+  VolumeControlType: charType('VolumeControlType', 'E9', { NONE: 0, RELATIVE: 1, RELATIVE_WITH_CURRENT: 2, ABSOLUTE: 3 }),
+  VolumeSelector: charType('VolumeSelector', 'EA', { INCREMENT: 0, DECREMENT: 1 }),
+  Mute: charType('Mute', '11A'),
+  Volume: charType('Volume', '119'),
+  Brightness: charType('Brightness', '8'),
+  Identifier: charType('Identifier', 'E6'),
+  IsConfigured: charType('IsConfigured', 'D6', { NOT_CONFIGURED: 0, CONFIGURED: 1 }),
+  InputSourceType: charType('InputSourceType', 'DB', { OTHER: 0, HOME_SCREEN: 1, TUNER: 2, HDMI: 3, COMPOSITE_VIDEO: 4, S_VIDEO: 5, COMPONENT_VIDEO: 6, DVI: 7, AIRPLAY: 8, USB: 9, APPLICATION: 10 }),
+  TargetVisibilityState: charType('TargetVisibilityState', '134', { SHOWN: 0, HIDDEN: 1 }),
+  CurrentVisibilityState: charType('CurrentVisibilityState', '135', { SHOWN: 0, HIDDEN: 1 }),
 };
 
 class FakeAccessory {
-  constructor(displayName, UUID) {
+  constructor(displayName, UUID, category) {
     this.displayName = displayName;
     this.UUID = UUID;
+    this.category = category;
     this.context = {};
     this.services = [new Service.AccessoryInformation(displayName)];
   }
   getService(S) { return this.services.find((s) => s.UUID === S.UUID); }
   getServiceById(S, subtype) { return this.services.find((s) => s.UUID === S.UUID && s.subtype === subtype); }
-  addService(S, ...args) { const s = new S(...args); this.services.push(s); return s; }
+  addService(S, ...args) { const s = typeof S === 'function' ? new S(...args) : S; this.services.push(s); return s; }
   removeService(s) { this.services = this.services.filter((x) => x !== s); }
 }
 
@@ -222,12 +290,14 @@ export function fakeApi(storage) {
     hap: {
       Service,
       Characteristic,
-      Categories: { SWITCH: 8 },
+      Categories: { SWITCH: 8, LIGHTBULB: 5, TELEVISION: 31 },
       uuid: { generate: (s) => crypto.createHash('md5').update(s).digest('hex') },
     },
     platformAccessory: FakeAccessory,
     user: { storagePath: () => storage },
     registered: [],
+    external: [],
+    publishExternalAccessories: (p, accs) => api.external.push(...accs),
     unregistered: [],
     registerPlatformAccessories: (p, n, accs) => api.registered.push(...accs),
     updatePlatformAccessories: () => {},

@@ -263,3 +263,123 @@ test('namePrefix is added once to every switch name', async () => {
     await tv.stop();
   }
 });
+
+// ---------- 2.0: TV accessory, volume, notifications ----------
+
+function svc(acc, S, subtype) {
+  return acc.services.find((s) => s.UUID === S.UUID && s.subtype === subtype);
+}
+
+test('TV accessory keeps the homebridge-webos-tv identity and saved inputs', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'hb-'));
+  const legacy = path.join(storage, 'webosTv_living');
+  fs.mkdirSync(legacy);
+  fs.writeFileSync(path.join(legacy, 'inputIdentifiers_A823FE5CD926'), JSON.stringify({ 'com.webos.app.hdmi1': 0, netflix: 3 }));
+  fs.writeFileSync(path.join(legacy, 'inputsConfg_A823FE5CD926'), JSON.stringify({ 'com.webos.app.hdmi1': { visible: true, name: 'HDMI 1' }, netflix: { visible: false, name: 'Netflix' } }));
+  fs.writeFileSync(path.join(legacy, 'inputsAvailable_A823FE5CD926'), JSON.stringify([{ appId: 'com.webos.app.hdmi1', name: 'HDMI 1' }, { appId: 'netflix', name: 'Netflix' }]));
+  fs.mkdirSync(path.join(storage, '.webosTv'));
+  fs.writeFileSync(path.join(storage, '.webosTv', 'keyFile_127001_A823FE5CD926'), 'KEY-OLD');
+  const api = fakeApi(storage);
+  const log = fakeLog();
+  const platform = new LGTVControlsPlatform(log, {
+    platform: 'LGTVControls',
+    tvs: [{
+      name: 'LG TV', ip: '127.0.0.1', mac: MAC, port: tv.port, tvAccessory: true, inputsLimit: 20,
+      legacyPrefsDir: legacy, legacyInputs: [{ appId: 'com.webos.app.hdmi1', name: 'PS5 קונסולת משחקים' }],
+      volume: 'inside', notificationsMode: 'inside', notifications: ['דלת הכניסה נפתחה', 'לילה טוב ילדים'],
+    }],
+  }, api);
+  api.emit('didFinishLaunching');
+  const { Service: S, Characteristic: C } = api.hap;
+  try {
+    assert.equal(api.external.length, 1);
+    const acc = api.external[0];
+    assert.equal(acc.UUID, api.hap.uuid.generate(MAC + '127.0.0.1'), 'same UUID as homebridge-webos-tv');
+    assert.equal(acc.category, 31);
+    assert.ok(svc(acc, S.Television, 'tvService'));
+    assert.ok(svc(acc, S.TelevisionSpeaker, 'tvSpeakerService'));
+    assert.ok(svc(acc, S.Lightbulb, 'volumeService'));
+    assert.ok(svc(acc, S.Switch, 'notificationButtonService0'));
+    assert.ok(svc(acc, S.Switch, 'notificationButtonService1'));
+    const inputs = acc.services.filter((s) => s.UUID === S.InputSource.UUID);
+    assert.equal(inputs.length, 20);
+    assert.deepEqual(inputs.map((s) => s.subtype), Array.from({ length: 20 }, (_, i) => `input_${i}`));
+    // saved numbers kept, name from the old settings
+    const hdmi = svc(acc, S.InputSource, 'input_0');
+    assert.equal(hdmi.getCharacteristic(C.ConfiguredName).value, 'PS5 קונסולת משחקים');
+    assert.equal(hdmi.getCharacteristic(C.CurrentVisibilityState).value, C.CurrentVisibilityState.SHOWN);
+    const nf = svc(acc, S.InputSource, 'input_3');
+    assert.equal(nf.getCharacteristic(C.ConfiguredName).value, 'Netflix');
+    assert.equal(nf.getCharacteristic(C.CurrentVisibilityState).value, C.CurrentVisibilityState.HIDDEN);
+    assert.equal(api.registered.length, 0, 'nothing extra when everything is inside');
+
+    const dev = platform.tvs[0];
+    await waitFor(() => dev.client.connected);
+    // new app on the TV is learned automatically (YouTube was not saved)
+    await waitFor(() => [...dev.tvAccessory.inputs.values()].some((i) => i.appId === 'youtube.leanback.v4'));
+    const yt = [...dev.tvAccessory.inputs.entries()].find(([, i]) => i.appId === 'youtube.leanback.v4');
+    assert.ok(![0, 3].includes(yt[0]), 'did not take a saved number');
+    const saved = JSON.parse(fs.readFileSync(path.join(storage, '.lgtvControls', 'inputs_A823FE5CD926.json'), 'utf8'));
+    assert.equal(saved.identifiers['youtube.leanback.v4'], yt[0]);
+
+    // active input follows the TV
+    const tvs = svc(acc, S.Television, 'tvService');
+    tv.setApp('netflix');
+    await waitFor(() => tvs.getCharacteristic(C.ActiveIdentifier).value === 3);
+    // choosing an input opens the app
+    tvs.getCharacteristic(C.ActiveIdentifier).setter(0);
+    await waitFor(() => tv.launches.includes('com.webos.app.hdmi1'));
+
+    // volume dimmer
+    const bulb = svc(acc, S.Lightbulb, 'volumeService');
+    await waitFor(() => bulb.getCharacteristic(C.Brightness).value === 10);
+    bulb.getCharacteristic(C.Brightness).setter(25);
+    await waitFor(() => tv.volume === 25);
+    bulb.getCharacteristic(C.On).setter(false);
+    await waitFor(() => tv.mute === true);
+    await waitFor(() => bulb.getCharacteristic(C.On).value === false);
+
+    // notification
+    svc(acc, S.Switch, 'notificationButtonService1').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.includes('לילה טוב ילדים'));
+
+    // power off from the TV tile
+    tvs.getCharacteristic(C.Active).setter(0);
+    await waitFor(() => tv.power === 'Suspend');
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('volume and notifications as their own accessories, apps group unchanged', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({
+    tv,
+    apps: APPS,
+    extra: { tvAccessory: true, volume: 'separate', notifications: ['שקט'], notificationsName: 'הודעות סלון' },
+  });
+  const { Service: S, Characteristic: C } = api.hap;
+  try {
+    assert.equal(api.external.length, 1);
+    const tvAcc = api.external[0];
+    assert.ok(!svc(tvAcc, S.Lightbulb, 'volumeService'));
+    assert.equal(api.registered.length, 3);
+    const appsAcc = api.registered.find((a) => a.UUID === api.hap.uuid.generate('homebridge-lgtv-controls:A823FE5CD926'));
+    assert.ok(appsAcc, 'apps group keeps its 1.x identity');
+    const vol = api.registered.find((a) => a.displayName === 'עוצמת הקול');
+    const notes = api.registered.find((a) => a.displayName === 'הודעות סלון');
+    assert.ok(vol && notes);
+    await waitFor(() => platform.tvs[0].client.connected);
+    svc(vol, S.Lightbulb, 'volume').getCharacteristic(C.Brightness).setter(40);
+    await waitFor(() => tv.volume === 40);
+    svc(notes, S.Switch, 'notify:0').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.includes('שקט'));
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

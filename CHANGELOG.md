@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.0 (2026-12-05)
+
+### מה חדש
+- **אביזר טלוויזיה:** הדלקה וכיבוי, שלט ב-iPhone ובחירת מקור.
+- **מקורות שנלמדים לבד:** כל האפליקציות והכניסות שמותקנות בטלוויזיה מופיעות כמקורות, ואפליקציה חדשה נוספת אוטומטית.
+- **עמעם "עוצמת הקול":** בהירות היא הווליום, כיבוי הוא השתקה. בתוך הטלוויזיה או כאביזר נפרד.
+- **הודעות על מסך הטלוויזיה:** מתג לכל הודעה. בתוך הטלוויזיה או כקבוצה נפרדת.
+- **מעבר מלא מ-homebridge-webos-tv בלי לבנות אוטומציות מחדש:** אותה זהות HomeKit, אותם שירותים ואותם מספרי מקורות. פקודת מעבר אחת מעבירה את כל הטלוויזיות.
+- מתגי האפליקציות נשארים בדיוק כמו שהיו. לשם הקבוצה יש עכשיו הגדרה משלה ("שם קבוצת מתגי האפליקציות").
+
+### What's new
+- **TV accessory:** power, the iPhone remote and input selection.
+- **Self-learning inputs:** every app and input installed on the TV shows up as an input, and new apps are added automatically.
+- **"עוצמת הקול" volume dimmer:** brightness is the volume, off is mute. Inside the TV or as its own accessory.
+- **On-screen messages:** one switch per message. Inside the TV or as their own group.
+- **Full move from homebridge-webos-tv without rebuilding automations:** same HomeKit identity, same services and same input numbers. One migration command moves all TVs.
+- App switches stay exactly as they were. The group name now has its own option ("App switches group name").
+
 ## 1.1.1 (2026-12-05)
 
 ### מה חדש

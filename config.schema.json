@@ -2,7 +2,7 @@
   "pluginAlias": "LGTVControls",
   "pluginType": "platform",
   "singular": true,
-  "headerDisplay": "Stable Apple Home switches for the apps on your LG webOS TV. Each TV becomes one group of switches, one switch per app. / מתגים יציבים ב-Apple Home לאפליקציות של טלוויזיית LG. כל טלוויזיה היא קבוצת מתגים, מתג לכל אפליקציה.",
+  "headerDisplay": "Your LG webOS TVs in Apple Home: a TV accessory with power and all the TV's apps as inputs, a volume dimmer, on-screen message switches and stable app switches. / טלוויזיות LG ב-Apple Home: אביזר טלוויזיה עם הדלקה וכל האפליקציות כמקורות, עמעם לעוצמת הקול, מתגי הודעות על המסך ומתגי אפליקציות יציבים.",
   "footerDisplay": "If homebridge-webos-tv is already paired with the TV, its pairing key is reused automatically. / אם הפלאגין homebridge-webos-tv כבר מחובר לטלוויזיה, המפתח שלו משמש אוטומטית.",
   "schema": {
     "type": "object",
@@ -20,10 +20,10 @@
           "type": "object",
           "properties": {
             "name": {
-              "title": "Switch group name / שם קבוצת המתגים",
+              "title": "TV name / שם הטלוויזיה",
               "type": "string",
               "required": true,
-              "placeholder": "LG Salon App"
+              "placeholder": "LG TV"
             },
             "ip": {
               "title": "TV IP address",
@@ -49,9 +49,24 @@
               "type": "string",
               "default": "none",
               "oneOf": [
-                { "title": "Do nothing (switch returns to on) / לא לעשות כלום", "enum": ["none"] },
-                { "title": "Go to the TV home screen / לחזור למסך הבית", "enum": ["home"] },
-                { "title": "Turn the TV off / לכבות את הטלוויזיה", "enum": ["off"] }
+                {
+                  "title": "Do nothing (switch returns to on) / לא לעשות כלום",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                {
+                  "title": "Go to the TV home screen / לחזור למסך הבית",
+                  "enum": [
+                    "home"
+                  ]
+                },
+                {
+                  "title": "Turn the TV off / לכבות את הטלוויזיה",
+                  "enum": [
+                    "off"
+                  ]
+                }
               ]
             },
             "apps": {
@@ -79,9 +94,24 @@
               "type": "string",
               "default": "auto",
               "oneOf": [
-                { "title": "Automatic", "enum": ["auto"] },
-                { "title": "Always (newer TVs)", "enum": ["true"] },
-                { "title": "Never", "enum": ["false"] }
+                {
+                  "title": "Automatic",
+                  "enum": [
+                    "auto"
+                  ]
+                },
+                {
+                  "title": "Always (newer TVs)",
+                  "enum": [
+                    "true"
+                  ]
+                },
+                {
+                  "title": "Never",
+                  "enum": [
+                    "false"
+                  ]
+                }
               ]
             },
             "broadcastAddress": {
@@ -100,6 +130,92 @@
               "title": "Pairing key file (optional)",
               "type": "string",
               "description": "Leave empty. The key of homebridge-webos-tv is found automatically."
+            },
+            "tvAccessory": {
+              "title": "TV accessory (power + inputs) / אביזר טלוויזיה (הדלקה + מקורות)",
+              "type": "boolean",
+              "default": false,
+              "description": "The inputs are learned from the apps installed on the TV. New apps are added automatically. / המקורות נלמדים מהאפליקציות שמותקנות בטלוויזיה, ואפליקציות חדשות נוספות לבד."
+            },
+            "volume": {
+              "title": "Volume dimmer / עמעם עוצמת קול",
+              "type": "string",
+              "default": "none",
+              "oneOf": [
+                {
+                  "title": "None / ללא",
+                  "enum": [
+                    "none"
+                  ]
+                },
+                {
+                  "title": "Its own accessory / אביזר נפרד",
+                  "enum": [
+                    "separate"
+                  ]
+                },
+                {
+                  "title": "Inside the TV accessory / בתוך אביזר הטלוויזיה",
+                  "enum": [
+                    "inside"
+                  ]
+                }
+              ]
+            },
+            "volumeName": {
+              "title": "Volume dimmer name / שם העמעם",
+              "type": "string",
+              "placeholder": "עוצמת הקול"
+            },
+            "notifications": {
+              "title": "On-screen messages / הודעות על המסך",
+              "type": "array",
+              "items": {
+                "title": "Message / הודעה",
+                "type": "string"
+              }
+            },
+            "notificationsMode": {
+              "title": "Message switches / מתגי ההודעות",
+              "type": "string",
+              "default": "separate",
+              "oneOf": [
+                {
+                  "title": "Their own group / קבוצה נפרדת",
+                  "enum": [
+                    "separate"
+                  ]
+                },
+                {
+                  "title": "Inside the TV accessory / בתוך אביזר הטלוויזיה",
+                  "enum": [
+                    "inside"
+                  ]
+                }
+              ]
+            },
+            "notificationsName": {
+              "title": "Message group name / שם קבוצת ההודעות",
+              "type": "string",
+              "placeholder": "הודעות"
+            },
+            "appsName": {
+              "title": "App switches group name / שם קבוצת מתגי האפליקציות",
+              "type": "string",
+              "placeholder": "LG Salon App"
+            },
+            "inputsLimit": {
+              "title": "Max inputs / מספר מקורות מרבי",
+              "type": "integer",
+              "default": 45,
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Keep the number homebridge-webos-tv used (inputSourcesLimit). / השאר את המספר שהיה בפלאגין הישן."
+            },
+            "legacyPrefsDir": {
+              "title": "homebridge-webos-tv data folder (migration)",
+              "type": "string",
+              "description": "Where homebridge-webos-tv saved the inputs (prefsDir). Empty = the default .webosTv folder."
             }
           }
         }
@@ -118,20 +234,65 @@
         {
           "type": "flex",
           "flex-flow": "row wrap",
-          "items": ["tvs[].ip", "tvs[].mac"]
-        },
-        "tvs[].namePrefix",
-        "tvs[].offAction",
-        {
-          "key": "tvs[].apps",
-          "type": "array",
-          "orderable": true,
-          "buttonText": "Add app / הוסף אפליקציה",
           "items": [
+            "tvs[].ip",
+            "tvs[].mac"
+          ]
+        },
+        {
+          "type": "fieldset",
+          "title": "TV accessory / אביזר טלוויזיה",
+          "expandable": true,
+          "expanded": true,
+          "items": [
+            "tvs[].tvAccessory",
+            "tvs[].volume",
+            "tvs[].volumeName"
+          ]
+        },
+        {
+          "type": "fieldset",
+          "title": "On-screen messages / הודעות על המסך",
+          "expandable": true,
+          "expanded": false,
+          "items": [
+            "tvs[].notificationsMode",
+            "tvs[].notificationsName",
             {
-              "type": "flex",
-              "flex-flow": "row wrap",
-              "items": ["tvs[].apps[].name", "tvs[].apps[].appId"]
+              "key": "tvs[].notifications",
+              "type": "array",
+              "orderable": true,
+              "buttonText": "Add message / הוסף הודעה",
+              "items": [
+                "tvs[].notifications[]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fieldset",
+          "title": "App switches / מתגי אפליקציות",
+          "expandable": true,
+          "expanded": false,
+          "items": [
+            "tvs[].appsName",
+            "tvs[].namePrefix",
+            "tvs[].offAction",
+            {
+              "key": "tvs[].apps",
+              "type": "array",
+              "orderable": true,
+              "buttonText": "Add app / הוסף אפליקציה",
+              "items": [
+                {
+                  "type": "flex",
+                  "flex-flow": "row wrap",
+                  "items": [
+                    "tvs[].apps[].name",
+                    "tvs[].apps[].appId"
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -140,7 +301,14 @@
           "title": "Advanced / מתקדם",
           "expandable": true,
           "expanded": false,
-          "items": ["tvs[].ssl", "tvs[].broadcastAddress", "tvs[].wakeTimeout", "tvs[].keyFile"]
+          "items": [
+            "tvs[].ssl",
+            "tvs[].broadcastAddress",
+            "tvs[].wakeTimeout",
+            "tvs[].keyFile",
+            "tvs[].inputsLimit",
+            "tvs[].legacyPrefsDir"
+          ]
         }
       ]
     }
