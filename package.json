@@ -1,0 +1,50 @@
+{
+  "name": "homebridge-lgtv-controls",
+  "displayName": "LG TV Controls",
+  "version": "1.0.0",
+  "description": "Stable Apple Home switches for the apps on your LG webOS TV. Each app is a regular switch, not part of a TV accessory, so your automations stay put.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0-beta.0"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "homekit",
+    "lg",
+    "lgtv",
+    "webos",
+    "tv",
+    "apps",
+    "switch"
+  ],
+  "author": "Oren Asher",
+  "license": "MIT",
+  "funding": {
+    "type": "paypal",
+    "url": "https://paypal.me/orenasher"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orenasher/homebridge-lgtv-controls.git"
+  },
+  "bugs": {
+    "url": "https://github.com/orenasher/homebridge-lgtv-controls/issues"
+  },
+  "homepage": "https://github.com/orenasher/homebridge-lgtv-controls#readme",
+  "dependencies": {}
+}
