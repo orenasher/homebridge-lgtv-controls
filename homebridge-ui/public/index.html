@@ -76,7 +76,8 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
-      selected: 'נבחרו', saveHint: 'בסיום לוחצים "שמור" למטה ומפעילים מחדש את Homebridge.',
+      selected: 'נבחרו',
+      keepInside: 'להשאיר גם בתוך הטלוויזיה (בזמן המעבר)', keepInsideHint: 'ההודעות יופיעו בשני המקומות. אחרי שתעביר את האוטומציות למתגים החדשים, כבה את זה.', saveHint: 'בסיום לוחצים "שמור" למטה ומפעילים מחדש את Homebridge.',
       newTv: 'טלוויזיה חדשה', count: (n) => `${n} אפליקציות`,
     },
     en: {
@@ -96,7 +97,8 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
-      selected: 'selected', saveHint: 'When done, tap "Save" below and restart Homebridge.',
+      selected: 'selected',
+      keepInside: 'Keep a copy inside the TV (while moving)', keepInsideHint: 'Messages appear in both places. After moving your automations to the new switches, turn this off.', saveHint: 'When done, tap "Save" below and restart Homebridge.',
       newTv: 'New TV', count: (n) => `${n} apps`,
     },
   };
@@ -160,7 +162,10 @@
     if (notesOn) {
       const mode = tv.notificationsMode || 'separate';
       h += `<div class="sub">` + row(t.inside, t.insideOff, 'notesInside', mode === 'inside');
-      if (moved('notificationsMode', mode)) h += `<div class="note">${t.moveNote}</div>`;
+      if (o.notificationsMode === 'inside' && mode !== 'inside') {
+        h += row(t.keepInside, t.keepInsideHint, 'notesBoth', mode === 'both');
+        if (mode !== 'both') h += `<div class="note">${t.moveNote}</div>`;
+      } else if (moved('notificationsMode', mode)) h += `<div class="note">${t.moveNote}</div>`;
       if (mode !== 'inside') {
         h += row(t.rename, '', 'notesRename', tv.notificationsName !== undefined);
         if (tv.notificationsName !== undefined) h += `<div class="field"><input class="in-x" data-f="notificationsName" value="${esc(tv.notificationsName)}" placeholder="הודעות"></div>`;
@@ -310,7 +315,8 @@
         tv.notificationsMode = on ? (orig(tv).notificationsMode && orig(tv).notificationsMode !== 'none' ? orig(tv).notificationsMode : 'separate') : 'none';
         if (on && !(tv.notifications || []).length) tv.notifications = [''];
       }
-      else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : 'separate';
+      else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : (orig(tv).notificationsMode === 'inside' ? 'both' : 'separate');
+      else if (k === 'notesBoth') tv.notificationsMode = on ? 'both' : 'separate';
       else if (k === 'notesRename') { if (on) tv.notificationsName = 'הודעות'; else delete tv.notificationsName; }
       else if (k === 'appsOn') { tv.appsEnabled = on; tv._appsOn = on; if (on) loadApps(tv); }
       else if (k === 'appsRename') { if (on) tv.appsName = tv.appsName || `${tv.name} Apps`; else delete tv.appsName; }

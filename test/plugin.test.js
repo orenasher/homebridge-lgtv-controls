@@ -383,3 +383,21 @@ test('volume and notifications as their own accessories, apps group unchanged', 
     await tv.stop();
   }
 });
+
+test('messages in both places while moving', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { tvAccessory: true, notifications: ['שקט'], notificationsMode: 'both' } });
+  const { Service: S, Characteristic: C } = api.hap;
+  try {
+    assert.ok(svc(api.external[0], S.Switch, 'notificationButtonService0'), 'still inside the TV');
+    const group = api.registered.find((a) => a.displayName === 'הודעות');
+    assert.ok(group && svc(group, S.Switch, 'notify:0'), 'and in its own group');
+    await waitFor(() => platform.tvs[0].client.connected);
+    svc(group, S.Switch, 'notify:0').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.includes('שקט'));
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

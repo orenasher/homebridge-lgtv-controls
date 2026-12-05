@@ -193,6 +193,12 @@
                   ]
                 },
                 {
+                  "title": "Both, while moving / בשני המקומות, בזמן מעבר",
+                  "enum": [
+                    "both"
+                  ]
+                },
+                {
                   "title": "Off / כבוי",
                   "enum": [
                     "none"

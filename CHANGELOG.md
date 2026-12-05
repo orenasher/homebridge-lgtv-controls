@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0 (2026-12-05)
+
+### What's new
+- **Move on-screen messages into the bridge safely:** when you switch messages from "inside the TV" to their own group, they stay in both places for now ("Keep a copy inside the TV"). Move your automations to the new switches, then turn the copy off. Nothing breaks in between.
+- New option for messages: "Both, while moving".
+
+### מה חדש
+- **העברת ההודעות לתוך הגשר בלי לשבור כלום:** כשמעבירים את ההודעות מ"בתוך הטלוויזיה" לקבוצה נפרדת, הן נשארות זמנית בשני המקומות ("להשאיר גם בתוך הטלוויזיה"). מעבירים את האוטומציות למתגים החדשים, ואז מכבים את ההעתק. בינתיים שום דבר לא נשבר.
+- אפשרות חדשה להודעות: "בשני המקומות, בזמן מעבר".
+
 ## 2.2.0 (2026-12-05)
 
 ### What's new
