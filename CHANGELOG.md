@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.1 (2026-12-05)
+
+### מה חדש
+- תיקון: שגיאה אדומה (EPIPE) בלוג כשנסגר מסך ההגדרות של הפלאגין. השגיאה לא השפיעה על הטלוויזיות.
+
+### What's new
+- Fix: a red error (EPIPE) in the log when the plugin settings screen closed. It did not affect the TVs.
+
 ## 2.1.0 (2026-12-05)
 
 ### מה חדש

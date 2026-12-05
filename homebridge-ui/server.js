@@ -14,9 +14,20 @@ const storage = process.env.HOMEBRIDGE_STORAGE_PATH || '/var/lib/homebridge';
 const handlers = new Map();
 const quiet = { info() {}, warn() {}, error() {}, debug() {} };
 
+// The Homebridge UI closes this helper when the settings screen closes.
+// A message sent just then must not crash it.
+process.on('error', () => {});
 function send(msg) {
   if (process.send && process.connected) {
-    process.send(msg);
+    try {
+      process.send(msg, (err) => {
+        if (err) {
+          process.exit(0);
+        }
+      });
+    } catch (e) {
+      process.exit(0);
+    }
   }
 }
 
