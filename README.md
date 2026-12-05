@@ -52,6 +52,11 @@
 | כתובת שידור ל-Wake-on-LAN | ברירת מחדל `255.255.255.255` |
 | זמן המתנה להדלקה | כמה שניות לחכות שהטלוויזיה תידלק לפני פתיחת האפליקציה (ברירת מחדל 30) |
 
+### מה מתוכנן
+- אביזר טלוויזיה (הדלקה וכיבוי)
+- הודעות על מסך הטלוויזיה
+- שליטה בעוצמת הקול
+
 ### תמיכה
 אם הפלאגין עוזר לך, אפשר לתמוך ב-[PayPal](https://paypal.me/orenasher) ❤️
 
@@ -118,6 +123,11 @@ It works alongside [homebridge-webos-tv](https://github.com/merdok/homebridge-we
   ]
 }
 ```
+
+### Roadmap
+- TV accessory (power on and off)
+- Notifications on the TV screen
+- Volume control
 
 ### Credits
 The webOS pairing manifest comes from [homebridge-webos-tv](https://github.com/merdok/homebridge-webos-tv) by merdok (MIT). Using the same manifest is what lets this plugin reuse that plugin's pairing key.
