@@ -46,5 +46,9 @@
     "url": "https://github.com/orenasher/homebridge-lgtv-controls/issues"
   },
   "homepage": "https://github.com/orenasher/homebridge-lgtv-controls#readme",
-  "dependencies": {}
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
 }
