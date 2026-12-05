@@ -3,8 +3,10 @@ name: Publish to npm
 on:
   release:
     types: [published]
+  # publishes when a new version reaches main (an already published version is skipped)
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
 
 permissions:
