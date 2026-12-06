@@ -425,6 +425,7 @@ test('sleep timer and bedtime turn the TV off, as their own accessories', async 
   });
   const { Service: S, Characteristic: C } = api.hap;
   const dev = platform.tvs[0];
+  dev.bedtime.now = () => new Date(2026, 11, 6, 12, 0); // outside the window, whatever the real time is
   try {
     assert.equal(dev.tag, 'חדר הורים');
     assert.equal(dev.name, 'LG TV', 'Apple Home name unchanged');
