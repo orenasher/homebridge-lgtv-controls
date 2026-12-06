@@ -190,7 +190,7 @@
     if (notesOn) {
       const mode = tv.notificationsMode || 'separate';
       h += `<div class="sub">` + row(t.inside, t.insideOff, 'notesInside', mode === 'inside');
-      if (o.notificationsMode === 'inside' && mode !== 'inside') {
+      if (mode === 'both' || (o.notificationsMode === 'inside' && mode !== 'inside')) {
         h += row(t.keepInside, t.keepInsideHint, 'notesBoth', mode === 'both');
         if (mode !== 'both') h += `<div class="note">${t.moveNote}</div>`;
       } else if (moved('notificationsMode', mode)) h += `<div class="note">${t.moveNote}</div>`;
@@ -378,7 +378,7 @@
         tv.notificationsMode = on ? (orig(tv).notificationsMode && orig(tv).notificationsMode !== 'none' ? orig(tv).notificationsMode : 'separate') : 'none';
         if (on && !(tv.notifications || []).length) tv.notifications = [''];
       }
-      else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : (orig(tv).notificationsMode === 'inside' ? 'both' : 'separate');
+      else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : (['inside', 'both'].includes(orig(tv).notificationsMode) ? 'both' : 'separate');
       else if (k === 'notesBoth') tv.notificationsMode = on ? 'both' : 'separate';
       else if (k === 'notesRename') { if (on) tv.notificationsName = 'הודעות'; else delete tv.notificationsName; }
       else if (k === 'appsPrefixOn') {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.1 (2026-12-06)
+
+### What's new
+- Fix: when messages were in both places (inside the TV and in their own group), the settings screen showed "Inside the TV accessory" as off but did not show the "Keep a copy inside the TV" switch. It now shows it, so you can see why the messages still appear inside the TV, and turn the copy off when you are ready.
+
+### מה חדש
+- תיקון: כשההודעות היו בשני המקומות (בתוך הטלוויזיה ובקבוצה נפרדת), מסך ההגדרות הראה "בתוך אביזר הטלוויזיה" כבוי, אבל לא הציג את המתג "להשאיר גם בתוך הטלוויזיה". עכשיו הוא מוצג, כך שרואים למה ההודעות עדיין בתוך הטלוויזיה, ואפשר לכבות את ההעתק כשמוכנים.
+
 ## 2.5.0 (2026-12-05)
 
 ### What's new
