@@ -80,7 +80,7 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
-      selected: 'נבחרו',
+      selected: 'נבחרו', longMsg: 'הודעה שנשארת על המסך יותר זמן (עם כפתור אישור)',
       label: 'שם בפלאגין', labelHint: 'רק כאן ובלוג, כדי להבדיל בין הטלוויזיות', labelPh: 'למשל: חדר הורים',
       homeName: 'שם ב-Apple Home', homeNameHint: 'שינוי כאן משנה את השם גם ב-Home',
       sleep: 'טיימר שינה', sleepHint: 'מתג לכל משך זמן. בסוף הזמן הטלוויזיה נכבית', sleepMin: 'דקות (מופרד בפסיקים)',
@@ -107,7 +107,7 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
-      selected: 'selected',
+      selected: 'selected', longMsg: 'Message that stays on the screen longer (with an OK button)',
       label: 'Name in the plugin', labelHint: 'Only here and in the log, to tell your TVs apart', labelPh: 'e.g. Parents bedroom',
       homeName: 'Name in Apple Home', homeNameHint: 'Changing it also renames the TV in Home',
       sleep: 'Sleep timer', sleepHint: 'One switch per duration. When time is up, the TV turns off', sleepMin: 'Minutes (comma separated)',
@@ -152,6 +152,9 @@
     const w = String(word || '').trim();
     return w && String(name).toLowerCase().startsWith(w.toLowerCase() + ' ') ? String(name).slice(w.length + 1) : name;
   };
+
+  const msgText = (m) => (typeof m === 'string' ? m : (m && m.message) || '');
+  const trimTail = (list) => { while (list.length && !msgText(list[list.length - 1])) list.pop(); return list; };
 
   function tvCard(tv, i) {
     const o = orig(tv);
@@ -199,9 +202,18 @@
         if (tv.notificationsName !== undefined) h += `<div class="field"><input class="in-x" data-f="notificationsName" value="${esc(tv.notificationsName)}" placeholder="הודעות"></div>`;
       }
       h += prefixRow('notesPrefixOn', 'notificationsPrefix', tv.notificationsPrefix);
-      (tv.notifications || []).forEach((m, j) => {
-        h += `<div class="msg"><input class="in-x" dir="auto" data-msg="${j}" value="${esc(m)}" placeholder="${t.msgPh}"><button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
+      const list = tv.notifications || [];
+      const lastFull = list.reduce((acc, m, j) => (msgText(m) ? j : acc), -1);
+      list.forEach((m, j) => {
+        // a removed message keeps its place (empty), so the switches after it do not move
+        if (!msgText(m) && j < lastFull) return;
+        const long = typeof m === 'object' && m && m.long === true;
+        const nm = typeof m === 'object' && m && m.name ? `<small class="muted" dir="auto">🏠 ${esc(m.name)}</small>` : '';
+        h += `<div class="msg"><div style="flex:1;min-width:0"><input class="in-x" dir="auto" data-msg="${j}" value="${esc(msgText(m))}" placeholder="${t.msgPh}">${nm}</div>
+          <button class="btn-x small ${long ? 'primary' : ''}" data-act="longMsg" data-j="${j}" title="${t.longMsg}">⏱</button>
+          <button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
       });
+      h += `<div class="muted" style="margin:4px 0 8px">⏱ ${t.longMsg}</div>`;
       h += `<button class="btn-x small" data-act="addMsg">＋ ${t.addMsg}</button></div>`;
     }
 
@@ -342,7 +354,16 @@
         tv.notifications = [...(tv.notifications || []), '']; save(); render();
         app.querySelector(`[data-i="${i}"] [data-msg="${tv.notifications.length - 1}"]`)?.focus(); break;
       case 'delMsg':
-        tv.notifications.splice(Number(el.dataset.j), 1); save(); render(); break;
+        tv.notifications[Number(el.dataset.j)] = ''; trimTail(tv.notifications); save(); render(); break;
+      case 'longMsg': {
+        const j = Number(el.dataset.j);
+        const m = tv.notifications[j];
+        if (!msgText(m)) break;
+        const obj = typeof m === 'object' ? { ...m } : { message: m };
+        if (obj.long) delete obj.long; else obj.long = true;
+        tv.notifications[j] = Object.keys(obj).length === 1 ? obj.message : obj;
+        save(); render(); break;
+      }
       case 'loadApps': loadApps(tv, true); break;
       case 'day': {
         const d = Number(el.dataset.d);
@@ -422,7 +443,9 @@
     } else if (el.dataset.n) {
       const v = Number(el.value); if (Number.isFinite(v) && v > 0) tv[el.dataset.n] = v;
     } else if (el.dataset.msg !== undefined) {
-      tv.notifications[Number(el.dataset.msg)] = el.value;
+      const j = Number(el.dataset.msg);
+      const m = tv.notifications[j];
+      if (typeof m === 'object' && m) m.message = el.value; else tv.notifications[j] = el.value;
     } else if (el.dataset.appname) {
       const a = (tv.apps || []).find((x) => x.appId === el.dataset.appname); if (a) a.name = el.value.trim() || a.appId;
     } else return;
@@ -436,7 +459,9 @@
     const out = JSON.parse(JSON.stringify(arr));
     for (const tv of out[0].tvs || []) {
       delete tv._appsOn;
-      if (tv.notifications) tv.notifications = tv.notifications.map((m) => String(m).trim()).filter(Boolean);
+      if (tv.notifications) {
+        tv.notifications = trimTail(tv.notifications.map((m) => (typeof m === 'object' && m ? { ...m, message: String(m.message || '').trim() } : String(m ?? '').trim())));
+      }
       if (tv.appsEnabled !== false) delete tv.appsEnabled;
     }
     return origUpdate(out);

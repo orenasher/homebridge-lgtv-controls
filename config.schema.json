@@ -172,7 +172,7 @@
               "type": "array",
               "items": {
                 "title": "Message / הודעה",
-                "type": "string"
+                "description": "Text, or { message, name, long }"
               }
             },
             "notificationsMode": {
@@ -304,6 +304,13 @@
               "title": "Word before every message switch name / מילה בתחילת שם כל מתג הודעה",
               "type": "string",
               "placeholder": "LGTV"
+            },
+            "longMessageSeconds": {
+              "title": "Seconds a long message stays on the screen / שניות שהודעה ארוכה נשארת על המסך",
+              "type": "integer",
+              "default": 20,
+              "minimum": 2,
+              "maximum": 120
             }
           }
         }

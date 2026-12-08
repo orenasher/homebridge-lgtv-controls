@@ -478,3 +478,37 @@ test('optional word before message switch names', async () => {
     await tv.stop();
   }
 });
+
+test('long security message: own switch name, stays on screen, then closes', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({
+    tv,
+    apps: [],
+    extra: {
+      notificationsPrefix: 'LG',
+      longMessageSeconds: 2,
+      notifications: ['שקט', { message: '🚨 אזהרת אבטחה: מישהו סורק את הרשת', name: 'אבטחה מישהו סורק את הרשת', long: true }],
+    },
+  });
+  const { Service: S, Characteristic: C } = api.hap;
+  const dev = platform.tvs[0];
+  try {
+    const group = api.registered.find((a) => a.displayName === 'הודעות');
+    assert.equal(svc(group, S.Switch, 'notify:0').getCharacteristic(C.ConfiguredName).value, 'LG שקט', 'existing switch unchanged');
+    assert.equal(svc(group, S.Switch, 'notify:1').getCharacteristic(C.ConfiguredName).value, 'LG אבטחה מישהו סורק את הרשת');
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    svc(group, S.Switch, 'notify:1').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.alerts.includes('🚨 אזהרת אבטחה: מישהו סורק את הרשת'));
+    assert.equal(tv.toasts.length, 0, 'shown as an alert, not a toast');
+    await waitFor(() => tv.closedAlerts.length === 1, 4000);
+
+    // a TV that refuses alerts still shows the message
+    tv.noAlerts = true;
+    svc(group, S.Switch, 'notify:1').getCharacteristic(C.On).setter(true);
+    await waitFor(() => tv.toasts.includes('🚨 אזהרת אבטחה: מישהו סורק את הרשת'));
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

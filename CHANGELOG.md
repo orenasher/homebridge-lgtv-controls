@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.0 (2026-12-08)
+
+### What's new
+- **Messages that stay on the screen longer:** a message can be marked ⏱ in the settings. It then shows as a webOS alert with an OK button and closes by itself after 20 seconds (option "longMessageSeconds"), instead of a toast that disappears after a few seconds. A TV that does not allow alerts shows the message three times in a row instead.
+- **A switch name of its own for a message:** a message can have a different switch name in Home than the text on the screen, e.g. the screen shows "🚨 אזהרת אבטחה: מישהו סורק את הרשת" and the switch is "LG אבטחה מישהו סורק את הרשת".
+- **Fix: removing a message no longer moves the other message switches.** Before, removing a message from the middle of the list shifted the switches after it, so an automation could show a different message. Now the removed message keeps its place and the other switches stay exactly as they were.
+
+### מה חדש
+- **הודעות שנשארות על המסך יותר זמן:** אפשר לסמן הודעה ב-⏱ במסך ההגדרות. היא מופיעה כחלון התראה של webOS עם כפתור אישור, ונסגרת לבד אחרי 20 שניות (הגדרה "longMessageSeconds"), במקום הודעה קטנה שנעלמת אחרי כמה שניות. בטלוויזיה שלא מאפשרת חלון התראה, ההודעה מוצגת שלוש פעמים ברצף.
+- **שם מתג משלה להודעה:** להודעה יכול להיות שם מתג ב-Home ששונה מהטקסט על המסך. למשל, על המסך מופיע "🚨 אזהרת אבטחה: מישהו סורק את הרשת", והמתג נקרא "LG אבטחה מישהו סורק את הרשת".
+- **תיקון: מחיקת הודעה כבר לא מזיזה את שאר מתגי ההודעות.** קודם, מחיקת הודעה מאמצע הרשימה הזיזה את המתגים שאחריה, ואוטומציה יכלה להציג הודעה אחרת. עכשיו ההודעה שנמחקה שומרת על המקום שלה, ושאר המתגים נשארים בדיוק כמו שהיו.
+
 ## 2.5.1 (2026-12-06)
 
 ### What's new

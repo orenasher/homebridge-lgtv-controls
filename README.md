@@ -40,7 +40,8 @@ Homebridge UI → Plugins → LG TV Controls → Settings:
 5. **Name in the plugin** is only for you (settings screen and log). **Name in Apple Home** is what Home shows.
 6. **Sleep timer:** switch it on and choose the minutes. Each duration becomes a switch in the "Sleep timer" group.
 7. **Bedtime:** choose the hours, the nights and the message. A "Bedtime" switch in Home turns the limit on and off.
-8. For app switches, tick apps from the list. The list fills in by itself once the TV has been on with the plugin running.
+8. For app switches, tick apps from the list.
+   - On-screen messages: tap ⏱ next to a message to make it stay on the screen longer (an alert with an OK button that closes by itself after 20 seconds). The list fills in by itself once the TV has been on with the plugin running.
 9. Tap **Save** and restart Homebridge.
 
 ### Installation, step by step
@@ -152,7 +153,8 @@ Tested on an LG webOS 4.0 TV.
 5. **שם בפלאגין** הוא רק בשבילך (מסך ההגדרות והלוג). **שם ב-Apple Home** הוא מה ש-Home מציג.
 6. **טיימר שינה:** מדליקים ובוחרים דקות. כל משך זמן הופך למתג בקבוצת "טיימר שינה".
 7. **הגבלת זמן:** בוחרים שעות, לילות והודעה. מתג "הגבלת זמן" ב-Home מפעיל ומבטל.
-8. במתגי האפליקציות מסמנים את האפליקציות מהרשימה. הרשימה מתמלאת לבד אחרי שהטלוויזיה דולקת פעם אחת עם הפלאגין.
+8. במתגי האפליקציות מסמנים את האפליקציות מהרשימה.
+   - הודעות על המסך: לוחצים ⏱ ליד הודעה כדי שתישאר על המסך יותר זמן (חלון עם כפתור אישור שנסגר לבד אחרי 20 שניות). הרשימה מתמלאת לבד אחרי שהטלוויזיה דולקת פעם אחת עם הפלאגין.
 9. לוחצים **שמור** ומפעילים מחדש את Homebridge.
 
 ### התקנה, צעד אחר צעד

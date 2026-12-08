@@ -58,6 +58,8 @@ export class FakeTv {
     this.volume = 10;
     this.mute = false;
     this.toasts = [];
+    this.alerts = [];
+    this.closedAlerts = [];
     this.launchPoints = [{ appId: 'netflix', name: 'Netflix' }, { appId: 'youtube.leanback.v4', name: 'YouTube' }];
     this.externalInputs = [{ appId: 'com.webos.app.hdmi1', name: 'HDMI 1' }];
     this.registrations = [];
@@ -149,6 +151,20 @@ export class FakeTv {
     if (type === 'request' && uri === 'ssap://audio/setMute') {
       this._send(socket, { type: 'response', id, payload: { returnValue: true } });
       this.setAudio(this.volume, payload.mute);
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://system.notifications/createAlert') {
+      if (this.noAlerts) {
+        this._send(socket, { type: 'error', id, error: '401 insufficient permissions', payload: { returnValue: false } });
+        return;
+      }
+      this.alerts.push(payload.message);
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, alertId: `a${this.alerts.length}` } });
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://system.notifications/closeAlert') {
+      this.closedAlerts.push(payload.alertId);
+      this._send(socket, { type: 'response', id, payload: { returnValue: true } });
       return;
     }
     if (type === 'request' && uri === 'ssap://system.notifications/createToast') {
