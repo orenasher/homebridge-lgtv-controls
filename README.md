@@ -11,6 +11,18 @@
 
 ---
 
+<!-- community-links:start -->
+> [!TIP]
+> **💬 Apple Home Israel · בית חכם – the smart-home community on WhatsApp**
+> Get help with setup, ask questions, share ideas, and be the first to hear about new plugins and updates.
+>
+> [![Join the WhatsApp community](https://img.shields.io/badge/WhatsApp-Join%20the%20community-25D366?logo=whatsapp&logoColor=white&style=for-the-badge)](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) [![Follow the WhatsApp channel](https://img.shields.io/badge/WhatsApp-Follow%20the%20channel-128C7E?logo=whatsapp&logoColor=white&style=for-the-badge)](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+>
+> **💬 קהילת בית חכם – Apple Home Israel בוואטסאפ**
+> עזרה בהתקנה, שאלות, רעיונות לאוטומציות – והכי חשוב: שומעים ראשונים על פלאגינים חדשים ועדכונים.
+> 👥 **[הצטרפו לקהילה](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)** · 📢 **[עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)**
+<!-- community-links:end -->
+
 ## English
 
 ### What it does
@@ -54,6 +66,9 @@ Homebridge UI → Plugins → LG TV Controls → Settings:
 5. Save and restart Homebridge.
 6. **Pairing:** if homebridge-webos-tv is already paired with the same TV, its key is found and reused automatically, and you're done. The plugin keeps a copy of the key in the Homebridge folder, so it is part of your Homebridge backup. Otherwise the TV shows a connection request: accept it once with the remote.
 7. If needed, add the Child Bridge in the Home app with the code shown in the Homebridge UI.
+
+
+> 💬 **Need help?** Ask in the [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · 📢 [Follow the channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) for new plugins and updates.
 
 ### Moving from homebridge-webos-tv without rebuilding automations
 The TV accessory is built with **exactly the same identity** as in the old plugin: same id (from MAC and IP), same services and same input numbers. Home sees the very same TVs, in the same rooms, with the same automations.
@@ -168,6 +183,9 @@ Tested on an LG webOS 4.0 TV.
 6. **חיבור לטלוויזיה:** אם homebridge-webos-tv כבר מחובר לאותה טלוויזיה, המפתח שלו נמצא ומשמש אוטומטית, וזה הכל. הפלאגין שומר עותק של המפתח בתיקיית Homebridge, כך שהוא נכלל בגיבוי. אחרת, מופיעה בטלוויזיה בקשת חיבור, ומאשרים אותה בשלט פעם אחת.
 7. אם צריך, מוסיפים את ה-Child Bridge באפליקציית Home עם הקוד שמופיע ב-Homebridge UI.
 
+
+> 💬 **צריכים עזרה?** שאלו ב[קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · 📢 [עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) לפלאגינים חדשים ועדכונים.
+
 ### מעבר מלא מ-homebridge-webos-tv בלי לבנות אוטומציות מחדש
 אביזר הטלוויזיה נבנה עם **אותה זהות בדיוק** כמו בפלאגין הישן: אותו מזהה (מ-MAC ו-IP), אותם שירותים ואותם מספרי מקורות. לכן Home רואה את אותן טלוויזיות, באותם חדרים ועם אותן אוטומציות.
 1. מגבים את Homebridge (הגדרות ← גיבוי).
@@ -203,3 +221,17 @@ Tested on an LG webOS 4.0 TV.
 אם הפלאגין עוזר לך, אפשר לתמוך ב-[PayPal](https://paypal.me/orenasher) ❤️
 
 </div>
+
+<!-- community-links-footer:start -->
+## 💬 Community · קהילה
+
+**English** – Join **Apple Home Israel**, the smart-home community on WhatsApp: help with setup, questions, automation ideas, and news about new plugins and updates first.
+
+- 👥 [Join the WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+- 📢 [Follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+
+**עברית** – הצטרפו לקהילת **בית חכם – Apple Home Israel** בוואטסאפ: עזרה בהתקנה, שאלות, רעיונות לאוטומציות, ושומעים ראשונים על פלאגינים חדשים ועדכונים.
+
+- 👥 [הצטרפו לקהילה בוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+- 📢 [עקבו אחרי הערוץ בוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+<!-- community-links-footer:end -->
