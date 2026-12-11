@@ -41,16 +41,19 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           if gh release view "v$V" >/dev/null 2>&1; then
-            echo "Release v$V already exists."
+            node .github/scripts/whats-new.cjs --notes-only
+            gh release edit "v$V" --notes-file release-notes.md
             exit 0
           fi
-          awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
-          if ! grep -q "What's new" notes.md || ! grep -q "מה חדש" notes.md; then
+          node .github/scripts/whats-new.cjs --notes-only
+          if ! grep -q "What's new" release-notes.md || ! grep -q "מה חדש" release-notes.md; then
             echo "::error::CHANGELOG.md needs both 'What's new' and 'מה חדש' for $V - not publishing."
             exit 1
           fi
-          gh release create "v$V" --title "v$V" --notes-file notes.md --latest
+          gh release create "v$V" --title "v$V" --notes-file release-notes.md --latest
 
+      - if: steps.check.outputs.skip != 'true'
+        run: node .github/scripts/whats-new.cjs && rm -f release-notes.md
       - if: steps.check.outputs.skip != 'true'
         run: |
           if npm view homebridge-lgtv-controls name >/dev/null 2>&1; then
