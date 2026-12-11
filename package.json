@@ -1,7 +1,7 @@
 {
   "name": "homebridge-lgtv-controls",
   "displayName": "LG TV Controls",
-  "version": "2.6.2",
+  "version": "2.6.3",
   "description": "LG webOS TVs in Apple Home: TV accessory with self-learning inputs, volume dimmer, on-screen messages and stable app switches. Moves from homebridge-webos-tv without losing automations.",
   "type": "module",
   "main": "index.js",
