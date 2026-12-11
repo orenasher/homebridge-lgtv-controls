@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.4 (2026-12-11)
+
+### What's new
+- 🛡️ **Ready for "Verified by Homebridge"** – the plugin now meets the automatic checks of the Homebridge verification program (required settings are declared the new way, and the plugin is marked as an Apple Home (HAP) plugin). Nothing changes in your settings or in how the plugin works.
+
+### מה חדש
+- 🛡️ **מוכן ל‑"Verified by Homebridge"** – הפלאגין עומד עכשיו בבדיקות האוטומטיות של תוכנית האימות של Homebridge (שדות החובה בהגדרות מוגדרים בדרך החדשה, והפלאגין מסומן כפלאגין של Apple Home ‏(HAP)). בהגדרות שלך ובפעולת הפלאגין לא השתנה כלום.
+
 ## 2.6.3 (2026-12-11)
 
 ### What's new

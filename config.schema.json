@@ -10,8 +10,7 @@
       "name": {
         "title": "Platform name",
         "type": "string",
-        "default": "LG TV Controls",
-        "required": true
+        "default": "LG TV Controls"
       },
       "tvs": {
         "title": "TVs",
@@ -22,19 +21,16 @@
             "name": {
               "title": "Name in Apple Home / שם ב-Apple Home",
               "type": "string",
-              "required": true,
               "placeholder": "LG TV"
             },
             "ip": {
               "title": "TV IP address",
               "type": "string",
-              "format": "ipv4",
-              "required": true
+              "format": "ipv4"
             },
             "mac": {
               "title": "TV MAC address (for turning the TV on)",
               "type": "string",
-              "required": true,
               "placeholder": "A8:23:FE:5C:D9:26",
               "pattern": "^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$"
             },
@@ -77,16 +73,18 @@
                 "properties": {
                   "name": {
                     "title": "Name",
-                    "type": "string",
-                    "required": true
+                    "type": "string"
                   },
                   "appId": {
                     "title": "App ID",
                     "type": "string",
-                    "required": true,
                     "placeholder": "netflix"
                   }
-                }
+                },
+                "required": [
+                  "name",
+                  "appId"
+                ]
               }
             },
             "ssl": {
@@ -312,7 +310,12 @@
               "minimum": 2,
               "maximum": 120
             }
-          }
+          },
+          "required": [
+            "name",
+            "ip",
+            "mac"
+          ]
         }
       },
       "language": {
@@ -353,7 +356,10 @@
           }
         ]
       }
-    }
+    },
+    "required": [
+      "name"
+    ]
   },
   "layout": [
     "name",
