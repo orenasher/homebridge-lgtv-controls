@@ -53,7 +53,7 @@ jobs:
           gh release create "v$V" --title "v$V" --notes-file release-notes.md --latest
 
       - if: steps.check.outputs.skip != 'true'
-        run: node .github/scripts/whats-new.cjs && rm -f release-notes.md
+        run: node .github/scripts/ensure-promo.cjs && node .github/scripts/whats-new.cjs && rm -f release-notes.md
       - if: steps.check.outputs.skip != 'true'
         run: |
           if npm view homebridge-lgtv-controls name >/dev/null 2>&1; then
