@@ -512,3 +512,23 @@ test('long security message: own switch name, stays on screen, then closes', asy
     await tv.stop();
   }
 });
+
+test('start app: the TV opens the chosen app when it turns on', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { platform } = setup({ tv, apps: [], extra: { startApp: { appId: 'netflix', name: 'Netflix' }, startAppDelay: 0.2 } });
+  const dev = platform.tvs[0];
+  try {
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    await new Promise((r) => setTimeout(r, 500));
+    assert.ok(!tv.launches.includes('netflix'), 'not when the plugin starts with the TV already on');
+    tv.setPower('Suspend');
+    await waitFor(() => !dev.client.isOn);
+    tv.setPower('Active');
+    await waitFor(() => tv.launches.includes('netflix'));
+  } finally {
+    clearTimeout(dev.startTimer);
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

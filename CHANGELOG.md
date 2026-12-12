@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.7.0 (2026-12-12)
+
+### What's new
+- 🚀 **Start with an app:** choose, per TV, an app the TV opens every time it turns on (for example Netflix or YouTube). Off = the home screen, as before. When you open a different app from Home (an app switch or an input), that app wins.
+- 📢 **Stay updated from the settings screen:** the top of the settings screen now has quick links to the WhatsApp channel "בית חכם - Apple Home Israel", the WhatsApp community, the Facebook group and page, and Telegram.
+
+> 📢 Want new plugins and updates first? [Follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) · [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+
+### מה חדש
+- 🚀 **אפליקציה בהדלקה:** בוחרים לכל טלוויזיה אפליקציה שהיא תפתח בכל פעם שהיא נדלקת (למשל נטפליקס או יוטיוב). כבוי = מסך הבית, כמו קודם. כשפותחים אפליקציה אחרת מ-Home (מתג אפליקציה או מקור), היא זו שנפתחת.
+- 📢 **להישאר מעודכנים ממסך ההגדרות:** בראש מסך ההגדרות יש עכשיו קישורים מהירים לערוץ הוואטסאפ "בית חכם - Apple Home Israel", לקהילת הוואטסאפ, לקבוצה ולעמוד בפייסבוק ולטלגרם.
+
+> 📢 רוצים פלאגינים ועדכונים לפני כולם? [עקבו אחרי ערוץ הוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) · [קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+
 ## 2.6.4 (2026-12-11)
 
 ### What's new

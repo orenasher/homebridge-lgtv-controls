@@ -55,6 +55,12 @@
   .day { border: 1px solid var(--line); border-radius: 18px; padding: 5px 0; width: 36px; text-align: center; cursor: pointer; font-size: 13px; user-select: none; }
   .day.on { background: var(--ok); border-color: var(--ok); color: #fff; }
   .two { display: flex; gap: 10px; } .two .field { flex: 1; }
+  .promo { border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
+  .promo a { color: #fff; }
+  .promo .big { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 16px; }
+  .promo .big span.cta { margin-inline-start: auto; background: #fff; color: #128C7E; border-radius: 20px; padding: 6px 14px; font-size: 14px; white-space: nowrap; }
+  .promo .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .promo .links a { background: rgba(255,255,255,.18); border-radius: 14px; padding: 4px 10px; font-size: 13px; text-decoration: none; }
   details summary { cursor: pointer; color: var(--muted); padding: 10px 0; }
 </style>
 <!-- community-links:start -->
@@ -109,7 +115,9 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
-      selected: 'נבחרו', longMsg: 'הודעה שנשארת על המסך יותר זמן (עם כפתור אישור)',
+      selected: 'נבחרו',
+      startApp: 'אפליקציה בהדלקה', startAppHint: 'כשהטלוויזיה נדלקת היא פותחת את האפליקציה הזו. כבוי = מסך הבית', startAppPick: 'בחר אפליקציה',
+      promoTitle: 'ערוץ הוואטסאפ "בית חכם - Apple Home Israel"', promoText: 'פלאגינים חדשים, עדכונים וטיפים – קודם כל שם', promoCta: 'הצטרפו', promoCommunity: 'קהילת וואטסאפ', promoFbGroup: 'קבוצת פייסבוק', promoFbPage: 'עמוד פייסבוק', longMsg: 'הודעה שנשארת על המסך יותר זמן (עם כפתור אישור)',
       label: 'שם בפלאגין', labelHint: 'רק כאן ובלוג, כדי להבדיל בין הטלוויזיות', labelPh: 'למשל: חדר הורים',
       homeName: 'שם ב-Apple Home', homeNameHint: 'שינוי כאן משנה את השם גם ב-Home',
       sleep: 'טיימר שינה', sleepHint: 'מתג לכל משך זמן. בסוף הזמן הטלוויזיה נכבית', sleepMin: 'דקות (מופרד בפסיקים)',
@@ -136,7 +144,9 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
-      selected: 'selected', longMsg: 'Message that stays on the screen longer (with an OK button)',
+      selected: 'selected',
+      startApp: 'Start with an app', startAppHint: 'When the TV turns on, it opens this app. Off = home screen', startAppPick: 'Choose an app',
+      promoTitle: 'WhatsApp channel "בית חכם - Apple Home Israel"', promoText: 'New plugins, updates and tips – there first', promoCta: 'Join', promoCommunity: 'WhatsApp community', promoFbGroup: 'Facebook group', promoFbPage: 'Facebook page', longMsg: 'Message that stays on the screen longer (with an OK button)',
       label: 'Name in the plugin', labelHint: 'Only here and in the log, to tell your TVs apart', labelPh: 'e.g. Parents bedroom',
       homeName: 'Name in Apple Home', homeNameHint: 'Changing it also renames the TV in Home',
       sleep: 'Sleep timer', sleepHint: 'One switch per duration. When time is up, the TV turns off', sleepMin: 'Minutes (comma separated)',
@@ -277,6 +287,21 @@
       h += `<button class="btn-x small" data-act="loadApps">↻ ${t.loadApps}</button></div>`;
     }
 
+    // start with an app
+    const sa = tv.startApp;
+    h += row(`🚀 ${t.startApp}`, t.startAppHint, 'startOn', !!sa);
+    if (sa) {
+      const c = appsCache[macKey(tv.mac) || tv.ip];
+      const opts = [...(c?.apps || [])];
+      const cur = typeof sa === 'string' ? { appId: sa, name: sa } : sa;
+      if (cur.appId && !opts.some((a) => a.appId === cur.appId)) opts.unshift(cur);
+      opts.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      h += `<div class="sub"><div class="field"><select class="in-x" data-startapp="1">
+        <option value="" ${cur.appId ? '' : 'selected'}>${t.startAppPick}</option>
+        ${opts.map((a) => `<option value="${esc(a.appId)}" ${a.appId === cur.appId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}
+      </select></div>${!opts.length ? `<div class="muted">${c?.loading ? t.loading : t.appsEmpty}</div>` : ''}</div>`;
+    }
+
     // sleep timer
     const st = tv.sleepTimer || {};
     h += row(`⏲️ ${t.sleep}`, t.sleepHint, 'sleepOn', !!st.enabled);
@@ -322,7 +347,15 @@
   }
 
   function render() {
-    let h = `<div class="top"><h4>${t.title}</h4>
+    let h = `<div class="promo">
+      <a class="big" href="https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M" target="_blank" rel="noopener">📢 <span><div>${t.promoTitle}</div><small style="font-weight:400">${t.promoText}</small></span><span class="cta">${t.promoCta} ←</span></a>
+      <div class="links">
+        <a href="https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5" target="_blank" rel="noopener">💬 ${t.promoCommunity}</a>
+        <a href="https://www.facebook.com/share/g/1DbzBW7MWB/" target="_blank" rel="noopener">👥 ${t.promoFbGroup}</a>
+        <a href="https://www.facebook.com/share/18DkzAx47R/" target="_blank" rel="noopener">📘 ${t.promoFbPage}</a>
+        <a href="https://t.me/homekitisrael" target="_blank" rel="noopener">✈️ Telegram</a>
+      </div></div>`;
+    h += `<div class="top"><h4>${t.title}</h4>
       <button class="btn-x primary" data-act="find" ${found === 'busy' ? 'disabled' : ''}>🔍 ${found === 'busy' ? t.searching : t.find}</button>
       <button class="btn-x" data-act="addManual">＋ ${t.addManual}</button>
       <button class="btn-x small" data-act="lang" title="Language / שפה">${lang === 'he' ? 'English' : 'עברית'}</button></div>`;
@@ -365,7 +398,7 @@
       case 'toggle':
         open.has(i) ? open.delete(i) : open.add(i);
         render();
-        if (open.has(i) && tv.appsEnabled !== false && (tv.apps || []).length) loadApps(tv);
+        if (open.has(i) && ((tv.appsEnabled !== false && (tv.apps || []).length) || tv.startApp)) loadApps(tv);
         break;
       case 'find':
         found = 'busy'; render();
@@ -439,6 +472,7 @@
         if (on) tv.notificationsPrefix = tv.notificationsPrefix || 'LGTV';
         else delete tv.notificationsPrefix;
       }
+      else if (k === 'startOn') { if (on) { tv.startApp = { appId: '', name: '' }; loadApps(tv); } else delete tv.startApp; }
       else if (k === 'sleepOn') tv.sleepTimer = { minutes: [30, 60, 90], ...(tv.sleepTimer || {}), enabled: on };
       else if (k === 'sleepRename') { if (on) tv.sleepTimer.name = T.he === t ? 'טיימר שינה' : 'Sleep timer'; else delete tv.sleepTimer.name; }
       else if (k === 'bedOn') tv.bedtime = { from: '21:30', to: '07:00', ...(tv.bedtime || {}), enabled: on };
@@ -461,6 +495,10 @@
     if (el.dataset.f) {
       const v = el.value.trim();
       if (v || el.dataset.f === 'name') tv[el.dataset.f] = v; else delete tv[el.dataset.f];
+    } else if (el.dataset.startapp) {
+      const c = appsCache[macKey(tv.mac) || tv.ip]?.apps || [];
+      const a = c.find((x) => x.appId === el.value);
+      tv.startApp = { appId: el.value, name: a?.name || el.value };
     } else if (el.dataset.sleepmin) {
       const list = el.value.split(/[,\s]+/).map(Number).filter((n) => n > 0 && n <= 600);
       tv.sleepTimer.minutes = [...new Set(list.map(Math.round))].sort((a, b) => a - b);
@@ -488,6 +526,7 @@
     const out = JSON.parse(JSON.stringify(arr));
     for (const tv of out[0].tvs || []) {
       delete tv._appsOn;
+      if (tv.startApp && !(typeof tv.startApp === 'string' ? tv.startApp : tv.startApp.appId)) delete tv.startApp;
       if (tv.notifications) {
         tv.notifications = trimTail(tv.notifications.map((m) => (typeof m === 'object' && m ? { ...m, message: String(m.message || '').trim() } : String(m ?? '').trim())));
       }
@@ -497,6 +536,6 @@
   };
 
   render();
-  for (const i of open) if ((cfg.tvs[i].apps || []).length) loadApps(cfg.tvs[i]);
+  for (const i of open) if ((cfg.tvs[i].apps || []).length || cfg.tvs[i].startApp) loadApps(cfg.tvs[i]);
 })();
 </script>

@@ -309,6 +309,19 @@
               "default": 20,
               "minimum": 2,
               "maximum": 120
+            },
+            "startApp": {
+              "title": "Start with an app / אפליקציה בהדלקה",
+              "type": "object",
+              "properties": {
+                "appId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "description": "Empty = home screen / ריק = מסך הבית"
             }
           },
           "required": [

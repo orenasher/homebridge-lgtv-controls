@@ -60,6 +60,7 @@ Homebridge UI → Plugins → LG TV Controls → Settings:
 3. For volume and messages: **Inside the TV accessory** on = inside the TV, off = its own group.
 4. **Rename** shows a field for a new name.
 5. **Name in the plugin** is only for you (settings screen and log). **Name in Apple Home** is what Home shows.
+5b. **Start with an app:** switch it on and pick an app. Every time the TV turns on, it opens that app. Off = the home screen.
 6. **Sleep timer:** switch it on and choose the minutes. Each duration becomes a switch in the "Sleep timer" group.
 7. **Bedtime:** choose the hours, the nights and the message. A "Bedtime" switch in Home turns the limit on and off.
 8. For app switches, tick apps from the list.
@@ -176,6 +177,7 @@ Tested on an LG webOS 4.0 TV.
 3. לעוצמת הקול ולהודעות: **בתוך אביזר הטלוויזיה** דלוק = בתוך הטלוויזיה, כבוי = קבוצה נפרדת.
 4. **שינוי שם** מציג שדה לשם חדש.
 5. **שם בפלאגין** הוא רק בשבילך (מסך ההגדרות והלוג). **שם ב-Apple Home** הוא מה ש-Home מציג.
+5ב. **אפליקציה בהדלקה:** מדליקים ובוחרים אפליקציה. בכל פעם שהטלוויזיה נדלקת היא פותחת אותה. כבוי = מסך הבית.
 6. **טיימר שינה:** מדליקים ובוחרים דקות. כל משך זמן הופך למתג בקבוצת "טיימר שינה".
 7. **הגבלת זמן:** בוחרים שעות, לילות והודעה. מתג "הגבלת זמן" ב-Home מפעיל ומבטל.
 8. במתגי האפליקציות מסמנים את האפליקציות מהרשימה.
