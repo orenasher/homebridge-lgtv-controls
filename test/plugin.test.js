@@ -20,7 +20,7 @@ function setup({ tv, apps, keyInWebosTv = true, extra = {} }) {
   const log = fakeLog();
   const platform = new LGTVControlsPlatform(log, {
     platform: 'LGTVControls',
-    tvs: [{ name: 'LG TV', ip: '127.0.0.1', mac: MAC, port: tv.port, ...extra, apps }],
+    tvs: [{ name: 'LG TV', ip: '127.0.0.1', mac: MAC, port: tv.port, offSettleSeconds: 0.5, ...extra, apps }],
   }, api);
   api.emit('didFinishLaunching');
   return { api, log, platform, storage };
@@ -528,6 +528,38 @@ test('start app: the TV opens the chosen app when it turns on', async () => {
     await waitFor(() => tv.launches.includes('netflix'));
   } finally {
     clearTimeout(dev.startTimer);
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('turning off does not flicker back on (no automation loops)', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { platform } = setup({ tv, apps: [], extra: { offSettleSeconds: 8 } });
+  const dev = platform.tvs[0];
+  const seen = [];
+  dev.client.on('state', (s) => seen.push(s.on));
+  try {
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    seen.length = 0;
+    tv.sendPower({ state: 'Active', processing: 'Request Suspend' });
+    await waitFor(() => !dev.client.isOn);
+    // in-between steps and a short "Active" blip while shutting down
+    tv.sendPower({ state: 'Active', processing: 'Prepare Suspend' });
+    tv.sendPower({ state: 'Active', processing: 'Screen Off' });
+    tv.sendPower({ state: 'Active' });
+    tv.sendPower({ state: 'Suspend' });
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(dev.client.isOn, false);
+    assert.ok(!seen.includes(true), `never reported on again: ${JSON.stringify(seen)}`);
+    // turning it on on purpose is shown right away
+    dev.client.wake();
+    tv.sendPower({ state: 'Active' });
+    await waitFor(() => dev.client.isOn);
+  } finally {
+    clearTimeout(dev.client.settleTimer);
+    clearTimeout(dev.client.wakingTimer);
     platform.tvs.forEach((t) => t.client.stop());
     await tv.stop();
   }

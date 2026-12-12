@@ -322,6 +322,13 @@
                 }
               },
               "description": "Empty = home screen / ריק = מסך הבית"
+            },
+            "offSettleSeconds": {
+              "title": "Ignore a quick 'on' after turning off (seconds) / התעלמות מ'דלוקה' קצר אחרי כיבוי (שניות)",
+              "type": "number",
+              "default": 8,
+              "minimum": 0,
+              "maximum": 60
             }
           },
           "required": [

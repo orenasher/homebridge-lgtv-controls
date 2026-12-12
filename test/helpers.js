@@ -203,6 +203,12 @@ export class FakeTv {
     }
   }
 
+  sendPower(payload) {
+    for (const [socket, s] of this.subs) {
+      if (s.power) this._send(socket, { type: 'response', id: s.power, payload: { returnValue: true, ...payload } });
+    }
+  }
+
   setPower(state) {
     this.power = state;
     for (const [socket, s] of this.subs) {

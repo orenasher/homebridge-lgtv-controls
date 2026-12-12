@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.7.1 (2026-12-12)
+
+### What's new
+- 🛠️ **Fix: the TV no longer flickers on and off in Home while it turns off.** While shutting down, webOS sends in-between power steps (and may briefly say "Active"). The plugin used to show some of them as "on", so the TV jumped off → on → off in Home and set off "TV turned on/off" automations again and again. Now only clear power states count, and a short "on" right after turning off is ignored for 8 seconds (option "offSettleSeconds"). Turning the TV on from Home is shown right away.
+
+> 📢 Want new plugins and updates first? [Follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) · [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+
+### מה חדש
+- 🛠️ **תיקון: הטלוויזיה כבר לא מהבהבת בין דלוקה לכבויה ב-Home בזמן שהיא נכבית.** בזמן הכיבוי webOS שולחת שלבי ביניים (ולפעמים לרגע "פעילה"). הפלאגין הציג חלק מהם כ"דלוקה", אז ב-Home הטלוויזיה קפצה כבויה ← דלוקה ← כבויה, והפעילה שוב ושוב אוטומציות של "טלוויזיה נדלקה/נכבתה". עכשיו רק מצבי חשמל ברורים נחשבים, ו"דלוקה" קצר מיד אחרי כיבוי לא נספר במשך 8 שניות (הגדרה "offSettleSeconds"). הדלקה מ-Home מוצגת מיד.
+
+> 📢 רוצים פלאגינים ועדכונים לפני כולם? [עקבו אחרי ערוץ הוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) · [קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+
 ## 2.7.0 (2026-12-12)
 
 ### What's new
