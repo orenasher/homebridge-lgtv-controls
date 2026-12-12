@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.9.1 (2026-12-12)
+
+### What's new
+- 🛠️ **Fix: the "On-screen messages" switch turned itself off.** Turning it on before typing a message, then saving, left it off the next time the settings opened, so it looked like it could not be turned on. Now the switch stays on, the message list opens with an empty line ready to type in, and a note explains that the switches appear in Home after you type at least one message and save.
+
+### מה חדש
+- 🛠️ **תיקון: המתג "הודעות על המסך" כבה לבד.** כשהדליקו אותו ושמרו לפני שכתבו הודעה, בפתיחה הבאה של ההגדרות הוא היה כבוי, ונראה שאי אפשר להדליק אותו. עכשיו המתג נשאר דלוק, רשימת ההודעות נפתחת עם שורה ריקה מוכנה להקלדה, והערה מסבירה שהמתגים מופיעים ב-Home אחרי שכותבים לפחות הודעה אחת ושומרים.
+
 ## 2.9.0 (2026-12-12)
 
 ### What's new

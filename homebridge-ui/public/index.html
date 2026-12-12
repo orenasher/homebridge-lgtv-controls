@@ -119,7 +119,7 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
-      selected: 'נבחרו',
+      selected: 'נבחרו', noMsgs: 'כתבו לפחות הודעה אחת (למשל "האוכל מוכן") ולחצו שמור – אז יופיעו המתגים ב-Home.',
       startVol: 'עוצמת קול בהדלקה', startVolHint: 'כבוי = כמו שהייתה כשכיבו את הטלוויזיה', startVolLevel: 'עוצמה (0–100)',
       tplTap: 'לחיצה על תבנית מוסיפה אותה לסוף. אפשר לשלב כמה, אחת אחרי השנייה:', tplClear: 'נקה', tplName: 'שם לתבנית חדשה', tplSave: 'שמור כתבנית',
       afterOn: 'לחיצות שלט אחרי הדלקה', afterOnHint: 'כמה שניות אחרי שהטלוויזיה נדלקת, נלחצים כפתורים בשלט. למשל BACK כדי לצאת מהתפריט של סטינג לשידור החי',
@@ -152,7 +152,7 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
-      selected: 'selected',
+      selected: 'selected', noMsgs: 'Type at least one message (e.g. "Dinner is ready") and tap Save – then the switches appear in Home.',
       startVol: 'Volume at power on', startVolHint: 'Off = as it was when the TV was turned off', startVolLevel: 'Volume (0–100)',
       tplTap: 'Tap a template to add it at the end. You can combine several, one after another:', tplClear: 'Clear', tplName: 'Name for a new template', tplSave: 'Save as template',
       afterOn: 'Remote buttons after turning on', afterOnHint: 'A few seconds after the TV turns on, remote buttons are pressed. For example BACK to leave an app\'s main menu for live TV',
@@ -222,7 +222,9 @@
   function tvCard(tv, i) {
     const o = orig(tv);
     const volOn = tv.volume === 'inside' || tv.volume === 'separate';
-    const notesOn = tv.notificationsMode !== 'none' && (tv.notifications || []).length > 0;
+    // on/off follows the switch itself (saved as notificationsMode), so it stays on
+    // even before the first message is typed
+    const notesOn = tv.notificationsMode ? tv.notificationsMode !== 'none' : (tv.notifications || []).some((m) => msgText(m));
     const appsOn = tv.appsEnabled !== false && ((tv.apps || []).length > 0 || !!tv._appsOn);
     const lost = (wasOn, isOn) => (wasOn && !isOn ? `<div class="note sub">${t.moveNote}</div>` : '');
     const moved = (key, now) => o[key] && o[key] !== now && o[key] !== 'none';
@@ -280,6 +282,7 @@
           <button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
       });
       if (msgsOpen) h += `<div class="muted" style="margin:4px 0 8px">⏱ ${t.longMsg}</div>`;
+      if (!msgCount) h += `<div class="note">${t.noMsgs}</div>`;
       h += `<button class="btn-x small" data-act="addMsg">＋ ${t.addMsg}</button></div>`;
     }
 
@@ -525,7 +528,8 @@
       else if (k === 'volRename') { if (on) tv.volumeName = 'עוצמת הקול'; else delete tv.volumeName; }
       else if (k === 'notesOn') {
         tv.notificationsMode = on ? (orig(tv).notificationsMode && orig(tv).notificationsMode !== 'none' ? orig(tv).notificationsMode : 'separate') : 'none';
-        if (on && !(tv.notifications || []).length) tv.notifications = [''];
+        if (on && !(tv.notifications || []).some((m) => msgText(m))) tv.notifications = [''];
+        if (on) openMsgs.add(Number(card.dataset.i));
       }
       else if (k === 'notesInside') tv.notificationsMode = on ? 'inside' : (['inside', 'both'].includes(orig(tv).notificationsMode) ? 'both' : 'separate');
       else if (k === 'notesBoth') tv.notificationsMode = on ? 'both' : 'separate';
