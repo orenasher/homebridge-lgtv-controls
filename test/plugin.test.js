@@ -591,3 +591,25 @@ test('remote buttons after turning on, once the chosen app is open', async () =>
     await tv.stop();
   }
 });
+
+test('button templates with a pause, and volume at power on', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { platform } = setup({ tv, apps: [], extra: { afterOn: { keys: 'BACK WAIT1 1 3', delay: 0.2 }, startVolume: 12, startVolumeDelay: 0.2 } });
+  const dev = platform.tvs[0];
+  try {
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    tv.setPower('Suspend');
+    await waitFor(() => !dev.client.isOn);
+    tv.setPower('Active');
+    await waitFor(() => tv.volume === 12);
+    await waitFor(() => tv.buttons.length === 1);
+    assert.deepEqual(tv.buttons, ['BACK'], 'waits before the channel number');
+    await waitFor(() => tv.buttons.length === 3, 4000);
+    assert.deepEqual(tv.buttons, ['BACK', '1', '3']);
+  } finally {
+    clearTimeout(dev.afterOnTimer);
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

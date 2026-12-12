@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.9.0 (2026-12-12)
+
+### What's new
+- 🧩 **Ready button templates:** under "Remote buttons after turning on" there are now ready templates: Back (BACK), Channel 11, 12, 13, 14, OK and a 1-second wait. Tap a template to add it at the end, and combine several one after another (for example Back, then Channel 12).
+- ⭐ **Your own templates:** give a name and buttons and tap "Save as template". Your templates appear next to the ready ones on every TV, and ✕ removes one.
+- ⏸️ **Pauses between buttons:** WAIT2 waits 2 seconds before the next button, for example `BACK WAIT2 1 2`.
+- 🔈 **Volume at power on:** choose the volume the TV turns on with. Off = as it was when the TV was turned off (as before).
+
+### מה חדש
+- 🧩 **תבניות כפתורים מוכנות:** תחת "לחיצות שלט אחרי הדלקה" יש עכשיו תבניות מוכנות: חזרה (BACK), ערוץ 11, 12, 13, 14, אישור (OK) והמתנה של שנייה. לחיצה על תבנית מוסיפה אותה לסוף, ואפשר לשלב כמה אחת אחרי השנייה (למשל חזרה ואז ערוץ 12).
+- ⭐ **תבניות משלך:** כותבים שם וכפתורים ולוחצים "שמור כתבנית". התבניות שלך מופיעות ליד המוכנות בכל הטלוויזיות, ו-✕ מוחק תבנית.
+- ⏸️ **המתנה בין כפתורים:** WAIT2 מחכה 2 שניות לפני הכפתור הבא, למשל `BACK WAIT2 1 2`.
+- 🔈 **עוצמת קול בהדלקה:** בוחרים באיזו עוצמה הטלוויזיה נדלקת. כבוי = כמו שהייתה כשכיבו את הטלוויזיה (כמו קודם).
+
 ## 2.8.0 (2026-12-12)
 
 ### What's new

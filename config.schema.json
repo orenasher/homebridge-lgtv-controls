@@ -348,6 +348,13 @@
                   "maximum": 60
                 }
               }
+            },
+            "startVolume": {
+              "title": "Volume at power on / עוצמת קול בהדלקה",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Empty = as it was / ריק = כמו שהייתה"
             }
           },
           "required": [
@@ -394,6 +401,21 @@
             ]
           }
         ]
+      },
+      "keyTemplates": {
+        "title": "Your button templates / תבניות כפתורים שלך",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "required": [
