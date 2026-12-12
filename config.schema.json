@@ -329,6 +329,25 @@
               "default": 8,
               "minimum": 0,
               "maximum": 60
+            },
+            "afterOn": {
+              "title": "Remote buttons after turning on / לחיצות שלט אחרי הדלקה",
+              "type": "object",
+              "properties": {
+                "appId": {
+                  "type": "string"
+                },
+                "keys": {
+                  "type": "string",
+                  "placeholder": "BACK"
+                },
+                "delay": {
+                  "type": "number",
+                  "default": 6,
+                  "minimum": 0,
+                  "maximum": 60
+                }
+              }
             }
           },
           "required": [

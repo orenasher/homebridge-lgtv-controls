@@ -115,7 +115,9 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
-      selected: 'נבחרו', showMsgs: 'הצג את כל ההודעות', hideMsgs: 'הסתר את ההודעות', showList: 'הצג', hideList: 'הסתר',
+      selected: 'נבחרו',
+      afterOn: 'לחיצות שלט אחרי הדלקה', afterOnHint: 'כמה שניות אחרי שהטלוויזיה נדלקת, נלחצים כפתורים בשלט. למשל BACK כדי לצאת מהתפריט של סטינג לשידור החי',
+      afterOnApp: 'רק כשהאפליקציה הזו פתוחה', afterOnAnyApp: 'כל אפליקציה', afterOnKeys: 'כפתורים', afterOnKeysHint: '<bdi dir="ltr">BACK</bdi>, או מספר ערוץ: <bdi dir="ltr">1 2</bdi>. כמה כפתורים – עם רווח', afterOnDelay: 'המתנה (שניות)', showMsgs: 'הצג את כל ההודעות', hideMsgs: 'הסתר את ההודעות', showList: 'הצג', hideList: 'הסתר',
       startApp: 'אפליקציה בהדלקה', startAppHint: 'כשהטלוויזיה נדלקת היא פותחת את האפליקציה הזו. כבוי = מסך הבית', startAppPick: 'בחר אפליקציה',
       promoTitle: 'ערוץ הוואטסאפ "בית חכם - Apple Home Israel"', promoText: 'פלאגינים חדשים, עדכונים וטיפים – קודם כל שם', promoCta: 'הצטרפו', promoCommunity: 'קהילת וואטסאפ', promoFbGroup: 'קבוצת פייסבוק', promoFbPage: 'עמוד פייסבוק', longMsg: 'הודעה שנשארת על המסך יותר זמן (עם כפתור אישור)',
       label: 'שם בפלאגין', labelHint: 'רק כאן ובלוג, כדי להבדיל בין הטלוויזיות', labelPh: 'למשל: חדר הורים',
@@ -144,7 +146,9 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
-      selected: 'selected', showMsgs: 'Show all messages', hideMsgs: 'Hide messages', showList: 'show', hideList: 'hide',
+      selected: 'selected',
+      afterOn: 'Remote buttons after turning on', afterOnHint: 'A few seconds after the TV turns on, remote buttons are pressed. For example BACK to leave an app\'s main menu for live TV',
+      afterOnApp: 'Only when this app is open', afterOnAnyApp: 'Any app', afterOnKeys: 'Buttons', afterOnKeysHint: 'BACK, or a channel number: 1 2. Several buttons – with spaces', afterOnDelay: 'Wait (seconds)', showMsgs: 'Show all messages', hideMsgs: 'Hide messages', showList: 'show', hideList: 'hide',
       startApp: 'Start with an app', startAppHint: 'When the TV turns on, it opens this app. Off = home screen', startAppPick: 'Choose an app',
       promoTitle: 'WhatsApp channel "בית חכם - Apple Home Israel"', promoText: 'New plugins, updates and tips – there first', promoCta: 'Join', promoCommunity: 'WhatsApp community', promoFbGroup: 'Facebook group', promoFbPage: 'Facebook page', longMsg: 'Message that stays on the screen longer (with an OK button)',
       label: 'Name in the plugin', labelHint: 'Only here and in the log, to tell your TVs apart', labelPh: 'e.g. Parents bedroom',
@@ -309,6 +313,23 @@
       </select></div>${!opts.length ? `<div class="muted">${c?.loading ? t.loading : t.appsEmpty}</div>` : ''}</div>`;
     }
 
+    // remote buttons after turning on
+    const ao = tv.afterOn;
+    h += row(`⌨️ ${t.afterOn}`, t.afterOnHint, 'afterOnOn', !!ao);
+    if (ao) {
+      const c = appsCache[macKey(tv.mac) || tv.ip];
+      const opts = [...(c?.apps || [])];
+      if (ao.appId && !opts.some((a) => a.appId === ao.appId)) opts.unshift({ appId: ao.appId, name: ao.appId });
+      opts.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      h += `<div class="sub">
+        <div class="field"><label>${t.afterOnApp}</label><select class="in-x" data-afteron="appId">
+          <option value="" ${ao.appId ? '' : 'selected'}>${t.afterOnAnyApp}</option>
+          ${opts.map((a) => `<option value="${esc(a.appId)}" ${a.appId === ao.appId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}
+        </select></div>
+        <div class="two"><div class="field"><label>${t.afterOnKeys}</label><input class="in-x ltr" data-afteron="keys" value="${esc(ao.keys || '')}" placeholder="BACK"><small class="muted">${t.afterOnKeysHint}</small></div>
+        <div class="field"><label>${t.afterOnDelay}</label><input class="in-x" type="number" min="0" max="60" step="0.5" data-afteron="delay" value="${esc(ao.delay ?? 6)}"></div></div></div>`;
+    }
+
     // sleep timer
     const st = tv.sleepTimer || {};
     h += row(`⏲️ ${t.sleep}`, t.sleepHint, 'sleepOn', !!st.enabled);
@@ -398,7 +419,7 @@
       case 'toggle':
         open.has(i) ? open.delete(i) : open.add(i);
         render();
-        if (open.has(i) && ((tv.appsEnabled !== false && (tv.apps || []).length) || tv.startApp)) loadApps(tv);
+        if (open.has(i) && ((tv.appsEnabled !== false && (tv.apps || []).length) || tv.startApp || tv.afterOn)) loadApps(tv);
         break;
       case 'find':
         found = 'busy'; render();
@@ -475,6 +496,7 @@
         else delete tv.notificationsPrefix;
       }
       else if (k === 'startOn') { if (on) { tv.startApp = { appId: '', name: '' }; loadApps(tv); } else delete tv.startApp; }
+      else if (k === 'afterOnOn') { if (on) { tv.afterOn = { keys: 'BACK', delay: 6 }; loadApps(tv); } else delete tv.afterOn; }
       else if (k === 'sleepOn') tv.sleepTimer = { minutes: [30, 60, 90], ...(tv.sleepTimer || {}), enabled: on };
       else if (k === 'sleepRename') { if (on) tv.sleepTimer.name = T.he === t ? 'טיימר שינה' : 'Sleep timer'; else delete tv.sleepTimer.name; }
       else if (k === 'bedOn') tv.bedtime = { from: '21:30', to: '07:00', ...(tv.bedtime || {}), enabled: on };
@@ -497,6 +519,11 @@
     if (el.dataset.f) {
       const v = el.value.trim();
       if (v || el.dataset.f === 'name') tv[el.dataset.f] = v; else delete tv[el.dataset.f];
+    } else if (el.dataset.afteron) {
+      const key = el.dataset.afteron;
+      if (key === 'delay') { const v = Number(el.value); if (Number.isFinite(v) && v >= 0) tv.afterOn.delay = v; }
+      else if (key === 'appId') { if (el.value) tv.afterOn.appId = el.value; else delete tv.afterOn.appId; }
+      else tv.afterOn.keys = el.value.trim().toUpperCase();
     } else if (el.dataset.startapp) {
       const c = appsCache[macKey(tv.mac) || tv.ip]?.apps || [];
       const a = c.find((x) => x.appId === el.value);
@@ -538,6 +565,6 @@
   };
 
   render();
-  for (const i of open) if ((cfg.tvs[i].apps || []).length || cfg.tvs[i].startApp) loadApps(cfg.tvs[i]);
+  for (const i of open) if ((cfg.tvs[i].apps || []).length || cfg.tvs[i].startApp || cfg.tvs[i].afterOn) loadApps(cfg.tvs[i]);
 })();
 </script>

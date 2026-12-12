@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.8.0 (2026-12-12)
+
+### What's new
+- ⌨️ **Remote buttons after turning on:** choose remote buttons the plugin presses a few seconds after the TV turns on. For example BACK, so an app that opens on its main menu (like Sting TV) goes straight to live TV, or a channel number such as "1 2". You can limit it to one app ("only when this app is open") and set how many seconds to wait, so the app has time to load. It happens once each time the TV turns on.
+
+### מה חדש
+- ⌨️ **לחיצות שלט אחרי הדלקה:** בוחרים כפתורים בשלט שהפלאגין לוחץ עליהם כמה שניות אחרי שהטלוויזיה נדלקת. למשל BACK, כדי שאפליקציה שנפתחת בתפריט הראשי (כמו סטינג TV) תעבור ישר לשידור החי, או מספר ערוץ כמו "1 2". אפשר להגביל לאפליקציה אחת ("רק כשהאפליקציה הזו פתוחה") ולקבוע כמה שניות לחכות, כדי שלאפליקציה יהיה זמן לעלות. זה קורה פעם אחת בכל הדלקה.
+
 ## 2.7.2 (2026-12-12)
 
 ### What's new

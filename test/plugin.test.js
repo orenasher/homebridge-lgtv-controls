@@ -564,3 +564,30 @@ test('turning off does not flicker back on (no automation loops)', async () => {
     await tv.stop();
   }
 });
+
+test('remote buttons after turning on, once the chosen app is open', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { platform } = setup({ tv, apps: [], extra: { afterOn: { appId: 'il.co.yes.stingtv', keys: 'back', delay: 0.3 } } });
+  const dev = platform.tvs[0];
+  try {
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    tv.setPower('Suspend');
+    await waitFor(() => !dev.client.isOn);
+    tv.setPower('Active');
+    await waitFor(() => dev.client.isOn);
+    await new Promise((r) => setTimeout(r, 600));
+    assert.deepEqual(tv.buttons, [], 'not before the app is open');
+    tv.setApp('il.co.yes.stingtv');
+    await waitFor(() => tv.buttons.includes('BACK'));
+    // only once per power-on
+    tv.setApp('netflix');
+    tv.setApp('il.co.yes.stingtv');
+    await new Promise((r) => setTimeout(r, 700));
+    assert.equal(tv.buttons.length, 1);
+  } finally {
+    clearTimeout(dev.afterOnTimer);
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

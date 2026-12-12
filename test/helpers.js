@@ -55,6 +55,7 @@ export class FakeTv {
     this.sockets = new Set();
     this.subs = new Map(); // socket -> { fg, power }
     this.launches = [];
+    this.buttons = [];
     this.volume = 10;
     this.mute = false;
     this.toasts = [];
@@ -93,6 +94,17 @@ export class FakeTv {
     const accept = crypto.createHash('sha1').update(req.headers['sec-websocket-key'] + GUID).digest('base64');
     socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
     this.sockets.add(socket);
+    if (req.url.startsWith('/pointer')) {
+      // remote-control socket: "type:button\nname:BACK\n\n"
+      const pstate = { buf: Buffer.alloc(0), socket };
+      socket.on('data', (c) => parseFrames(pstate, c, (t) => {
+        const m = /name:([^\n]+)/.exec(t);
+        if (m) this.buttons.push(m[1]);
+      }));
+      socket.on('close', () => this.sockets.delete(socket));
+      socket.on('error', () => {});
+      return;
+    }
     this.subs.set(socket, {});
     const state = { buf: Buffer.alloc(0), socket };
     socket.on('data', (c) => parseFrames(state, c, (t) => this._message(socket, JSON.parse(t))));
@@ -130,6 +142,10 @@ export class FakeTv {
     if (type === 'subscribe' && uri.endsWith('getPowerState')) {
       subs.power = id;
       this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, state: this.power } });
+      return;
+    }
+    if (type === 'request' && uri.endsWith('getPointerInputSocket')) {
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, socketPath: `ws://127.0.0.1:${this.port}/pointer` } });
       return;
     }
     if (type === 'request' && uri.endsWith('applicationManager/launch')) {
