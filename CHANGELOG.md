@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.2 (2026-12-12)
+
+### What's new
+- 🗂️ **Shorter settings screen:** the list of on-screen messages and the list of app switches are now folded by default. Tap "Show all messages" or "N apps selected · show" to open them, and tap again to fold them. Adding a message opens the list by itself.
+
+### מה חדש
+- 🗂️ **מסך הגדרות קצר יותר:** רשימת ההודעות על המסך ורשימת מתגי האפליקציות מוסתרות עכשיו כברירת מחדל. לוחצים על "הצג את כל ההודעות" או על "N אפליקציות נבחרו · הצג" כדי לפתוח, ושוב כדי להסתיר. הוספת הודעה פותחת את הרשימה לבד.
+
 ## 2.7.1 (2026-12-12)
 
 ### What's new

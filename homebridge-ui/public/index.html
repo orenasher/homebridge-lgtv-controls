@@ -115,7 +115,7 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
-      selected: 'נבחרו',
+      selected: 'נבחרו', showMsgs: 'הצג את כל ההודעות', hideMsgs: 'הסתר את ההודעות', showList: 'הצג', hideList: 'הסתר',
       startApp: 'אפליקציה בהדלקה', startAppHint: 'כשהטלוויזיה נדלקת היא פותחת את האפליקציה הזו. כבוי = מסך הבית', startAppPick: 'בחר אפליקציה',
       promoTitle: 'ערוץ הוואטסאפ "בית חכם - Apple Home Israel"', promoText: 'פלאגינים חדשים, עדכונים וטיפים – קודם כל שם', promoCta: 'הצטרפו', promoCommunity: 'קהילת וואטסאפ', promoFbGroup: 'קבוצת פייסבוק', promoFbPage: 'עמוד פייסבוק', longMsg: 'הודעה שנשארת על המסך יותר זמן (עם כפתור אישור)',
       label: 'שם בפלאגין', labelHint: 'רק כאן ובלוג, כדי להבדיל בין הטלוויזיות', labelPh: 'למשל: חדר הורים',
@@ -144,7 +144,7 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
-      selected: 'selected',
+      selected: 'selected', showMsgs: 'Show all messages', hideMsgs: 'Hide messages', showList: 'show', hideList: 'hide',
       startApp: 'Start with an app', startAppHint: 'When the TV turns on, it opens this app. Off = home screen', startAppPick: 'Choose an app',
       promoTitle: 'WhatsApp channel "בית חכם - Apple Home Israel"', promoText: 'New plugins, updates and tips – there first', promoCta: 'Join', promoCommunity: 'WhatsApp community', promoFbGroup: 'Facebook group', promoFbPage: 'Facebook page', longMsg: 'Message that stays on the screen longer (with an OK button)',
       label: 'Name in the plugin', labelHint: 'Only here and in the log, to tell your TVs apart', labelPh: 'e.g. Parents bedroom',
@@ -169,6 +169,8 @@
   const original = JSON.parse(JSON.stringify(cfg.tvs));
   const open = new Set(cfg.tvs.length === 1 ? [0] : []);
   const appsCache = {};
+  const openMsgs = new Set(); // TVs whose message list is shown
+  const openApps = new Set(); // TVs whose app list is shown
   let found = null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -243,7 +245,10 @@
       h += prefixRow('notesPrefixOn', 'notificationsPrefix', tv.notificationsPrefix);
       const list = tv.notifications || [];
       const lastFull = list.reduce((acc, m, j) => (msgText(m) ? j : acc), -1);
-      list.forEach((m, j) => {
+      const msgCount = list.filter((m) => msgText(m)).length;
+      const msgsOpen = openMsgs.has(i);
+      h += `<button class="btn-x small" style="width:100%;text-align:start;margin:6px 0" data-act="toggleMsgs">${msgsOpen ? '▾' : (lang === 'he' ? '◂' : '▸')} ${msgsOpen ? t.hideMsgs : t.showMsgs} (${msgCount})</button>`;
+      if (msgsOpen) list.forEach((m, j) => {
         // a removed message keeps its place (empty), so the switches after it do not move
         if (!msgText(m) && j < lastFull) return;
         const long = typeof m === 'object' && m && m.long === true;
@@ -252,7 +257,7 @@
           <button class="btn-x small ${long ? 'primary' : ''}" data-act="longMsg" data-j="${j}" title="${t.longMsg}">⏱</button>
           <button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
       });
-      h += `<div class="muted" style="margin:4px 0 8px">⏱ ${t.longMsg}</div>`;
+      if (msgsOpen) h += `<div class="muted" style="margin:4px 0 8px">⏱ ${t.longMsg}</div>`;
       h += `<button class="btn-x small" data-act="addMsg">＋ ${t.addMsg}</button></div>`;
     }
 
@@ -272,8 +277,10 @@
       const list = [...(c?.apps || [])];
       for (const a of tv.apps || []) if (!list.some((x) => x.appId === a.appId)) list.push({ appId: a.appId, name: a.name });
       list.sort((a, b) => (chosen.has(b.appId) - chosen.has(a.appId)) || String(a.name).localeCompare(String(b.name)));
-      h += `<div class="muted">${t.count(chosen.size)} ${t.selected}${c?.loading ? ' · ' + t.loading : ''}</div>`;
-      if (!list.length) h += `<div class="muted" style="padding:8px 0">${c?.reason === 'off' ? t.appsOff : t.appsEmpty}</div>`;
+      const appsOpen = openApps.has(i);
+      h += `<button class="btn-x small" style="width:100%;text-align:start;margin:6px 0" data-act="toggleApps">${appsOpen ? '▾' : (lang === 'he' ? '◂' : '▸')} ${t.count(chosen.size)} ${t.selected}${c?.loading ? ' · ' + t.loading : ''} · ${appsOpen ? t.hideList : t.showList}</button>`;
+      if (!appsOpen) { /* list hidden */ }
+      else if (!list.length) h += `<div class="muted" style="padding:8px 0">${c?.reason === 'off' ? t.appsOff : t.appsEmpty}</div>`;
       else {
         h += `<div class="apps">`;
         for (const a of list) {
@@ -347,14 +354,7 @@
   }
 
   function render() {
-    let h = `<div class="promo">
-      <a class="big" href="https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M" target="_blank" rel="noopener">📢 <span><div>${t.promoTitle}</div><small style="font-weight:400">${t.promoText}</small></span><span class="cta">${t.promoCta} ←</span></a>
-      <div class="links">
-        <a href="https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5" target="_blank" rel="noopener">💬 ${t.promoCommunity}</a>
-        <a href="https://www.facebook.com/share/g/1DbzBW7MWB/" target="_blank" rel="noopener">👥 ${t.promoFbGroup}</a>
-        <a href="https://www.facebook.com/share/18DkzAx47R/" target="_blank" rel="noopener">📘 ${t.promoFbPage}</a>
-        <a href="https://t.me/homekitisrael" target="_blank" rel="noopener">✈️ Telegram</a>
-      </div></div>`;
+    let h = '';
     h += `<div class="top"><h4>${t.title}</h4>
       <button class="btn-x primary" data-act="find" ${found === 'busy' ? 'disabled' : ''}>🔍 ${found === 'busy' ? t.searching : t.find}</button>
       <button class="btn-x" data-act="addManual">＋ ${t.addManual}</button>
@@ -413,7 +413,7 @@
         cfg.tvs.push({ name: 'LG TV', ip: '', mac: '', tvAccessory: true, volume: 'separate' });
         open.add(cfg.tvs.length - 1); save(); render(); break;
       case 'addMsg':
-        tv.notifications = [...(tv.notifications || []), '']; save(); render();
+        tv.notifications = [...(tv.notifications || []), '']; openMsgs.add(i); save(); render();
         app.querySelector(`[data-i="${i}"] [data-msg="${tv.notifications.length - 1}"]`)?.focus(); break;
       case 'delMsg':
         tv.notifications[Number(el.dataset.j)] = ''; trimTail(tv.notifications); save(); render(); break;
@@ -427,6 +427,8 @@
         save(); render(); break;
       }
       case 'loadApps': loadApps(tv, true); break;
+      case 'toggleMsgs': openMsgs.has(i) ? openMsgs.delete(i) : openMsgs.add(i); render(); break;
+      case 'toggleApps': openApps.has(i) ? openApps.delete(i) : openApps.add(i); render(); break;
       case 'day': {
         const d = Number(el.dataset.d);
         const cur = Array.isArray(tv.bedtime.days) && tv.bedtime.days.length ? [...tv.bedtime.days] : [0, 1, 2, 3, 4, 5, 6];
@@ -440,7 +442,7 @@
         if (lang === 'he') cfg.language = 'he'; else delete cfg.language;
         save(); render(); break;
       case 'removeTv':
-        if (confirm(t.removeQ)) { cfg.tvs.splice(i, 1); open.clear(); save(); render(); }
+        if (confirm(t.removeQ)) { cfg.tvs.splice(i, 1); open.clear(); openMsgs.clear(); openApps.clear(); save(); render(); }
         break;
     }
   });
