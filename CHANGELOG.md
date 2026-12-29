@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.7 (2026-12-29)
+
+### What's new
+- 🏅 **Certified by Homebridge!** LG TV Controls is now an official Certified by Homebridge plugin.
+- 🎨 **New plugin icon:** an original TV-and-play icon, for the Homebridge UI and the top of the README. No change in how the plugin works.
+
+### מה חדש
+- 🏅 **מאושר רשמית על ידי Homebridge!** LG TV Controls הוא עכשיו פלאגין עם אישור רשמי, "Certified by Homebridge".
+- 🎨 **אייקון חדש לפלאגין:** אייקון מקורי של טלוויזיה עם סימן הפעלה, ל-Homebridge UI ולראש ה-README. אין שינוי באופן שבו הפלאגין עובד.
+
 ## 2.9.6 (2026-12-29)
 
 ### What's new

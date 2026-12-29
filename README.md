@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-color-round-stylized.png" height="120">
+  <img src="https://raw.githubusercontent.com/orenasher/homebridge-lgtv-controls/main/icon-512.png" height="120">
 </p>
 
 # LG TV Controls
