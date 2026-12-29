@@ -647,3 +647,26 @@ test('max inputs stays inside the HomeKit limit of 100 services', async () => {
     await tv.stop();
   }
 });
+
+test('a TV skipped for a wrong or empty address keeps its accessories in Home', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const first = setup({ tv, apps: APPS, extra: { sleepTimer: { enabled: true } } });
+  const accs = [...first.api.registered];
+  first.platform.tvs.forEach((t) => t.client.stop());
+  try {
+    for (const ip of ['127.0.0.1 x', '']) {
+      const api2 = fakeApi(first.storage);
+      const log2 = fakeLog();
+      const p2 = new LGTVControlsPlatform(log2, {
+        tvs: [{ name: 'LG TV', ip, mac: MAC, port: tv.port, apps: APPS, sleepTimer: { enabled: true } }],
+      }, api2);
+      accs.forEach((a) => p2.configureAccessory(a));
+      api2.emit('didFinishLaunching');
+      assert.equal(api2.unregistered.length, 0, `nothing removed (ip "${ip}")`);
+      assert.ok(log2.lines.some((l) => l.includes('were kept')));
+    }
+  } finally {
+    await tv.stop();
+  }
+});

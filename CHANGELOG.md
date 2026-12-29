@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.3 (2026-12-29)
+
+### What's new
+- 🛡️ **A typing mistake in a TV address no longer removes anything from Home.** When a TV is skipped because its address is wrong or empty, its app switches, volume, messages and timers stay in Home, with their rooms and automations. Fix the address and restart, and everything works again.
+- 🧮 **Safer HomeKit limit:** the plugin now counts the one service that HAP-NodeJS adds by itself, so the TV accessory always stays within HomeKit's 100 services.
+
+### מה חדש
+- 🛡️ **טעות הקלדה בכתובת של טלוויזיה כבר לא מוחקת כלום מ-Home.** כשמדלגים על טלוויזיה כי הכתובת שלה שגויה או ריקה, מתגי האפליקציות, עוצמת הקול, ההודעות והטיימרים שלה נשארים ב-Home, עם החדרים והאוטומציות. מתקנים את הכתובת, מפעילים מחדש, והכל עובד שוב.
+- 🧮 **מגבלת HomeKit בטוחה יותר:** הפלאגין סופר עכשיו גם את השירות ש-HAP-NodeJS מוסיף בעצמו, כך שאביזר הטלוויזיה תמיד נשאר בתוך מגבלת 100 השירותים של HomeKit.
+
 ## 2.9.2 (2026-12-29)
 
 ### What's new
