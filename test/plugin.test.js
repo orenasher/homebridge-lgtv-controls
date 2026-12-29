@@ -927,3 +927,51 @@ test('screen saver sensor', async () => {
     await tv.stop();
   }
 });
+
+// ---------- app limits ----------
+
+test('app daily time limit: warning, then back to the home screen', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { appRules: { enabled: true, tickMs: 100, warnMinutes: 0.01, rules: [{ appId: 'youtube.leanback.v4', name: 'YouTube', minutes: 0.02 }] } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = api.registered.find((a) => a.context.lgtv?.role === 'appRules');
+    assert.ok(acc.getServiceById(api.hap.Service.Switch, 'appRules'));
+    await waitFor(() => dev.client.isOn);
+    tv.setApp('youtube.leanback.v4');
+    await waitFor(() => tv.launches.includes('com.webos.app.home'), 5000);
+    await waitFor(() => tv.toasts.some((m) => m.includes('נגמר הזמן ל-YouTube')), 4000);
+    assert.ok(tv.toasts.some((m) => m.includes('נשארו')), 'warned first');
+    // opened again the same day: closed again
+    const before = tv.launches.filter((x) => x === 'com.webos.app.home').length;
+    await sleep(5200);
+    tv.setApp('youtube.leanback.v4');
+    await waitFor(() => tv.launches.filter((x) => x === 'com.webos.app.home').length > before, 4000);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('app blocked hours, and the switch turns the rules off', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { appRules: { enabled: true, tickMs: 100, rules: [{ appId: 'netflix', name: 'Netflix', from: '00:00', to: '23:59' }] } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = api.registered.find((a) => a.context.lgtv?.role === 'appRules');
+    const on = acc.getServiceById(api.hap.Service.Switch, 'appRules').getCharacteristic(api.hap.Characteristic.On);
+    await waitFor(() => dev.client.isOn);
+    await on.setter(false);
+    tv.setApp('netflix');
+    await sleep(600);
+    assert.ok(!tv.launches.includes('com.webos.app.home'), 'not closed while the rules are off');
+    await on.setter(true);
+    await waitFor(() => tv.launches.includes('com.webos.app.home'), 3000);
+    await waitFor(() => tv.toasts.some((m) => m.includes('Netflix לא זמינה עכשיו')), 4000);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

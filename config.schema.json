@@ -336,6 +336,7 @@
             "screenOff": {"title": "Screen off, sound on / מסך כבוי, קול פועל", "type": "object", "properties": {"enabled": {"title": "On / פעיל", "type": "boolean", "default": false}, "name": {"title": "Switch name / שם המתג", "type": "string"}, "groupName": {"title": "Group name in Home / שם הקבוצה ב-Home", "type": "string"}}},
             "channels": {"title": "Channel switches / מתגי ערוצים", "type": "object", "properties": {"enabled": {"title": "On / פעיל", "type": "boolean", "default": false}, "method": {"title": "How to change the channel / איך לעבור ערוץ", "type": "string", "default": "keys", "oneOf": [{"title": "Type the number on the remote / הקשת המספר בשלט", "enum": ["keys"]}, {"title": "TV tuner / הטיונר של הטלוויזיה", "enum": ["tuner"]}]}, "list": {"title": "Channels / ערוצים", "type": "array", "items": {"type": "object", "properties": {"name": {"title": "Name / שם", "type": "string"}, "number": {"title": "Number / מספר", "type": "string", "pattern": "^\\d{1,5}(-\\d{1,3})?$"}}}}, "groupName": {"title": "Group name in Home / שם הקבוצה ב-Home", "type": "string"}}},
             "screenSaver": {"title": "Screen saver sensor / חיישן שומר מסך", "type": "object", "properties": {"enabled": {"title": "On / פעיל", "type": "boolean", "default": false}, "name": {"title": "Sensor name / שם החיישן", "type": "string"}, "groupName": {"title": "Group name in Home / שם הקבוצה ב-Home", "type": "string"}}},
+            "appRules": {"title": "App limits for kids / הגבלת אפליקציות לילדים", "type": "object", "properties": {"enabled": {"title": "On / פעיל", "type": "boolean", "default": false}, "name": {"title": "Switch name / שם המתג", "type": "string"}, "groupName": {"title": "Group name in Home / שם הקבוצה ב-Home", "type": "string"}, "warnMinutes": {"title": "Warning before time is up (minutes) / אזהרה לפני שנגמר הזמן (דקות)", "type": "number", "default": 5, "minimum": 0, "maximum": 60}, "rules": {"title": "Limits / הגבלות", "type": "array", "items": {"type": "object", "properties": {"appId": {"title": "App ID", "type": "string"}, "name": {"title": "Name / שם", "type": "string"}, "minutes": {"title": "Minutes per day / דקות ביום", "type": "integer", "minimum": 1, "maximum": 1440}, "from": {"title": "Blocked from / חסומה משעה", "type": "string", "pattern": "^\\d{1,2}:\\d{2}$"}, "to": {"title": "Blocked until / חסומה עד שעה", "type": "string", "pattern": "^\\d{1,2}:\\d{2}$"}, "days": {"title": "Days (0 = Sunday) / ימים (0 = ראשון)", "type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 6}}}}}}},
             "lostGraceSeconds": {
               "title": "Wait before showing a lost TV as off (seconds) / המתנה לפני שטלוויזיה שהחיבור אליה נפל מוצגת ככבויה (שניות)",
               "type": "number",
@@ -392,6 +393,30 @@
             "title": "עברית",
             "enum": [
               "he"
+            ]
+          },
+          {
+            "title": "Français",
+            "enum": [
+              "fr"
+            ]
+          },
+          {
+            "title": "Deutsch",
+            "enum": [
+              "de"
+            ]
+          },
+          {
+            "title": "العربية",
+            "enum": [
+              "ar"
+            ]
+          },
+          {
+            "title": "Русский",
+            "enum": [
+              "ru"
             ]
           }
         ]

@@ -147,6 +147,9 @@
       xPick: 'לחיצה בוחרת ומבטלת', chName: 'שם', chNum: 'מספר', chAdd: 'הוספת ערוץ',
       chMethod: 'איך לעבור ערוץ', chKeys: 'הקשת המספר בשלט (עובד בכל אפליקציה, למשל סטינג)', chTuner: 'הטיונר של הטלוויזיה (כבל/אנטנה)',
       xGroup: 'שם הקבוצה ב-Home',
+      rules: 'הגבלת אפליקציות לילדים', rulesHint: 'זמן יומי לאפליקציה, ושעות שבהן היא חסומה. כשנגמר הזמן הטלוויזיה חוזרת למסך הבית ומציגה הודעה. מתג ב-Home מפעיל ומבטל',
+      ruleApp: 'אפליקציה', ruleMin: 'דקות ביום (ריק = בלי הגבלה)', ruleBlock: 'חסומה בשעות (לא חובה)', ruleAdd: 'הוספת הגבלה',
+      ruleWarn: 'אזהרה לפני שנגמר הזמן (דקות)',
     },
     en: {
       title: 'Your TVs', find: 'Find TVs', searching: 'Searching…', addManual: 'Add manually',
@@ -193,15 +196,217 @@
       xPick: 'Tap to choose or remove', chName: 'Name', chNum: 'Number', chAdd: 'Add a channel',
       chMethod: 'How to change the channel', chKeys: 'Type the number on the remote (works in any app)', chTuner: "The TV's own tuner (cable/antenna)",
       xGroup: 'Group name in Home',
+      rules: 'App limits for kids', rulesHint: 'A daily time per app, and hours when it is blocked. When time is up, the TV goes back to the home screen and shows a message. A switch in Home turns it on and off',
+      ruleApp: 'App', ruleMin: 'Minutes per day (empty = no limit)', ruleBlock: 'Blocked between (optional)', ruleAdd: 'Add a limit',
+      ruleWarn: 'Warning before time is up (minutes)',
     },
   };
+  T.fr = { ...T.en, ...{
+  title: 'Vos téléviseurs', find: 'Rechercher des téléviseurs', searching: 'Recherche…', addManual: 'Ajouter manuellement',
+  found: 'Trouvés sur votre réseau', noneFound: "Aucun nouveau téléviseur trouvé. Un téléviseur éteint peut ne pas répondre ; allumez-le et cherchez à nouveau.",
+  add: 'Ajouter', tvAcc: 'Accessoire TV', tvAccHint: 'Marche/arrêt, télécommande et sources apprises automatiquement à partir des applications du téléviseur',
+  volume: 'Volume', volumeHint: 'Variateur : luminosité = volume, éteint = muet',
+  inside: "Dans l'accessoire TV", insideOff: 'Désactivé = groupe séparé',
+  rename: 'Renommer', notes: "Messages à l'écran", notesHint: 'Un interrupteur par message affiché sur le téléviseur',
+  addMsg: 'Ajouter un message', msgPh: 'ex. Le dîner est prêt',
+  apps: "Interrupteurs d'applications", appsHint: 'Un groupe séparé, un interrupteur par application',
+  loadApps: 'Actualiser la liste des applications', loading: 'Chargement…',
+  appsEmpty: "La liste se remplit d'elle-même une fois que le téléviseur a été allumé avec le plugin.", appsOff: 'Le téléviseur est éteint. Affichage des applications déjà choisies.',
+  prefix: 'Ajouter un mot devant chaque nom', prefixHint: 'ex. LGTV, pour les retrouver facilement dans Maison', offAction: "Quand on éteint un interrupteur",
+  offNone: 'Ne rien faire', offHome: "Revenir à l'écran d'accueil", offOff: 'Éteindre le téléviseur',
+  details: 'Détails du téléviseur', name: 'Nom', ip: 'Adresse IP', mac: 'Adresse MAC', advanced: 'Avancé',
+  ssl: 'Connexion sécurisée', auto: 'Automatique', always: 'Toujours', never: 'Jamais', wake: "Secondes d'attente à l'allumage",
+  inputs: 'Nombre maximal de sources', keyFile: "Fichier de clé d'appairage (facultatif)", remove: 'Supprimer ce téléviseur',
+  removeQ: 'Supprimer ce téléviseur du plugin ?', moveNote: 'Les automatisations qui l’utilisent devront le choisir à nouveau dans Maison.',
+  ipNote: "⚠️ Changer l'adresse IP recrée l'accessoire TV dans Maison, et ses automatisations devront le choisir à nouveau. Les interrupteurs d'applications, le volume, les messages et les minuteurs sont conservés.",
+  ipTip: '💡 Donnez au téléviseur une adresse IP fixe dans votre routeur (réservation DHCP), pour que l’adresse ne change pas.',
+  macNote: "⚠️ Changer l'adresse MAC recrée l'accessoire TV dans Maison, et ses automatisations devront le choisir à nouveau. Les autres interrupteurs sont conservés tant que l'adresse IP reste la même.",
+  selected: 'sélectionnées', noMsgs: 'Écrivez au moins un message (ex. « Le dîner est prêt ») et touchez Enregistrer – les interrupteurs apparaîtront alors dans Maison.',
+  startVol: "Volume à l'allumage", startVolHint: "Désactivé = comme à l'extinction du téléviseur", startVolLevel: 'Volume (0–100)',
+  tplTap: 'Touchez un modèle pour l’ajouter à la fin. Vous pouvez en combiner plusieurs :', tplClear: 'Effacer', tplName: 'Nom du nouveau modèle', tplSave: 'Enregistrer comme modèle',
+  afterOn: "Touches de télécommande après l'allumage", afterOnHint: "Quelques secondes après l'allumage, des touches sont envoyées. Par exemple BACK pour quitter le menu d'une application",
+  afterOnApp: 'Seulement quand cette application est ouverte', afterOnAnyApp: 'N’importe quelle application', afterOnKeys: 'Touches', afterOnKeysHint: 'Touches séparées par des espaces. WAIT2 = pause de 2 secondes. Par exemple : BACK WAIT2 1 2', afterOnDelay: 'Attente (secondes)', showMsgs: 'Afficher tous les messages', hideMsgs: 'Masquer les messages', showList: 'afficher', hideList: 'masquer',
+  startApp: 'Démarrer avec une application', startAppHint: "À l'allumage, le téléviseur ouvre cette application. Désactivé = écran d'accueil", startAppPick: 'Choisir une application',
+  promoTitle: 'Chaîne WhatsApp « בית חכם - Apple Home Israel »', promoText: 'Nouveaux plugins, mises à jour et astuces – là en premier', promoCta: 'Rejoindre', promoCommunity: 'Communauté WhatsApp', promoFbGroup: 'Groupe Facebook', promoFbPage: 'Page Facebook', longMsg: "Message qui reste plus longtemps à l'écran (avec un bouton OK)",
+  label: 'Nom dans le plugin', labelHint: 'Seulement ici et dans le journal, pour distinguer vos téléviseurs', labelPh: 'ex. Chambre des parents',
+  homeName: 'Nom dans Apple Maison', homeNameHint: 'Le modifier renomme aussi le téléviseur dans Maison',
+  sleep: 'Minuteur de sommeil', sleepHint: 'Un interrupteur par durée. À la fin, le téléviseur s’éteint', sleepMin: 'Minutes (séparées par des virgules)',
+  bed: 'Heure du coucher', bedHint: 'Pendant ces heures, le téléviseur s’éteint, même si on le rallume. Un interrupteur dans Maison active et désactive',
+  from: 'De', to: "Jusqu'à", days: 'Les nuits de', bedMsg: "Message à l'écran", bedMsgPh: "C'est l'heure d'éteindre la télé",
+  grace: "Minutes avant l'extinction, après le message", warn: 'Avertissement avant (minutes)', dayNames: ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'],
+  keepInside: 'Garder une copie dans le téléviseur (pendant la transition)', keepInsideHint: 'Les messages apparaissent aux deux endroits. Une fois vos automatisations déplacées, désactivez ceci.', saveHint: 'Ensuite, touchez « Enregistrer » ci-dessous et redémarrez Homebridge.',
+  newTv: 'Nouveau téléviseur', count: (n) => `${n} applications`,
+  moreCtl: 'Plus de commandes', moreCtlHint: 'Chacune apparaît dans Maison comme un groupe séparé. Désactivé par défaut.',
+  xSound: 'Sortie audio', xSoundHint: 'Un interrupteur par sortie : haut-parleurs TV, HDMI ARC, optique, Bluetooth',
+  xMute: 'Interrupteur muet', xMuteHint: 'Allumé = le téléviseur est muet',
+  xPicture: "Mode d'image", xPictureHint: 'Un interrupteur par mode : standard, cinéma, sport, jeu...',
+  xScreenOff: 'Écran éteint, son allumé', xScreenOffHint: "Écouter de la musique ou la radio sans l'écran. Éteignez l'interrupteur pour rallumer l'écran",
+  xChannels: 'Chaînes', xChannelsHint: "Un interrupteur par chaîne. Si le téléviseur est éteint, il s'allume d'abord",
+  xSaver: "Capteur d'économiseur d'écran", xSaverHint: "Un capteur de présence qui indique quand l'économiseur d'écran est actif. Pratique pour les automatisations",
+  xPick: 'Touchez pour choisir ou retirer', chName: 'Nom', chNum: 'Numéro', chAdd: 'Ajouter une chaîne',
+  chMethod: 'Comment changer de chaîne', chKeys: 'Taper le numéro sur la télécommande (fonctionne dans toute application)', chTuner: 'Le tuner du téléviseur (câble/antenne)',
+  xGroup: 'Nom du groupe dans Maison',
+  rules: 'Limites d’applications pour les enfants', rulesHint: "Un temps quotidien par application, et des heures où elle est bloquée. Quand le temps est écoulé, le téléviseur revient à l'écran d'accueil et affiche un message. Un interrupteur dans Maison active et désactive",
+  ruleApp: 'Application', ruleMin: 'Minutes par jour (vide = sans limite)', ruleBlock: 'Bloquée entre (facultatif)', ruleAdd: 'Ajouter une limite',
+  ruleWarn: 'Avertissement avant la fin du temps (minutes)',
+} };
+  T.de = { ...T.en, ...{
+  title: 'Deine Fernseher', find: 'Fernseher suchen', searching: 'Suche…', addManual: 'Manuell hinzufügen',
+  found: 'Im Netzwerk gefunden', noneFound: 'Keine neuen Fernseher gefunden. Ein ausgeschalteter Fernseher antwortet eventuell nicht; einschalten und erneut suchen.',
+  add: 'Hinzufügen', tvAcc: 'TV-Gerät', tvAccHint: 'Ein/Aus, Fernbedienung und Eingänge, die automatisch aus allen Apps des Fernsehers gelernt werden',
+  volume: 'Lautstärke', volumeHint: 'Dimmer: Helligkeit = Lautstärke, aus = stumm',
+  inside: 'Im TV-Gerät', insideOff: 'Aus = eigene Gruppe',
+  rename: 'Umbenennen', notes: 'Bildschirmnachrichten', notesHint: 'Ein Schalter pro Nachricht, die auf dem Fernseher erscheint',
+  addMsg: 'Nachricht hinzufügen', msgPh: 'z. B. Das Essen ist fertig',
+  apps: 'App-Schalter', appsHint: 'Eine eigene Schaltergruppe, ein Schalter pro App',
+  loadApps: 'App-Liste aktualisieren', loading: 'Lädt…',
+  appsEmpty: 'Die Liste füllt sich von selbst, sobald der Fernseher einmal mit dem Plugin eingeschaltet war.', appsOff: 'Der Fernseher ist aus. Es werden die bereits gewählten Apps gezeigt.',
+  prefix: 'Ein Wort vor jeden Schalternamen setzen', prefixHint: 'z. B. LGTV, damit man sie in Home leicht findet', offAction: 'Wenn ein Schalter ausgeschaltet wird',
+  offNone: 'Nichts tun', offHome: 'Zum Startbildschirm', offOff: 'Fernseher ausschalten',
+  details: 'Fernseher-Details', name: 'Name', ip: 'IP-Adresse', mac: 'MAC-Adresse', advanced: 'Erweitert',
+  ssl: 'Sichere Verbindung', auto: 'Automatisch', always: 'Immer', never: 'Nie', wake: 'Sekunden warten beim Einschalten',
+  inputs: 'Maximale Anzahl Eingänge', keyFile: 'Kopplungsschlüssel-Datei (optional)', remove: 'Diesen Fernseher entfernen',
+  removeQ: 'Diesen Fernseher aus dem Plugin entfernen?', moveNote: 'Automationen, die ihn nutzen, müssen ihn in Home neu auswählen.',
+  ipNote: '⚠️ Eine neue IP-Adresse erstellt das TV-Gerät in Home neu, und seine Automationen müssen es neu auswählen. App-Schalter, Lautstärke, Nachrichten und Timer bleiben erhalten.',
+  ipTip: '💡 Gib dem Fernseher im Router eine feste IP-Adresse (DHCP-Reservierung), damit sich die Adresse nicht ändert.',
+  macNote: '⚠️ Eine neue MAC-Adresse erstellt das TV-Gerät in Home neu, und seine Automationen müssen es neu auswählen. Die anderen Schalter bleiben erhalten, solange die IP-Adresse gleich bleibt.',
+  selected: 'ausgewählt', noMsgs: 'Schreibe mindestens eine Nachricht (z. B. „Das Essen ist fertig“) und tippe auf Speichern – dann erscheinen die Schalter in Home.',
+  startVol: 'Lautstärke beim Einschalten', startVolHint: 'Aus = wie beim Ausschalten', startVolLevel: 'Lautstärke (0–100)',
+  tplTap: 'Tippe auf eine Vorlage, um sie hinten anzufügen. Mehrere lassen sich kombinieren:', tplClear: 'Leeren', tplName: 'Name der neuen Vorlage', tplSave: 'Als Vorlage speichern',
+  afterOn: 'Fernbedienungstasten nach dem Einschalten', afterOnHint: 'Einige Sekunden nach dem Einschalten werden Tasten gedrückt. Zum Beispiel BACK, um das Hauptmenü einer App zu verlassen',
+  afterOnApp: 'Nur wenn diese App geöffnet ist', afterOnAnyApp: 'Jede App', afterOnKeys: 'Tasten', afterOnKeysHint: 'Tasten mit Leerzeichen getrennt. WAIT2 = 2 Sekunden Pause. Zum Beispiel: BACK WAIT2 1 2', afterOnDelay: 'Warten (Sekunden)', showMsgs: 'Alle Nachrichten zeigen', hideMsgs: 'Nachrichten ausblenden', showList: 'zeigen', hideList: 'ausblenden',
+  startApp: 'Mit einer App starten', startAppHint: 'Beim Einschalten öffnet der Fernseher diese App. Aus = Startbildschirm', startAppPick: 'App wählen',
+  promoTitle: 'WhatsApp-Kanal „בית חכם - Apple Home Israel“', promoText: 'Neue Plugins, Updates und Tipps – dort zuerst', promoCta: 'Beitreten', promoCommunity: 'WhatsApp-Community', promoFbGroup: 'Facebook-Gruppe', promoFbPage: 'Facebook-Seite', longMsg: 'Nachricht, die länger auf dem Bildschirm bleibt (mit OK-Taste)',
+  label: 'Name im Plugin', labelHint: 'Nur hier und im Log, um deine Fernseher zu unterscheiden', labelPh: 'z. B. Elternschlafzimmer',
+  homeName: 'Name in Apple Home', homeNameHint: 'Eine Änderung benennt den Fernseher auch in Home um',
+  sleep: 'Schlaftimer', sleepHint: 'Ein Schalter pro Dauer. Am Ende schaltet sich der Fernseher aus', sleepMin: 'Minuten (durch Kommas getrennt)',
+  bed: 'Schlafenszeit', bedHint: 'In diesen Stunden schaltet sich der Fernseher aus, auch wenn er wieder eingeschaltet wird. Ein Schalter in Home schaltet es ein und aus',
+  from: 'Von', to: 'Bis', days: 'In den Nächten von', bedMsg: 'Nachricht auf dem Bildschirm', bedMsgPh: 'Zeit, den Fernseher auszuschalten',
+  grace: 'Minuten bis zum Ausschalten, nach der Nachricht', warn: 'Vorwarnung (Minuten vorher)', dayNames: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+  keepInside: 'Eine Kopie im Fernseher behalten (während des Umzugs)', keepInsideHint: 'Nachrichten erscheinen an beiden Orten. Nachdem die Automationen umgestellt sind, dies ausschalten.', saveHint: 'Zum Schluss unten auf „Speichern“ tippen und Homebridge neu starten.',
+  newTv: 'Neuer Fernseher', count: (n) => `${n} Apps`,
+  moreCtl: 'Weitere Steuerung', moreCtlHint: 'Jede erscheint in Home als eigene Gruppe. Standardmäßig aus.',
+  xSound: 'Tonausgang', xSoundHint: 'Ein Schalter pro Ausgang: TV-Lautsprecher, HDMI ARC, optisch, Bluetooth',
+  xMute: 'Stummschalter', xMuteHint: 'An = der Fernseher ist stumm',
+  xPicture: 'Bildmodus', xPictureHint: 'Ein Schalter pro Modus: Standard, Kino, Sport, Spiel...',
+  xScreenOff: 'Bildschirm aus, Ton an', xScreenOffHint: 'Musik oder Radio ohne Bild hören. Schalter ausschalten, um das Bild zurückzuholen',
+  xChannels: 'Sender', xChannelsHint: 'Ein Schalter pro Sender. Ist der Fernseher aus, schaltet er sich zuerst ein',
+  xSaver: 'Bildschirmschoner-Sensor', xSaverHint: 'Ein Anwesenheitssensor, der zeigt, wann der Bildschirmschoner läuft. Gut für Automationen',
+  xPick: 'Tippen zum Wählen oder Entfernen', chName: 'Name', chNum: 'Nummer', chAdd: 'Sender hinzufügen',
+  chMethod: 'Wie der Sender gewechselt wird', chKeys: 'Nummer auf der Fernbedienung eingeben (funktioniert in jeder App)', chTuner: 'Der Tuner des Fernsehers (Kabel/Antenne)',
+  xGroup: 'Gruppenname in Home',
+  rules: 'App-Limits für Kinder', rulesHint: 'Eine tägliche Zeit pro App und Stunden, in denen sie gesperrt ist. Ist die Zeit um, geht der Fernseher zum Startbildschirm und zeigt eine Nachricht. Ein Schalter in Home schaltet es ein und aus',
+  ruleApp: 'App', ruleMin: 'Minuten pro Tag (leer = kein Limit)', ruleBlock: 'Gesperrt zwischen (optional)', ruleAdd: 'Limit hinzufügen',
+  ruleWarn: 'Warnung bevor die Zeit um ist (Minuten)',
+} };
+  T.ar = { ...T.en, ...{
+  title: 'أجهزة التلفاز لديك', find: 'البحث عن أجهزة تلفاز', searching: 'جارٍ البحث…', addManual: 'إضافة يدوية',
+  found: 'تم العثور عليها في الشبكة', noneFound: 'لم يتم العثور على أجهزة تلفاز جديدة. التلفاز المطفأ قد لا يستجيب؛ شغّله وابحث مرة أخرى.',
+  add: 'إضافة', tvAcc: 'ملحق التلفاز', tvAccHint: 'تشغيل وإيقاف، جهاز تحكم، ومصادر يتم التعرف عليها تلقائيًا من تطبيقات التلفاز',
+  volume: 'مستوى الصوت', volumeHint: 'معتِّم: السطوع = مستوى الصوت، الإيقاف = كتم',
+  inside: 'داخل ملحق التلفاز', insideOff: 'إيقاف = مجموعة منفصلة',
+  rename: 'إعادة تسمية', notes: 'رسائل على الشاشة', notesHint: 'مفتاح لكل رسالة تظهر على التلفاز',
+  addMsg: 'إضافة رسالة', msgPh: 'مثلًا: العشاء جاهز',
+  apps: 'مفاتيح التطبيقات', appsHint: 'مجموعة مفاتيح منفصلة، مفتاح لكل تطبيق',
+  loadApps: 'تحديث قائمة التطبيقات', loading: 'جارٍ التحميل…',
+  appsEmpty: 'تمتلئ القائمة تلقائيًا بعد تشغيل التلفاز مرة واحدة مع الإضافة.', appsOff: 'التلفاز مطفأ. تظهر التطبيقات المختارة مسبقًا.',
+  prefix: 'إضافة كلمة قبل اسم كل مفتاح', prefixHint: 'مثلًا LGTV، ليسهل العثور عليها في Home', offAction: 'عند إيقاف المفتاح',
+  offNone: 'عدم فعل شيء', offHome: 'العودة إلى الشاشة الرئيسية', offOff: 'إطفاء التلفاز',
+  details: 'تفاصيل التلفاز', name: 'الاسم', ip: 'عنوان IP', mac: 'عنوان MAC', advanced: 'متقدم',
+  ssl: 'اتصال آمن', auto: 'تلقائي', always: 'دائمًا', never: 'أبدًا', wake: 'ثوانٍ لانتظار التشغيل',
+  inputs: 'الحد الأقصى للمصادر', keyFile: 'ملف مفتاح الاقتران (اختياري)', remove: 'حذف هذا التلفاز',
+  removeQ: 'حذف هذا التلفاز من الإضافة؟', moveNote: 'الأتمتة التي تستخدمه ستحتاج إلى اختياره من جديد في Home.',
+  ipNote: '⚠️ تغيير عنوان IP ينشئ ملحق التلفاز من جديد في Home، وستحتاج الأتمتة الخاصة به إلى اختياره من جديد. مفاتيح التطبيقات والصوت والرسائل والمؤقتات تبقى.',
+  ipTip: '💡 يُنصح بتعيين عنوان IP ثابت للتلفاز في الراوتر (حجز DHCP)، حتى لا يتغير العنوان.',
+  macNote: '⚠️ تغيير عنوان MAC ينشئ ملحق التلفاز من جديد في Home، وستحتاج الأتمتة الخاصة به إلى اختياره من جديد. المفاتيح الأخرى تبقى ما دام عنوان IP لم يتغير.',
+  selected: 'مختارة', noMsgs: 'اكتب رسالة واحدة على الأقل (مثلًا «العشاء جاهز») واضغط حفظ – عندها تظهر المفاتيح في Home.',
+  startVol: 'مستوى الصوت عند التشغيل', startVolHint: 'إيقاف = كما كان عند إطفاء التلفاز', startVolLevel: 'المستوى (0–100)',
+  tplTap: 'اضغط على قالب لإضافته في النهاية. يمكن دمج عدة قوالب:', tplClear: 'مسح', tplName: 'اسم القالب الجديد', tplSave: 'حفظ كقالب',
+  afterOn: 'أزرار جهاز التحكم بعد التشغيل', afterOnHint: 'بعد بضع ثوانٍ من تشغيل التلفاز تُضغط أزرار. مثلًا BACK للخروج من القائمة الرئيسية لتطبيق',
+  afterOnApp: 'فقط عندما يكون هذا التطبيق مفتوحًا', afterOnAnyApp: 'أي تطبيق', afterOnKeys: 'الأزرار', afterOnKeysHint: 'أزرار مفصولة بمسافات. WAIT2 = انتظار ثانيتين. مثلًا: BACK WAIT2 1 2', afterOnDelay: 'الانتظار (ثوانٍ)', showMsgs: 'عرض كل الرسائل', hideMsgs: 'إخفاء الرسائل', showList: 'عرض', hideList: 'إخفاء',
+  startApp: 'البدء بتطبيق', startAppHint: 'عند تشغيل التلفاز يفتح هذا التطبيق. إيقاف = الشاشة الرئيسية', startAppPick: 'اختر تطبيقًا',
+  promoTitle: 'قناة واتساب «בית חכם - Apple Home Israel»', promoText: 'إضافات جديدة وتحديثات ونصائح – هناك أولًا', promoCta: 'انضم', promoCommunity: 'مجتمع واتساب', promoFbGroup: 'مجموعة فيسبوك', promoFbPage: 'صفحة فيسبوك', longMsg: 'رسالة تبقى على الشاشة وقتًا أطول (مع زر موافق)',
+  label: 'الاسم في الإضافة', labelHint: 'هنا وفي السجل فقط، للتمييز بين أجهزة التلفاز', labelPh: 'مثلًا: غرفة الوالدين',
+  homeName: 'الاسم في Apple Home', homeNameHint: 'التغيير هنا يغيّر الاسم في Home أيضًا',
+  sleep: 'مؤقت النوم', sleepHint: 'مفتاح لكل مدة. عند انتهائها يُطفأ التلفاز', sleepMin: 'دقائق (مفصولة بفواصل)',
+  bed: 'وقت النوم', bedHint: 'في هذه الساعات يُطفأ التلفاز حتى لو شُغّل من جديد. مفتاح في Home يفعّل ويلغي',
+  from: 'من', to: 'حتى', days: 'في ليالي', bedMsg: 'رسالة على الشاشة', bedMsgPh: 'حان وقت إطفاء التلفاز',
+  grace: 'دقائق حتى الإطفاء، بعد الرسالة', warn: 'تحذير مسبق (دقائق قبل)', dayNames: ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'],
+  keepInside: 'إبقاء نسخة داخل التلفاز (أثناء الانتقال)', keepInsideHint: 'تظهر الرسائل في المكانين. بعد نقل الأتمتة إلى المفاتيح الجديدة، أوقف هذا.', saveHint: 'في النهاية اضغط «حفظ» في الأسفل وأعد تشغيل Homebridge.',
+  newTv: 'تلفاز جديد', count: (n) => `${n} تطبيقات`,
+  moreCtl: 'تحكم إضافي', moreCtlHint: 'كل واحد يظهر في Home كمجموعة منفصلة. متوقف افتراضيًا.',
+  xSound: 'مخرج الصوت', xSoundHint: 'مفتاح لكل مخرج: سماعات التلفاز، HDMI ARC، بصري، بلوتوث',
+  xMute: 'مفتاح الكتم', xMuteHint: 'مشغّل = التلفاز مكتوم',
+  xPicture: 'وضع الصورة', xPictureHint: 'مفتاح لكل وضع: قياسي، سينما، رياضة، ألعاب...',
+  xScreenOff: 'الشاشة مطفأة، الصوت يعمل', xScreenOffHint: 'الاستماع إلى الموسيقى أو الراديو بدون شاشة. أوقف المفتاح لإعادة الشاشة',
+  xChannels: 'القنوات', xChannelsHint: 'مفتاح لكل قناة. إذا كان التلفاز مطفأ، يُشغَّل أولًا',
+  xSaver: 'مستشعر شاشة التوقف', xSaverHint: 'مستشعر وجود يبيّن متى تظهر شاشة التوقف. مفيد للأتمتة',
+  xPick: 'اضغط للاختيار أو الإزالة', chName: 'الاسم', chNum: 'الرقم', chAdd: 'إضافة قناة',
+  chMethod: 'طريقة تغيير القناة', chKeys: 'كتابة الرقم على جهاز التحكم (يعمل في أي تطبيق)', chTuner: 'موالف التلفاز (كابل/هوائي)',
+  xGroup: 'اسم المجموعة في Home',
+  rules: 'تقييد التطبيقات للأطفال', rulesHint: 'وقت يومي لكل تطبيق، وساعات يكون فيها محظورًا. عند انتهاء الوقت يعود التلفاز إلى الشاشة الرئيسية ويعرض رسالة. مفتاح في Home يفعّل ويلغي',
+  ruleApp: 'التطبيق', ruleMin: 'دقائق في اليوم (فارغ = بلا حد)', ruleBlock: 'محظور بين (اختياري)', ruleAdd: 'إضافة قيد',
+  ruleWarn: 'تحذير قبل انتهاء الوقت (دقائق)',
+} };
+  T.ru = { ...T.en, ...{
+  title: 'Ваши телевизоры', find: 'Найти телевизоры', searching: 'Поиск…', addManual: 'Добавить вручную',
+  found: 'Найдены в сети', noneFound: 'Новых телевизоров не найдено. Выключенный телевизор может не отвечать — включите его и повторите поиск.',
+  add: 'Добавить', tvAcc: 'Аксессуар «Телевизор»', tvAccHint: 'Питание, пульт и источники, которые сами берутся из приложений телевизора',
+  volume: 'Громкость', volumeHint: 'Диммер: яркость = громкость, выкл = без звука',
+  inside: 'Внутри аксессуара телевизора', insideOff: 'Выкл = отдельная группа',
+  rename: 'Переименовать', notes: 'Сообщения на экране', notesHint: 'Отдельный выключатель для каждого сообщения на телевизоре',
+  addMsg: 'Добавить сообщение', msgPh: 'например: Ужин готов',
+  apps: 'Выключатели приложений', appsHint: 'Отдельная группа, один выключатель на приложение',
+  loadApps: 'Обновить список приложений', loading: 'Загрузка…',
+  appsEmpty: 'Список заполнится сам, когда телевизор хотя бы раз включится при работающем плагине.', appsOff: 'Телевизор выключен. Показаны уже выбранные приложения.',
+  prefix: 'Добавить слово перед каждым названием', prefixHint: 'например LGTV, чтобы их было легко найти в «Доме»', offAction: 'Когда выключатель выключают',
+  offNone: 'Ничего не делать', offHome: 'Вернуться на главный экран', offOff: 'Выключить телевизор',
+  details: 'Данные телевизора', name: 'Имя', ip: 'IP-адрес', mac: 'MAC-адрес', advanced: 'Дополнительно',
+  ssl: 'Защищённое соединение', auto: 'Автоматически', always: 'Всегда', never: 'Никогда', wake: 'Секунд ожидания включения',
+  inputs: 'Максимум источников', keyFile: 'Файл ключа сопряжения (необязательно)', remove: 'Удалить этот телевизор',
+  removeQ: 'Удалить этот телевизор из плагина?', moveNote: 'В автоматизациях, где он используется, его нужно будет выбрать заново в «Доме».',
+  ipNote: '⚠️ Новый IP-адрес создаёт аксессуар телевизора в «Доме» заново, и в его автоматизациях его нужно будет выбрать снова. Выключатели приложений, громкость, сообщения и таймеры сохраняются.',
+  ipTip: '💡 Задайте телевизору постоянный IP-адрес в роутере (резервирование DHCP), чтобы адрес не менялся.',
+  macNote: '⚠️ Новый MAC-адрес создаёт аксессуар телевизора в «Доме» заново, и в его автоматизациях его нужно будет выбрать снова. Остальные выключатели сохраняются, пока IP-адрес тот же.',
+  selected: 'выбрано', noMsgs: 'Напишите хотя бы одно сообщение (например «Ужин готов») и нажмите «Сохранить» — тогда выключатели появятся в «Доме».',
+  startVol: 'Громкость при включении', startVolHint: 'Выкл = как было при выключении', startVolLevel: 'Громкость (0–100)',
+  tplTap: 'Нажмите на шаблон, чтобы добавить его в конец. Можно сочетать несколько:', tplClear: 'Очистить', tplName: 'Название нового шаблона', tplSave: 'Сохранить как шаблон',
+  afterOn: 'Кнопки пульта после включения', afterOnHint: 'Через несколько секунд после включения нажимаются кнопки. Например BACK, чтобы выйти из главного меню приложения',
+  afterOnApp: 'Только когда открыто это приложение', afterOnAnyApp: 'Любое приложение', afterOnKeys: 'Кнопки', afterOnKeysHint: 'Кнопки через пробел. WAIT2 = пауза 2 секунды. Например: BACK WAIT2 1 2', afterOnDelay: 'Ожидание (секунды)', showMsgs: 'Показать все сообщения', hideMsgs: 'Скрыть сообщения', showList: 'показать', hideList: 'скрыть',
+  startApp: 'Запуск с приложением', startAppHint: 'При включении телевизор открывает это приложение. Выкл = главный экран', startAppPick: 'Выберите приложение',
+  promoTitle: 'Канал WhatsApp «בית חכם - Apple Home Israel»', promoText: 'Новые плагины, обновления и советы — там первыми', promoCta: 'Присоединиться', promoCommunity: 'Сообщество WhatsApp', promoFbGroup: 'Группа Facebook', promoFbPage: 'Страница Facebook', longMsg: 'Сообщение, которое дольше остаётся на экране (с кнопкой OK)',
+  label: 'Имя в плагине', labelHint: 'Только здесь и в журнале, чтобы различать телевизоры', labelPh: 'например: Спальня родителей',
+  homeName: 'Имя в Apple «Дом»', homeNameHint: 'Изменение здесь меняет имя и в «Доме»',
+  sleep: 'Таймер сна', sleepHint: 'Выключатель на каждый срок. По истечении телевизор выключается', sleepMin: 'Минуты (через запятую)',
+  bed: 'Время сна', bedHint: 'В эти часы телевизор выключается, даже если его снова включить. Выключатель в «Доме» включает и отключает',
+  from: 'С', to: 'До', days: 'В ночи на', bedMsg: 'Сообщение на экране', bedMsgPh: 'Пора выключать телевизор',
+  grace: 'Минут до выключения после сообщения', warn: 'Предупреждение заранее (минут)', dayNames: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+  keepInside: 'Оставить копию в телевизоре (на время переноса)', keepInsideHint: 'Сообщения будут в обоих местах. Когда перенесёте автоматизации, отключите это.', saveHint: 'В конце нажмите «Сохранить» внизу и перезапустите Homebridge.',
+  newTv: 'Новый телевизор', count: (n) => `${n} прил.`,
+  moreCtl: 'Дополнительное управление', moreCtlHint: 'Каждое появляется в «Доме» отдельной группой. По умолчанию выключено.',
+  xSound: 'Аудиовыход', xSoundHint: 'Выключатель на каждый выход: динамики ТВ, HDMI ARC, оптический, Bluetooth',
+  xMute: 'Выключатель звука', xMuteHint: 'Вкл = звук телевизора выключен',
+  xPicture: 'Режим изображения', xPictureHint: 'Выключатель на каждый режим: стандартный, кино, спорт, игра...',
+  xScreenOff: 'Экран выкл, звук вкл', xScreenOffHint: 'Слушать музыку или радио без экрана. Выключите выключатель, чтобы вернуть экран',
+  xChannels: 'Каналы', xChannelsHint: 'Выключатель на каждый канал. Если телевизор выключен, сначала он включается',
+  xSaver: 'Датчик заставки', xSaverHint: 'Датчик присутствия, который показывает, когда включена заставка. Удобно для автоматизаций',
+  xPick: 'Нажмите, чтобы выбрать или убрать', chName: 'Название', chNum: 'Номер', chAdd: 'Добавить канал',
+  chMethod: 'Как переключать канал', chKeys: 'Набрать номер на пульте (работает в любом приложении)', chTuner: 'Тюнер телевизора (кабель/антенна)',
+  xGroup: 'Название группы в «Доме»',
+  rules: 'Ограничения приложений для детей', rulesHint: 'Время в день на приложение и часы, когда оно заблокировано. Когда время вышло, телевизор возвращается на главный экран и показывает сообщение. Выключатель в «Доме» включает и отключает',
+  ruleApp: 'Приложение', ruleMin: 'Минут в день (пусто = без ограничения)', ruleBlock: 'Заблокировано с–по (необязательно)', ruleAdd: 'Добавить ограничение',
+  ruleWarn: 'Предупреждение до конца времени (минут)',
+} };
+  // the settings screen languages (English is the default)
+  const LANGS = [['en', 'English'], ['he', 'עברית'], ['fr', 'Français'], ['de', 'Deutsch'], ['ar', 'العربية'], ['ru', 'Русский']];
+  const RTL = ['he', 'ar'];
   const cfgs = await homebridge.getPluginConfig();
   const cfg = cfgs[0] || { platform: 'LGTVControls', name: 'LG TV Controls', tvs: [] };
   // English by default; the choice is kept in the plugin settings
-  let lang = cfg.language === 'he' ? 'he' : 'en';
+  let lang = T[cfg.language] ? cfg.language : 'en';
   let t = T[lang];
   const app = document.getElementById('app');
-  const setLang = (l) => { lang = l; t = T[l]; app.dir = l === 'he' ? 'rtl' : 'ltr'; };
+  const setLang = (l) => { lang = T[l] ? l : 'en'; t = T[lang]; app.dir = RTL.includes(lang) ? 'rtl' : 'ltr'; };
   setLang(lang);
   cfg.tvs = cfg.tvs || [];
   const original = JSON.parse(JSON.stringify(cfg.tvs));
@@ -305,7 +510,7 @@
       const lastFull = list.reduce((acc, m, j) => (msgText(m) ? j : acc), -1);
       const msgCount = list.filter((m) => msgText(m)).length;
       const msgsOpen = openMsgs.has(i);
-      h += `<button class="btn-x small" style="width:100%;text-align:start;margin:6px 0" data-act="toggleMsgs">${msgsOpen ? '▾' : (lang === 'he' ? '◂' : '▸')} ${msgsOpen ? t.hideMsgs : t.showMsgs} (${msgCount})</button>`;
+      h += `<button class="btn-x small" style="width:100%;text-align:start;margin:6px 0" data-act="toggleMsgs">${msgsOpen ? '▾' : (RTL.includes(lang) ? '◂' : '▸')} ${msgsOpen ? t.hideMsgs : t.showMsgs} (${msgCount})</button>`;
       if (msgsOpen) list.forEach((m, j) => {
         // a removed message keeps its place (empty), so the switches after it do not move
         if (!msgText(m) && j < lastFull) return;
@@ -337,7 +542,7 @@
       for (const a of tv.apps || []) if (!list.some((x) => x.appId === a.appId)) list.push({ appId: a.appId, name: a.name });
       list.sort((a, b) => (chosen.has(b.appId) - chosen.has(a.appId)) || String(a.name).localeCompare(String(b.name)));
       const appsOpen = openApps.has(i);
-      h += `<button class="btn-x small" style="width:100%;text-align:start;margin:6px 0" data-act="toggleApps">${appsOpen ? '▾' : (lang === 'he' ? '◂' : '▸')} ${t.count(chosen.size)} ${t.selected}${c?.loading ? ' · ' + t.loading : ''} · ${appsOpen ? t.hideList : t.showList}</button>`;
+      h += `<button class="btn-x small" style="width:100%;text-align:start;margin:6px 0" data-act="toggleApps">${appsOpen ? '▾' : (RTL.includes(lang) ? '◂' : '▸')} ${t.count(chosen.size)} ${t.selected}${c?.loading ? ' · ' + t.loading : ''} · ${appsOpen ? t.hideList : t.showList}</button>`;
       if (!appsOpen) { /* list hidden */ }
       else if (!list.length) h += `<div class="muted" style="padding:8px 0">${c?.reason === 'off' ? t.appsOff : t.appsEmpty}</div>`;
       else {
@@ -425,6 +630,28 @@
       h += `</div>`;
     }
 
+    // app limits for kids
+    h += row(`👨‍👩‍👦 ${t.rules}`, t.rulesHint, 'x:appRules', !!tv.appRules?.enabled);
+    if (tv.appRules?.enabled) {
+      const c = appsCache[macKey(tv.mac) || tv.ip];
+      const opts = [...(c?.apps || [])];
+      for (const r of tv.appRules.rules || []) if (r.appId && !opts.some((a) => a.appId === r.appId)) opts.unshift({ appId: r.appId, name: r.name || r.appId });
+      opts.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      h += `<div class="sub">${(tv.appRules.rules || []).map((r, j) => `<div class="rule" style="border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px">
+          <div class="field" style="display:flex;gap:6px"><select class="in-x" data-rule="${j}.appId"><option value="">${t.ruleApp}</option>
+            ${opts.map((a) => `<option value="${esc(a.appId)}" ${a.appId === r.appId ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
+            <button class="btn-x small danger" data-act="delRule" data-j="${j}">✕</button></div>
+          <div class="field"><label>${t.ruleMin}</label><input class="in-x" type="number" min="1" max="1440" data-rule="${j}.minutes" value="${esc(r.minutes ?? '')}"></div>
+          <label class="muted">${t.ruleBlock}</label><div class="two">
+            <div class="field"><input class="in-x" type="time" data-rule="${j}.from" value="${esc(r.from || '')}"></div>
+            <div class="field"><input class="in-x" type="time" data-rule="${j}.to" value="${esc(r.to || '')}"></div></div></div>`).join('')}
+        <button class="btn-x small" data-act="addRule">➕ ${t.ruleAdd}</button>
+        ${!opts.length ? `<div class="muted">${c?.loading ? t.loading : t.appsEmpty}</div>` : ''}
+        <div class="field" style="margin-top:8px"><label>${t.ruleWarn}</label><input class="in-x" type="number" min="0" max="60" data-subn="appRules.warnMinutes" value="${esc(tv.appRules.warnMinutes ?? 5)}"></div>
+        ${row(t.rename, '', 'rulesRename', tv.appRules.name !== undefined)}
+        ${tv.appRules.name !== undefined ? `<div class="field"><input class="in-x" dir="auto" data-sub="appRules.name" value="${esc(tv.appRules.name)}"></div>` : ''}</div>`;
+    }
+
     // more controls (each off by default)
     h += `<div class="sec">🎛️ ${t.moreCtl}</div><div class="muted" style="margin-bottom:6px">${t.moreCtlHint}</div>`;
     const L = lang === 'he' ? 0 : 1;
@@ -478,7 +705,7 @@
     h += `<div class="top"><h4>${t.title}</h4>
       <button class="btn-x primary" data-act="find" ${found === 'busy' ? 'disabled' : ''}>🔍 ${found === 'busy' ? t.searching : t.find}</button>
       <button class="btn-x" data-act="addManual">＋ ${t.addManual}</button>
-      <button class="btn-x small" data-act="lang" title="Language / שפה">${lang === 'he' ? 'English' : 'עברית'}</button></div>`;
+      <select class="in-x" data-lang="1" title="Language" style="width:auto;padding:4px 8px">${LANGS.map(([c, n]) => `<option value="${c}" ${c === lang ? 'selected' : ''}>🌐 ${n}</option>`).join('')}</select></div>`;
     if (Array.isArray(found)) {
       const fresh = found.filter((f) => !cfg.tvs.some((tv) => tv.ip === f.ip || (f.mac && macKey(tv.mac) === macKey(f.mac))));
       h += `<div class="found"><b>${t.found}</b>`;
@@ -518,7 +745,7 @@
       case 'toggle':
         open.has(i) ? open.delete(i) : open.add(i);
         render();
-        if (open.has(i) && ((tv.appsEnabled !== false && (tv.apps || []).length) || tv.startApp || tv.afterOn)) loadApps(tv);
+        if (open.has(i) && ((tv.appsEnabled !== false && (tv.apps || []).length) || tv.startApp || tv.afterOn || tv.appRules?.enabled)) loadApps(tv);
         break;
       case 'find':
         found = 'busy'; render();
@@ -568,6 +795,9 @@
         if (next.length) tv[key][field] = next;
         save(); render(); break;
       }
+      case 'addRule':
+        tv.appRules.rules = [...(tv.appRules.rules || []), { appId: '', minutes: 60 }]; loadApps(tv); save(); render(); break;
+      case 'delRule': tv.appRules.rules.splice(Number(el.dataset.j), 1); save(); render(); break;
       case 'addCh':
         tv.channels.list = [...(tv.channels.list || []), { name: '', number: '' }]; save(); render();
         app.querySelector(`[data-i="${i}"] [data-ch="${tv.channels.list.length - 1}.name"]`)?.focus(); break;
@@ -582,16 +812,19 @@
         if (!tv.bedtime.days) delete tv.bedtime.days;
         save(); render(); break;
       }
-      case 'lang':
-        setLang(lang === 'he' ? 'en' : 'he');
-        if (lang === 'he') cfg.language = 'he'; else delete cfg.language;
-        save(); render(); break;
       case 'removeTv':
         if (confirm(t.removeQ)) { cfg.tvs.splice(i, 1); open.clear(); openMsgs.clear(); openApps.clear(); save(); render(); }
         break;
     }
   });
 
+  app.addEventListener('change', (e) => {
+    if (e.target.dataset.lang) {
+      setLang(e.target.value);
+      if (lang === 'en') delete cfg.language; else cfg.language = lang;
+      save(); render(); return;
+    }
+  });
   app.addEventListener('change', (e) => {
     const el = e.target;
     const card = el.closest('[data-i]');
@@ -631,7 +864,9 @@
         const key = k.slice(2);
         tv[key] = { ...(tv[key] || {}), enabled: on };
         if (key === 'channels' && on && !(tv.channels.list || []).length) tv.channels.list = [{ name: '', number: '' }];
+        if (key === 'appRules' && on) { if (!(tv.appRules.rules || []).length) tv.appRules.rules = [{ appId: '', minutes: 60 }]; loadApps(tv); }
       }
+      else if (k === 'rulesRename') { if (on) tv.appRules.name = lang === 'he' ? 'הגבלת אפליקציות' : 'App limits'; else delete tv.appRules.name; }
       else if (k === 'appsOn') { tv.appsEnabled = on; tv._appsOn = on; if (on) loadApps(tv); }
       else if (k === 'appsRename') { if (on) tv.appsName = tv.appsName || `${tv.name} Apps`; else delete tv.appsName; }
       else if (k.startsWith('app:')) {
@@ -671,6 +906,16 @@
       const [obj, key] = (el.dataset.sub || el.dataset.subn).split('.');
       const v = el.dataset.subn ? Number(el.value) : el.value.trim();
       if (el.dataset.subn ? Number.isFinite(v) && v >= 0 : v) tv[obj][key] = v; else if (key !== 'name') delete tv[obj][key];
+    } else if (el.dataset.rule) {
+      const [j, key] = el.dataset.rule.split('.');
+      const r = tv.appRules.rules[Number(j)];
+      if (!r) return;
+      if (key === 'appId') {
+        const a = (appsCache[macKey(tv.mac) || tv.ip]?.apps || []).find((x) => x.appId === el.value);
+        r.appId = el.value; r.name = a?.name || el.value;
+      } else if (key === 'minutes') {
+        const v = Math.round(Number(el.value)); if (el.value && v > 0) r.minutes = v; else delete r.minutes;
+      } else if (el.value) r[key] = el.value; else delete r[key];
     } else if (el.dataset.ch) {
       const [j, key] = el.dataset.ch.split('.');
       const c = tv.channels.list[Number(j)];
@@ -699,8 +944,9 @@
         tv.notifications = trimTail(tv.notifications.map((m) => (typeof m === 'object' && m ? { ...m, message: String(m.message || '').trim() } : String(m ?? '').trim())));
       }
       if (tv.appsEnabled !== false) delete tv.appsEnabled;
+      if (tv.appRules?.rules) tv.appRules.rules = tv.appRules.rules.filter((r) => r.appId && (r.minutes || (r.from && r.to)));
       if (tv.channels?.list) tv.channels.list = tv.channels.list.filter((c) => String(c.number || '').trim());
-      for (const key of ['soundOutput', 'mute', 'pictureMode', 'screenOff', 'channels', 'screenSaver']) {
+      for (const key of ['soundOutput', 'mute', 'pictureMode', 'screenOff', 'channels', 'screenSaver', 'appRules']) {
         if (tv[key] && !tv[key].enabled && Object.keys(tv[key]).length === 1) delete tv[key];
         if (tv[key] && tv[key].groupName === '') delete tv[key].groupName;
       }
@@ -709,6 +955,6 @@
   };
 
   render();
-  for (const i of open) if ((cfg.tvs[i].apps || []).length || cfg.tvs[i].startApp || cfg.tvs[i].afterOn) loadApps(cfg.tvs[i]);
+  for (const i of open) if ((cfg.tvs[i].apps || []).length || cfg.tvs[i].startApp || cfg.tvs[i].afterOn || cfg.tvs[i].appRules?.enabled) loadApps(cfg.tvs[i]);
 })();
 </script>

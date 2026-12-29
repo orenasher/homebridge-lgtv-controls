@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.11.0 (2026-12-29)
+
+### What's new
+- 👨‍👩‍👦 **App limits for kids** (off by default). For each app:
+  - **Minutes per day**, for example YouTube for one hour. A message warns a few minutes before the time is up, and then the TV goes back to the home screen. Opening the app again the same day closes it again. The time starts over at midnight.
+  - **Blocked hours**, for example no Netflix between 21:00 and 07:00.
+  - One switch in Home turns all the limits on and off.
+- 🌐 **More languages for the settings screen:** French, German, Arabic and Russian, next to English (default) and Hebrew. Choose from the language menu at the top.
+
+### מה חדש
+- 👨‍👩‍👦 **הגבלת אפליקציות לילדים** (כבוי כברירת מחדל). לכל אפליקציה:
+  - **דקות ביום**, למשל יוטיוב לשעה. כמה דקות לפני שהזמן נגמר מופיעה הודעה, ואז הטלוויזיה חוזרת למסך הבית. אם פותחים שוב באותו יום, האפליקציה נסגרת שוב. הזמן מתחיל מחדש בחצות.
+  - **שעות חסימה**, למשל בלי נטפליקס בין 21:00 ל-07:00.
+  - מתג אחד ב-Home מפעיל ומבטל את כל ההגבלות.
+- 🌐 **עוד שפות למסך ההגדרות:** צרפתית, גרמנית, ערבית ורוסית, לצד אנגלית (ברירת מחדל) ועברית. בוחרים מתפריט השפה למעלה.
+
 ## 2.10.0 (2026-12-29)
 
 ### What's new

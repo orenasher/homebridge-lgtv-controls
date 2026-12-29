@@ -55,6 +55,13 @@ LG webOS TVs in Apple Home, in four parts. Each one can be turned on per TV:
 - 📡 **Channels:** a switch per channel. It types the number on the remote (works in any app, for example STING TV or yes+), or uses the TV's own tuner. If the TV is off, it turns on first.
 - 🖥️ **Screen saver sensor:** an occupancy sensor that is "detected" while the screen saver is on. Good for automations, for example "when the screen saver starts, turn off the lights".
 
+**👨‍👩‍👦 App limits for kids (off by default).** For each app you choose:
+- **Minutes per day**, for example YouTube for one hour. A message warns a few minutes before the time is up, and then the TV goes back to the home screen. Opening the app again the same day closes it again. The time starts over every day at midnight.
+- **Blocked hours**, for example no Netflix between 21:00 and 07:00.
+- One switch in Home ("App limits") turns all the limits on and off, for example from a parent's automation.
+
+**🌐 Settings screen languages:** English (default), Hebrew, French, German, Arabic and Russian.
+
 ### Why another plugin?
 TV plugins usually put the app switches **inside the Television accessory**. Apple Home does not always handle that well: now and then the switches disappear, together with every automation built on them.
 Here the switches are a **regular, separate accessory**, like any other switch in your home, so they stay stable.
@@ -180,6 +187,13 @@ Tested on an LG webOS 4.0 TV.
 - 🌑 **מסך כבוי, קול פועל:** מכבה רק את המסך, לשמיעת מוזיקה או רדיו. מכבים את המתג כדי להחזיר את המסך.
 - 📡 **ערוצים:** מתג לכל ערוץ. הוא מקיש את המספר בשלט (עובד בכל אפליקציה, למשל סטינג או yes+), או משתמש בטיונר של הטלוויזיה. אם הטלוויזיה כבויה, היא נדלקת קודם.
 - 🖥️ **חיישן שומר מסך:** חיישן נוכחות שמזהה כשמופיע שומר המסך. טוב לאוטומציות, למשל "כשמופיע שומר המסך, לכבות את האור".
+
+**👨‍👩‍👦 הגבלת אפליקציות לילדים (כבוי כברירת מחדל).** לכל אפליקציה שבוחרים:
+- **דקות ביום**, למשל יוטיוב לשעה. כמה דקות לפני שהזמן נגמר מופיעה הודעה, ואז הטלוויזיה חוזרת למסך הבית. אם פותחים שוב את האפליקציה באותו יום, היא נסגרת שוב. הזמן מתחיל מחדש כל יום בחצות.
+- **שעות חסימה**, למשל בלי נטפליקס בין 21:00 ל-07:00.
+- מתג אחד ב-Home ("הגבלת אפליקציות") מפעיל ומבטל את כל ההגבלות, למשל מאוטומציה של ההורים.
+
+**🌐 שפות במסך ההגדרות:** אנגלית (ברירת מחדל), עברית, צרפתית, גרמנית, ערבית ורוסית.
 
 ### למה עוד פלאגין?
 בפלאגינים של טלוויזיה, מתגי האפליקציות יושבים **בתוך אביזר הטלוויזיה**. אפליקציית Home לא תמיד מטפלת בזה טוב: מדי פעם המתגים נעלמים, ואיתם כל האוטומציות שבנית עליהם.
