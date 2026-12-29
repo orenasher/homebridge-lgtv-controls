@@ -62,6 +62,11 @@ export class FakeTv {
     this.toasts = [];
     this.alerts = [];
     this.closedAlerts = [];
+    this.alertPayloads = [];
+    this.soundOutput = 'tv_speaker';
+    this.pictureMode = 'standard';
+    this.channels = [];
+    this.screenCalls = [];
     this.launchPoints = [{ appId: 'netflix', name: 'Netflix' }, { appId: 'youtube.leanback.v4', name: 'YouTube' }];
     this.externalInputs = [{ appId: 'com.webos.app.hdmi1', name: 'HDMI 1' }];
     this.registrations = [];
@@ -176,11 +181,20 @@ export class FakeTv {
         return;
       }
       this.alerts.push(payload.message);
+      this.alertPayloads.push(payload);
       this._send(socket, { type: 'response', id, payload: { returnValue: true, alertId: `a${this.alerts.length}` } });
       return;
     }
     if (type === 'request' && uri === 'ssap://system.notifications/closeAlert') {
       this.closedAlerts.push(payload.alertId);
+      // closing runs the alert's onclose luna:// call
+      const alert = this.alertPayloads[Number(String(payload.alertId).slice(1)) - 1];
+      if (alert?.onclose?.uri === 'luna://com.webos.settingsservice/setSystemSettings') {
+        this.setPicture(alert.onclose.params.settings.pictureMode);
+      }
+      if (String(alert?.onclose?.uri || '').startsWith('luna://com.webos.service.tvpower/power/')) {
+        this.screenCalls.push(`luna:${alert.onclose.uri.split('/').pop()}`);
+      }
       this._send(socket, { type: 'response', id, payload: { returnValue: true } });
       return;
     }
@@ -195,6 +209,39 @@ export class FakeTv {
     }
     if (type === 'request' && uri === 'ssap://tv/getExternalInputList') {
       this._send(socket, { type: 'response', id, payload: { returnValue: true, devices: this.externalInputs.map((a) => ({ id: a.appId, appId: a.appId, label: a.name })) } });
+      return;
+    }
+    if (type === 'subscribe' && uri.endsWith('audio/getSoundOutput')) {
+      subs.sound = id;
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, soundOutput: this.soundOutput } });
+      return;
+    }
+    if (type === 'request' && uri.endsWith('audio/changeSoundOutput')) {
+      this._send(socket, { type: 'response', id, payload: { returnValue: true } });
+      this.soundOutput = payload.output;
+      for (const [sk, st] of this.subs) {
+        if (st.sound) this._send(sk, { type: 'response', id: st.sound, payload: { returnValue: true, soundOutput: payload.output } });
+      }
+      return;
+    }
+    if (type === 'subscribe' && uri === 'ssap://settings/getSystemSettings' && payload?.category === 'picture') {
+      subs.picture = id;
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, settings: { pictureMode: this.pictureMode } } });
+      return;
+    }
+    if (type === 'request' && uri === 'ssap://tv/openChannel') {
+      this.channels.push(payload.channelNumber);
+      this._send(socket, { type: 'response', id, payload: { returnValue: true } });
+      return;
+    }
+    if (type === 'request' && /power\/turn(Off|On)Screen$/.test(uri)) {
+      if (this.screenNeedsLuna) {
+        this._send(socket, { type: 'error', id, error: '401 insufficient permissions', payload: { returnValue: false } });
+        return;
+      }
+      this.screenCalls.push(uri.split('/').pop());
+      this._send(socket, { type: 'response', id, payload: { returnValue: true } });
+      this.setPower(uri.endsWith('turnOffScreen') ? 'Screen Off' : 'Active');
       return;
     }
     if (type === 'request' && uri === 'ssap://system/turnOff') {
@@ -217,6 +264,13 @@ export class FakeTv {
     this.mute = mute;
     for (const [socket, s] of this.subs) {
       if (s.audio) this._send(socket, { type: 'response', id: s.audio, payload: { returnValue: true, volume, mute } });
+    }
+  }
+
+  setPicture(mode) {
+    this.pictureMode = mode;
+    for (const [socket, s] of this.subs) {
+      if (s.picture) this._send(socket, { type: 'response', id: s.picture, payload: { returnValue: true, settings: { pictureMode: mode } } });
     }
   }
 
@@ -283,6 +337,7 @@ const Service = {
   TelevisionSpeaker: serviceType('113'),
   InputSource: serviceType('D9'),
   Lightbulb: serviceType('43'),
+  OccupancySensor: serviceType('86'),
 };
 const Characteristic = {
   On: charType('On', '25'),
@@ -302,6 +357,7 @@ const Characteristic = {
   Mute: charType('Mute', '11A'),
   Volume: charType('Volume', '119'),
   Brightness: charType('Brightness', '8'),
+  OccupancyDetected: charType('OccupancyDetected', '71', { OCCUPANCY_NOT_DETECTED: 0, OCCUPANCY_DETECTED: 1 }),
   Identifier: charType('Identifier', 'E6'),
   IsConfigured: charType('IsConfigured', 'D6', { NOT_CONFIGURED: 0, CONFIGURED: 1 }),
   InputSourceType: charType('InputSourceType', 'DB', { OTHER: 0, HOME_SCREEN: 1, TUNER: 2, HDMI: 3, COMPOSITE_VIDEO: 4, S_VIDEO: 5, COMPONENT_VIDEO: 6, DVI: 7, AIRPLAY: 8, USB: 9, APPLICATION: 10 }),
@@ -329,7 +385,7 @@ export function fakeApi(storage) {
     hap: {
       Service,
       Characteristic,
-      Categories: { SWITCH: 8, LIGHTBULB: 5, TELEVISION: 31 },
+      Categories: { SWITCH: 8, LIGHTBULB: 5, TELEVISION: 31, SENSOR: 10 },
       uuid: { generate: (s) => crypto.createHash('md5').update(s).digest('hex') },
     },
     platformAccessory: FakeAccessory,

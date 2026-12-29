@@ -47,6 +47,14 @@ LG webOS TVs in Apple Home, in four parts. Each one can be turned on per TV:
 - **The switch of the app currently on screen is on**, and all others are off. You can use this as an automation trigger, for example "when Netflix opens, dim the lights".
 - Each TV appears in Home as **one group of switches**, for example "LG Salon App".
 
+**More controls (off by default, turn on per TV in the settings).** Each one shows in Home as its own group:
+- 🔊 **Sound output:** a switch per output (TV speakers, HDMI ARC, optical, Bluetooth, headphones...). The switch of the current output is on.
+- 🔇 **Mute switch:** on = the TV is muted.
+- 🖼️ **Picture mode:** a switch per mode (standard, vivid, cinema, sports, game, filmmaker...).
+- 🌑 **Screen off, sound on:** turns only the screen off, for music or radio. Turn the switch off to bring the screen back.
+- 📡 **Channels:** a switch per channel. It types the number on the remote (works in any app, for example STING TV or yes+), or uses the TV's own tuner. If the TV is off, it turns on first.
+- 🖥️ **Screen saver sensor:** an occupancy sensor that is "detected" while the screen saver is on. Good for automations, for example "when the screen saver starts, turn off the lights".
+
 ### Why another plugin?
 TV plugins usually put the app switches **inside the Television accessory**. Apple Home does not always handle that well: now and then the switches disappear, together with every automation built on them.
 Here the switches are a **regular, separate accessory**, like any other switch in your home, so they stay stable.
@@ -164,6 +172,14 @@ Tested on an LG webOS 4.0 TV.
 - **הדלקת מתג** פותחת את האפליקציה. אם הטלוויזיה כבויה, הפלאגין מדליק אותה קודם (Wake-on-LAN).
 - **המתג של האפליקציה שפתוחה עכשיו דלוק**, וכל השאר כבויים. אפשר להשתמש בזה כטריגר לאוטומציות, למשל "כשנטפליקס נפתח, להחשיך את האור".
 - כל טלוויזיה מופיעה ב-Home כ**קבוצת מתגים אחת**, למשל "LG Salon App".
+
+**עוד שליטה (כבוי כברירת מחדל, מפעילים לכל טלוויזיה במסך ההגדרות).** כל אחד מופיע ב-Home כקבוצה נפרדת:
+- 🔊 **יציאת קול:** מתג לכל יציאה: רמקולי הטלוויזיה, HDMI ARC, אופטי, בלוטוס, אוזניות ועוד. המתג של היציאה הנוכחית דלוק.
+- 🔇 **מתג השתקה:** דלוק = הטלוויזיה מושתקת.
+- 🖼️ **מצב תמונה:** מתג לכל מצב: רגיל, חי, קולנוע, ספורט, משחק, במאי ועוד.
+- 🌑 **מסך כבוי, קול פועל:** מכבה רק את המסך, לשמיעת מוזיקה או רדיו. מכבים את המתג כדי להחזיר את המסך.
+- 📡 **ערוצים:** מתג לכל ערוץ. הוא מקיש את המספר בשלט (עובד בכל אפליקציה, למשל סטינג או yes+), או משתמש בטיונר של הטלוויזיה. אם הטלוויזיה כבויה, היא נדלקת קודם.
+- 🖥️ **חיישן שומר מסך:** חיישן נוכחות שמזהה כשמופיע שומר המסך. טוב לאוטומציות, למשל "כשמופיע שומר המסך, לכבות את האור".
 
 ### למה עוד פלאגין?
 בפלאגינים של טלוויזיה, מתגי האפליקציות יושבים **בתוך אביזר הטלוויזיה**. אפליקציית Home לא תמיד מטפלת בזה טוב: מדי פעם המתגים נעלמים, ואיתם כל האוטומציות שבנית עליהם.

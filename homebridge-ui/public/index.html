@@ -137,6 +137,16 @@
       grace: 'דקות עד הכיבוי, אחרי ההודעה', warn: 'אזהרה מראש (דקות לפני)', dayNames: ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'],
       keepInside: 'להשאיר גם בתוך הטלוויזיה (בזמן המעבר)', keepInsideHint: 'ההודעות יופיעו בשני המקומות. אחרי שתעביר את האוטומציות למתגים החדשים, כבה את זה.', saveHint: 'בסיום לוחצים "שמור" למטה ומפעילים מחדש את Homebridge.',
       newTv: 'טלוויזיה חדשה', count: (n) => `${n} אפליקציות`,
+      moreCtl: 'עוד שליטה', moreCtlHint: 'כל אחד מופיע ב-Home כקבוצה נפרדת. כבוי כברירת מחדל.',
+      xSound: 'יציאת קול', xSoundHint: 'מתג לכל יציאה: רמקולי הטלוויזיה, HDMI ARC, אופטי, בלוטוס',
+      xMute: 'מתג השתקה', xMuteHint: 'דלוק = הטלוויזיה מושתקת',
+      xPicture: 'מצב תמונה', xPictureHint: 'מתג לכל מצב: רגיל, קולנוע, ספורט, משחק...',
+      xScreenOff: 'מסך כבוי, קול פועל', xScreenOffHint: 'לשמוע מוזיקה או רדיו בלי מסך. מכבים את המתג כדי להחזיר את המסך',
+      xChannels: 'ערוצים', xChannelsHint: 'מתג לכל ערוץ. אם הטלוויזיה כבויה, היא נדלקת קודם',
+      xSaver: 'חיישן שומר מסך', xSaverHint: 'חיישן נוכחות שמזהה כשמופיע שומר המסך. טוב לאוטומציות',
+      xPick: 'לחיצה בוחרת ומבטלת', chName: 'שם', chNum: 'מספר', chAdd: 'הוספת ערוץ',
+      chMethod: 'איך לעבור ערוץ', chKeys: 'הקשת המספר בשלט (עובד בכל אפליקציה, למשל סטינג)', chTuner: 'הטיונר של הטלוויזיה (כבל/אנטנה)',
+      xGroup: 'שם הקבוצה ב-Home',
     },
     en: {
       title: 'Your TVs', find: 'Find TVs', searching: 'Searching…', addManual: 'Add manually',
@@ -173,6 +183,16 @@
       grace: 'Minutes until off, after the message', warn: 'Warning before (minutes)', dayNames: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
       keepInside: 'Keep a copy inside the TV (while moving)', keepInsideHint: 'Messages appear in both places. After moving your automations to the new switches, turn this off.', saveHint: 'When done, tap "Save" below and restart Homebridge.',
       newTv: 'New TV', count: (n) => `${n} apps`,
+      moreCtl: 'More controls', moreCtlHint: 'Each one shows in Home as its own group. Off by default.',
+      xSound: 'Sound output', xSoundHint: 'A switch per output: TV speakers, HDMI ARC, optical, Bluetooth',
+      xMute: 'Mute switch', xMuteHint: 'On = the TV is muted',
+      xPicture: 'Picture mode', xPictureHint: 'A switch per mode: standard, cinema, sports, game...',
+      xScreenOff: 'Screen off, sound on', xScreenOffHint: 'Listen to music or radio without the screen. Turn the switch off to bring the screen back',
+      xChannels: 'Channels', xChannelsHint: 'A switch per channel. If the TV is off, it turns on first',
+      xSaver: 'Screen saver sensor', xSaverHint: 'An occupancy sensor that shows when the screen saver is on. Good for automations',
+      xPick: 'Tap to choose or remove', chName: 'Name', chNum: 'Number', chAdd: 'Add a channel',
+      chMethod: 'How to change the channel', chKeys: 'Type the number on the remote (works in any app)', chTuner: "The TV's own tuner (cable/antenna)",
+      xGroup: 'Group name in Home',
     },
   };
   const cfgs = await homebridge.getPluginConfig();
@@ -205,6 +225,11 @@
   }
 
   const sw = (id, on) => `<label class="sw"><input type="checkbox" data-k="${id}" ${on ? 'checked' : ''}><span></span></label>`;
+  const SOUND_OPTS = { tv_speaker: ['רמקולי הטלוויזיה', 'TV speakers'], external_arc: ['HDMI ARC', 'HDMI ARC'], external_optical: ['אופטי', 'Optical'], bt_soundbar: ['בלוטוס', 'Bluetooth'], headphone: ['אוזניות', 'Headphones'], lineout: ['יציאת קו', 'Line out'], tv_external_speaker: ['טלוויזיה ורמקול חיצוני', 'TV + external speaker'] };
+  const SOUND_DEF = ['tv_speaker', 'external_arc', 'external_optical', 'bt_soundbar'];
+  const PIC_OPTS = { standard: ['רגיל', 'Standard'], vivid: ['חי', 'Vivid'], eco: ['חסכוני', 'Eco'], cinema: ['קולנוע', 'Cinema'], sports: ['ספורט', 'Sports'], game: ['משחק', 'Game'], filmMaker: ['במאי', 'Filmmaker'], expert1: ['מומחה (בהיר)', 'Expert (bright)'], expert2: ['מומחה (כהה)', 'Expert (dark)'] };
+  const PIC_DEF = ['standard', 'vivid', 'cinema', 'sports', 'game'];
+  const X_DEF = { soundOutput: SOUND_DEF, pictureMode: PIC_DEF };
   const row = (title, hint, id, on) => `<div class="row-x"><div class="lbl">${title}${hint ? `<small>${hint}</small>` : ''}</div>${sw(id, on)}</div>`;
 
   // switch + word side by side: "add a word before the names"
@@ -400,6 +425,34 @@
       h += `</div>`;
     }
 
+    // more controls (each off by default)
+    h += `<div class="sec">🎛️ ${t.moreCtl}</div><div class="muted" style="margin-bottom:6px">${t.moreCtlHint}</div>`;
+    const L = lang === 'he' ? 0 : 1;
+    const chips = (key, opts) => {
+      const cur = tv[key].outputs || tv[key].modes || X_DEF[key];
+      return `<div class="muted">${t.xPick}</div><div class="chips">${Object.entries(opts).map(([id, n]) => `<span class="chip ${cur.includes(id) ? 'own' : ''}" data-act="xItem" data-x="${key}" data-id="${id}">${cur.includes(id) ? '✓ ' : ''}${esc(n[L])}</span>`).join('')}</div>`;
+    };
+    const group = (key) => `<div class="field"><label>${t.xGroup}</label><input class="in-x" dir="auto" data-sub="${key}.groupName" value="${esc(tv[key].groupName || '')}" placeholder="${esc(t[{ soundOutput: 'xSound', mute: 'xMute', pictureMode: 'xPicture', screenOff: 'xScreenOff', channels: 'xChannels', screenSaver: 'xSaver' }[key]])}"></div>`;
+    h += row(`🔊 ${t.xSound}`, t.xSoundHint, 'x:soundOutput', !!tv.soundOutput?.enabled);
+    if (tv.soundOutput?.enabled) h += `<div class="sub">${chips('soundOutput', SOUND_OPTS)}${group('soundOutput')}</div>`;
+    h += row(`🔇 ${t.xMute}`, t.xMuteHint, 'x:mute', !!tv.mute?.enabled);
+    h += row(`🖼️ ${t.xPicture}`, t.xPictureHint, 'x:pictureMode', !!tv.pictureMode?.enabled);
+    if (tv.pictureMode?.enabled) h += `<div class="sub">${chips('pictureMode', PIC_OPTS)}${group('pictureMode')}</div>`;
+    h += row(`🌑 ${t.xScreenOff}`, t.xScreenOffHint, 'x:screenOff', !!tv.screenOff?.enabled);
+    h += row(`📡 ${t.xChannels}`, t.xChannelsHint, 'x:channels', !!tv.channels?.enabled);
+    if (tv.channels?.enabled) {
+      const list = tv.channels.list || [];
+      h += `<div class="sub">${list.map((c, j) => `<div class="two">
+          <div class="field"><input class="in-x" dir="auto" data-ch="${j}.name" value="${esc(c.name || '')}" placeholder="${t.chName}"></div>
+          <div class="field" style="display:flex;gap:6px"><input class="in-x ltr" inputmode="numeric" data-ch="${j}.number" value="${esc(c.number || '')}" placeholder="${t.chNum}"><button class="btn-x small danger" data-act="delCh" data-j="${j}">✕</button></div></div>`).join('')}
+        <button class="btn-x small" data-act="addCh">➕ ${t.chAdd}</button>
+        <div class="field" style="margin-top:8px"><label>${t.chMethod}</label><select class="in-x" data-sub="channels.method">
+          <option value="keys" ${tv.channels.method !== 'tuner' ? 'selected' : ''}>${t.chKeys}</option>
+          <option value="tuner" ${tv.channels.method === 'tuner' ? 'selected' : ''}>${t.chTuner}</option></select></div>
+        ${group('channels')}</div>`;
+    }
+    h += row(`🖥️ ${t.xSaver}`, t.xSaverHint, 'x:screenSaver', !!tv.screenSaver?.enabled);
+
     // details
     h += `<details><summary>⚙️ ${t.details}</summary>
       <div class="field"><label>${t.ip}</label><input class="in-x ltr" data-f="ip" value="${esc(tv.ip)}" inputmode="decimal"></div>
@@ -506,6 +559,19 @@
         if (!name || !keys) break;
         cfg.keyTemplates = [...(cfg.keyTemplates || []), { name, keys }]; save(); render(); break;
       }
+      case 'xItem': {
+        const key = el.dataset.x;
+        const field = key === 'soundOutput' ? 'outputs' : 'modes';
+        const cur = [...(tv[key][field] || X_DEF[key])];
+        const id = el.dataset.id;
+        const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+        if (next.length) tv[key][field] = next;
+        save(); render(); break;
+      }
+      case 'addCh':
+        tv.channels.list = [...(tv.channels.list || []), { name: '', number: '' }]; save(); render();
+        app.querySelector(`[data-i="${i}"] [data-ch="${tv.channels.list.length - 1}.name"]`)?.focus(); break;
+      case 'delCh': tv.channels.list.splice(Number(el.dataset.j), 1); save(); render(); break;
       case 'toggleMsgs': openMsgs.has(i) ? openMsgs.delete(i) : openMsgs.add(i); render(); break;
       case 'toggleApps': openApps.has(i) ? openApps.delete(i) : openApps.add(i); render(); break;
       case 'day': {
@@ -561,6 +627,11 @@
       else if (k === 'sleepRename') { if (on) tv.sleepTimer.name = T.he === t ? 'טיימר שינה' : 'Sleep timer'; else delete tv.sleepTimer.name; }
       else if (k === 'bedOn') tv.bedtime = { from: '21:30', to: '07:00', ...(tv.bedtime || {}), enabled: on };
       else if (k === 'bedRename') { if (on) tv.bedtime.name = T.he === t ? 'הגבלת זמן' : 'Bedtime'; else delete tv.bedtime.name; }
+      else if (k.startsWith('x:')) {
+        const key = k.slice(2);
+        tv[key] = { ...(tv[key] || {}), enabled: on };
+        if (key === 'channels' && on && !(tv.channels.list || []).length) tv.channels.list = [{ name: '', number: '' }];
+      }
       else if (k === 'appsOn') { tv.appsEnabled = on; tv._appsOn = on; if (on) loadApps(tv); }
       else if (k === 'appsRename') { if (on) tv.appsName = tv.appsName || `${tv.name} Apps`; else delete tv.appsName; }
       else if (k.startsWith('app:')) {
@@ -600,6 +671,10 @@
       const [obj, key] = (el.dataset.sub || el.dataset.subn).split('.');
       const v = el.dataset.subn ? Number(el.value) : el.value.trim();
       if (el.dataset.subn ? Number.isFinite(v) && v >= 0 : v) tv[obj][key] = v; else if (key !== 'name') delete tv[obj][key];
+    } else if (el.dataset.ch) {
+      const [j, key] = el.dataset.ch.split('.');
+      const c = tv.channels.list[Number(j)];
+      if (c) c[key] = key === 'number' ? el.value.replace(/[^\d-]/g, '') : el.value.trim();
     } else if (el.dataset.n) {
       const v = Number(el.value); if (Number.isFinite(v) && v > 0) tv[el.dataset.n] = v;
     } else if (el.dataset.msg !== undefined) {
@@ -624,6 +699,11 @@
         tv.notifications = trimTail(tv.notifications.map((m) => (typeof m === 'object' && m ? { ...m, message: String(m.message || '').trim() } : String(m ?? '').trim())));
       }
       if (tv.appsEnabled !== false) delete tv.appsEnabled;
+      if (tv.channels?.list) tv.channels.list = tv.channels.list.filter((c) => String(c.number || '').trim());
+      for (const key of ['soundOutput', 'mute', 'pictureMode', 'screenOff', 'channels', 'screenSaver']) {
+        if (tv[key] && !tv[key].enabled && Object.keys(tv[key]).length === 1) delete tv[key];
+        if (tv[key] && tv[key].groupName === '') delete tv[key].groupName;
+      }
     }
     return origUpdate(out);
   };

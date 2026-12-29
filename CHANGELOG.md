@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.10.0 (2026-12-29)
+
+### What's new
+New **"More controls"** section in the settings. Everything here is **off by default** and is turned on per TV. Each one shows in Home as its own group:
+- 🔊 **Sound output switches:** TV speakers, HDMI ARC, optical, Bluetooth, headphones and more. Choose which outputs get a switch. The switch of the current output is on.
+- 🔇 **Mute switch:** on = the TV is muted.
+- 🖼️ **Picture mode switches:** standard, vivid, eco, cinema, sports, game, filmmaker, expert. Choose which modes get a switch.
+- 🌑 **Screen off, sound on:** turns only the screen off, for music or radio, and back on.
+- 📡 **Channel switches:** a switch per channel, with your own names. It types the number on the remote (works in any app, for example STING TV), or uses the TV's tuner. If the TV is off, it turns on first.
+- 🖥️ **Screen saver sensor:** an occupancy sensor that shows when the screen saver is on, for automations.
+
+### מה חדש
+אזור חדש **"עוד שליטה"** במסך ההגדרות. הכל כאן **כבוי כברירת מחדל**, ומפעילים לכל טלוויזיה בנפרד. כל אחד מופיע ב-Home כקבוצה נפרדת:
+- 🔊 **מתגי יציאת קול:** רמקולי הטלוויזיה, HDMI ARC, אופטי, בלוטוס, אוזניות ועוד. בוחרים לאילו יציאות יהיה מתג. המתג של היציאה הנוכחית דלוק.
+- 🔇 **מתג השתקה:** דלוק = הטלוויזיה מושתקת.
+- 🖼️ **מתגי מצב תמונה:** רגיל, חי, חסכוני, קולנוע, ספורט, משחק, במאי, מומחה. בוחרים לאילו מצבים יהיה מתג.
+- 🌑 **מסך כבוי, קול פועל:** מכבה רק את המסך, לשמיעת מוזיקה או רדיו, ומחזיר אותו.
+- 📡 **מתגי ערוצים:** מתג לכל ערוץ, עם שמות משלכם. הוא מקיש את המספר בשלט (עובד בכל אפליקציה, למשל סטינג), או משתמש בטיונר של הטלוויזיה. אם הטלוויזיה כבויה, היא נדלקת קודם.
+- 🖥️ **חיישן שומר מסך:** חיישן נוכחות שמראה מתי שומר המסך מופיע, בשביל אוטומציות.
+
 ## 2.9.7 (2026-12-29)
 
 ### What's new

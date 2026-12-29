@@ -786,3 +786,144 @@ test('a lost connection is shown as off only after a short wait', async () => {
     await tv.stop();
   }
 });
+
+// ---------- extras (all off by default) ----------
+
+function extraAcc(api, role) {
+  return api.registered.find((a) => a.context.lgtv?.role === role);
+}
+function sw(api, acc, subtype) {
+  return acc.getServiceById(api.hap.Service.Switch, subtype).getCharacteristic(api.hap.Characteristic.On);
+}
+
+test('extras are off by default', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: APPS });
+  try {
+    for (const role of ['soundOutput', 'mute', 'pictureMode', 'screenOff', 'channels', 'screenSaver']) {
+      assert.equal(extraAcc(api, role), undefined, role);
+    }
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('sound output switches follow and change the output', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { soundOutput: { enabled: true } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = extraAcc(api, 'soundOutput');
+    assert.equal(acc.displayName, 'יציאת קול');
+    assert.ok(acc.getServiceById(api.hap.Service.Switch, 'sound:external_arc'));
+    await waitFor(() => dev.client.soundOutput === 'tv_speaker');
+    assert.equal(await sw(api, acc, 'sound:tv_speaker').getter(), true);
+    await sw(api, acc, 'sound:external_arc').setter(true);
+    await waitFor(() => tv.soundOutput === 'external_arc');
+    await waitFor(() => sw(api, acc, 'sound:external_arc').value === true && sw(api, acc, 'sound:tv_speaker').value === false);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('mute switch', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { mute: { enabled: true, name: 'שקט' } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = extraAcc(api, 'mute');
+    await waitFor(() => dev.client.isOn);
+    await sw(api, acc, 'mute').setter(true);
+    await waitFor(() => tv.mute === true);
+    await waitFor(() => sw(api, acc, 'mute').value === true);
+    assert.equal(acc.getServiceById(api.hap.Service.Switch, 'mute').displayName, 'שקט');
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('picture mode switches use the settings call', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { pictureMode: { enabled: true, modes: ['standard', 'cinema', { id: 'game', name: 'PS5' }] } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = extraAcc(api, 'pictureMode');
+    assert.equal(acc.getServiceById(api.hap.Service.Switch, 'picture:game').displayName, 'PS5');
+    await waitFor(() => dev.client.pictureMode === 'standard');
+    await sw(api, acc, 'picture:cinema').setter(true);
+    await waitFor(() => tv.pictureMode === 'cinema');
+    await waitFor(() => sw(api, acc, 'picture:cinema').value === true && sw(api, acc, 'picture:standard').value === false);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('screen off switch, with the newer webOS way as a fallback', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { screenOff: { enabled: true } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = extraAcc(api, 'screenOff');
+    await waitFor(() => dev.client.isOn);
+    await sw(api, acc, 'screenOff').setter(true);
+    await waitFor(() => sw(api, acc, 'screenOff').value === true);
+    assert.deepEqual(tv.screenCalls, ['turnOffScreen']);
+    assert.equal(dev.client.isOn, true, 'the TV is still on');
+    tv.screenNeedsLuna = true;
+    await sw(api, acc, 'screenOff').setter(false);
+    await waitFor(() => tv.screenCalls.includes('luna:turnOnScreen'));
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('channel switches send digits, or use the tuner', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { channels: { enabled: true, list: [{ name: 'ערוץ 12', number: '12' }, { name: 'bad', number: 'x' }] } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = extraAcc(api, 'channels');
+    assert.equal(acc.services.filter((s) => String(s.subtype).startsWith('channel:')).length, 1);
+    await waitFor(() => dev.client.isOn);
+    await sw(api, acc, 'channel:12').setter(true);
+    await waitFor(() => tv.buttons.join(',') === '1,2,ENTER');
+    dev.config.channels.method = 'tuner';
+    await sw(api, acc, 'channel:12').setter(true);
+    await waitFor(() => tv.channels.includes('12'));
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('screen saver sensor', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { screenSaver: { enabled: true } } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = extraAcc(api, 'screenSaver');
+    const c = acc.getServiceById(api.hap.Service.OccupancySensor, 'screenSaver').getCharacteristic(api.hap.Characteristic.OccupancyDetected);
+    await waitFor(() => dev.client.isOn);
+    assert.equal(c.getter(), 0);
+    tv.setPower('Screen Saver');
+    await waitFor(() => c.value === 1);
+    assert.equal(dev.client.isOn, true);
+    tv.setPower('Active');
+    await waitFor(() => c.value === 0);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
