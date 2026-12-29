@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.5 (2026-12-29)
+
+### What's new
+- 🛠️ **A short network problem is no longer taken as turning the TV off and on.** Before, when the connection dropped for a few seconds while you were watching, the plugin could open the start app, set the start volume and cancel a running sleep timer when it reconnected. Now only a real power-off counts.
+- 💡 **IP address tips in the settings:** a warning when the IP address of a TV is changed (the TV accessory is created again in Home), and a tip to give each TV a fixed IP address in the router.
+
+### מה חדש
+- 🛠️ **בעיית רשת קצרה כבר לא נחשבת לכיבוי והדלקה של הטלוויזיה.** עד עכשיו, כשהחיבור נפל לכמה שניות בזמן צפייה, הפלאגין היה יכול בחיבור מחדש לפתוח את אפליקציית ההפעלה, לקבוע את עוצמת הקול של ההדלקה ולבטל טיימר שינה פעיל. עכשיו רק כיבוי אמיתי נחשב.
+- 💡 **טיפים לכתובת IP בהגדרות:** אזהרה כשמשנים את כתובת ה-IP של טלוויזיה (אביזר הטלוויזיה נוצר מחדש ב-Home), והמלצה לקבוע לכל טלוויזיה כתובת IP קבועה בראוטר.
+
 ## 2.9.4 (2026-12-29)
 
 ### What's new

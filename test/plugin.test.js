@@ -729,3 +729,31 @@ test('the connection closes when the TV stops answering pings', async () => {
     await tv.stop();
   }
 });
+
+test('a short network problem is not taken as turning off and on', async () => {
+  const tv = new FakeTv();
+  const port = await tv.start();
+  const { platform } = setup({ tv, apps: [], extra: { startApp: { appId: 'netflix', name: 'Netflix' }, startAppDelay: 0.1, startVolume: 30, startVolumeDelay: 0.1, sleepTimer: { enabled: true } } });
+  const dev = platform.tvs[0];
+  try {
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    dev.sleep.start(30);
+    assert.ok(dev.sleep.running, 'sleep timer running');
+    tv.volume = 55;
+    // the connection drops while the TV stays on, then comes back
+    await tv.stop();
+    await waitFor(() => dev.client.connected === false);
+    await tv.start(port);
+    dev.client.retryMs = 100;
+    dev.client._attempt();
+    await waitFor(() => dev.client.connected && dev.client.isOn, 8000);
+    await sleep(600);
+    assert.ok(!tv.launches.includes('netflix'), 'start app not opened');
+    assert.equal(tv.volume, 55, "start volume not set");
+    assert.ok(dev.sleep.running, 'sleep timer still running');
+  } finally {
+    dev.sleep?._clear();
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

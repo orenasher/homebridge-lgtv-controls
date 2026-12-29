@@ -119,6 +119,8 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
+      ipNote: '⚠️ שינוי כתובת ה-IP יוצר את אביזר הטלוויזיה מחדש ב-Home, ואוטומציות שלו יצטרכו לבחור אותו מחדש. מתגי האפליקציות, עוצמת הקול, ההודעות והטיימרים נשמרים.',
+      ipTip: '💡 מומלץ לקבוע לטלוויזיה כתובת IP קבועה בראוטר (שמירת DHCP), כדי שהכתובת לא תשתנה.',
       macNote: '⚠️ שינוי כתובת ה-MAC יוצר את אביזר הטלוויזיה מחדש ב-Home, ואוטומציות שלו יצטרכו לבחור אותו מחדש. מתגי האפליקציות, עוצמת הקול, ההודעות והטיימרים נשמרים אם כתובת ה-IP לא משתנה.',
       selected: 'נבחרו', noMsgs: 'כתבו לפחות הודעה אחת (למשל "האוכל מוכן") ולחצו שמור – אז יופיעו המתגים ב-Home.',
       startVol: 'עוצמת קול בהדלקה', startVolHint: 'כבוי = כמו שהייתה כשכיבו את הטלוויזיה', startVolLevel: 'עוצמה (0–100)',
@@ -153,6 +155,8 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
+      ipNote: '⚠️ Changing the IP address makes the TV accessory new in Home, and its automations will need it picked again. App switches, volume, messages and timers are kept.',
+      ipTip: '💡 Give the TV a fixed IP address in your router (DHCP reservation), so the address does not change.',
       macNote: '⚠️ Changing the MAC address makes the TV accessory new in Home, and its automations will need it picked again. App switches, volume, messages and timers are kept as long as the IP address stays the same.',
       selected: 'selected', noMsgs: 'Type at least one message (e.g. "Dinner is ready") and tap Save – then the switches appear in Home.',
       startVol: 'Volume at power on', startVolHint: 'Off = as it was when the TV was turned off', startVolLevel: 'Volume (0–100)',
@@ -182,7 +186,8 @@
   cfg.tvs = cfg.tvs || [];
   const original = JSON.parse(JSON.stringify(cfg.tvs));
   const savedMac = new WeakMap(); // the MAC each TV had when the settings opened
-  (cfg.tvs || []).forEach((tv) => savedMac.set(tv, tv.mac || ''));
+  const savedIp = new WeakMap(); // the IP each TV had when the settings opened
+  (cfg.tvs || []).forEach((tv) => { savedMac.set(tv, tv.mac || ''); savedIp.set(tv, tv.ip || ''); });
   const open = new Set(cfg.tvs.length === 1 ? [0] : []);
   const appsCache = {};
   const openMsgs = new Set(); // TVs whose message list is shown
@@ -398,6 +403,8 @@
     // details
     h += `<details><summary>⚙️ ${t.details}</summary>
       <div class="field"><label>${t.ip}</label><input class="in-x ltr" data-f="ip" value="${esc(tv.ip)}" inputmode="decimal"></div>
+      ${savedIp.get(tv) && savedIp.get(tv) !== tv.ip && tv.tvAccessory ? `<div class="note">${t.ipNote}</div>` : ''}
+      <div class="muted">${t.ipTip}</div>
       <div class="field"><label>${t.mac}</label><input class="in-x ltr" data-f="mac" value="${esc(tv.mac)}"></div>
       ${savedMac.has(tv) && savedMac.get(tv) && macKey(savedMac.get(tv)) !== macKey(tv.mac) ? `<div class="note">${t.macNote}</div>` : ''}
       <div class="sec">${t.advanced}</div>
