@@ -670,3 +670,62 @@ test('a TV skipped for a wrong or empty address keeps its accessories in Home', 
     await tv.stop();
   }
 });
+
+test('kept accessories of a skipped TV show No Response', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const first = setup({ tv, apps: APPS });
+  const acc = first.api.registered[0];
+  first.platform.tvs.forEach((t) => t.client.stop());
+  try {
+    const api2 = fakeApi(first.storage);
+    const p2 = new LGTVControlsPlatform(fakeLog(), { tvs: [{ name: 'LG TV', ip: 'bad ip', mac: MAC, apps: APPS }] }, api2);
+    p2.configureAccessory(acc);
+    api2.emit('didFinishLaunching');
+    const on = onChar(api2, acc, 'netflix');
+    assert.throws(() => on.getter(), /No Response/);
+    assert.throws(() => on.setter(true), /No Response/);
+  } finally {
+    await tv.stop();
+  }
+});
+
+test('a corrected MAC address keeps the app switches and other accessories', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const first = setup({ tv, apps: APPS, extra: { sleepTimer: { enabled: true } } });
+  const accs = [...first.api.registered];
+  first.platform.tvs.forEach((t) => t.client.stop());
+  const api2 = fakeApi(first.storage);
+  const p2 = new LGTVControlsPlatform(fakeLog(), {
+    tvs: [{ name: 'LG TV', ip: '127.0.0.1', mac: 'A8:23:FE:5C:D9:27', port: tv.port, apps: APPS, sleepTimer: { enabled: true } }],
+  }, api2);
+  accs.forEach((a) => p2.configureAccessory(a));
+  api2.emit('didFinishLaunching');
+  try {
+    assert.equal(api2.unregistered.length, 0, 'nothing removed');
+    assert.equal(api2.registered.length, 0, 'nothing new');
+  } finally {
+    p2.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('the connection closes when the TV stops answering pings', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { default: WebSocketClient } = await import('../lib/WebSocketClient.js');
+  const ws = new WebSocketClient(`ws://127.0.0.1:${tv.port}`, { pingMs: 150, pongTimeoutMs: 150 });
+  try {
+    await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); ws.connect(); });
+    await sleep(500);
+    assert.equal(ws.open, true, 'still open while the TV answers');
+    tv.noPong = true;
+    const err = await new Promise((resolve) => ws.once('error', resolve));
+    assert.match(err.message, /stopped answering/);
+    assert.equal(ws.open, false);
+  } finally {
+    ws.close();
+    await tv.stop();
+  }
+});

@@ -119,6 +119,7 @@
       ssl: 'חיבור מאובטח', auto: 'אוטומטי', always: 'תמיד', never: 'אף פעם', wake: 'שניות להמתנה להדלקה',
       inputs: 'מספר מקורות מרבי', keyFile: 'קובץ מפתח חיבור (לא חובה)', remove: 'מחיקת הטלוויזיה',
       removeQ: 'למחוק את הטלוויזיה מהפלאגין?', moveNote: 'אוטומציות שמשתמשות בזה יצטרכו לבחור אותו מחדש ב-Home.',
+      macNote: '⚠️ שינוי כתובת ה-MAC יוצר את אביזר הטלוויזיה מחדש ב-Home, ואוטומציות שלו יצטרכו לבחור אותו מחדש. מתגי האפליקציות, עוצמת הקול, ההודעות והטיימרים נשמרים אם כתובת ה-IP לא משתנה.',
       selected: 'נבחרו', noMsgs: 'כתבו לפחות הודעה אחת (למשל "האוכל מוכן") ולחצו שמור – אז יופיעו המתגים ב-Home.',
       startVol: 'עוצמת קול בהדלקה', startVolHint: 'כבוי = כמו שהייתה כשכיבו את הטלוויזיה', startVolLevel: 'עוצמה (0–100)',
       tplTap: 'לחיצה על תבנית מוסיפה אותה לסוף. אפשר לשלב כמה, אחת אחרי השנייה:', tplClear: 'נקה', tplName: 'שם לתבנית חדשה', tplSave: 'שמור כתבנית',
@@ -152,6 +153,7 @@
       ssl: 'Secure connection', auto: 'Automatic', always: 'Always', never: 'Never', wake: 'Seconds to wait for power on',
       inputs: 'Max inputs', keyFile: 'Pairing key file (optional)', remove: 'Remove this TV',
       removeQ: 'Remove this TV from the plugin?', moveNote: 'Automations that use this will need it picked again in Home.',
+      macNote: '⚠️ Changing the MAC address makes the TV accessory new in Home, and its automations will need it picked again. App switches, volume, messages and timers are kept as long as the IP address stays the same.',
       selected: 'selected', noMsgs: 'Type at least one message (e.g. "Dinner is ready") and tap Save – then the switches appear in Home.',
       startVol: 'Volume at power on', startVolHint: 'Off = as it was when the TV was turned off', startVolLevel: 'Volume (0–100)',
       tplTap: 'Tap a template to add it at the end. You can combine several, one after another:', tplClear: 'Clear', tplName: 'Name for a new template', tplSave: 'Save as template',
@@ -179,6 +181,8 @@
   setLang(lang);
   cfg.tvs = cfg.tvs || [];
   const original = JSON.parse(JSON.stringify(cfg.tvs));
+  const savedMac = new WeakMap(); // the MAC each TV had when the settings opened
+  (cfg.tvs || []).forEach((tv) => savedMac.set(tv, tv.mac || ''));
   const open = new Set(cfg.tvs.length === 1 ? [0] : []);
   const appsCache = {};
   const openMsgs = new Set(); // TVs whose message list is shown
@@ -395,6 +399,7 @@
     h += `<details><summary>⚙️ ${t.details}</summary>
       <div class="field"><label>${t.ip}</label><input class="in-x ltr" data-f="ip" value="${esc(tv.ip)}" inputmode="decimal"></div>
       <div class="field"><label>${t.mac}</label><input class="in-x ltr" data-f="mac" value="${esc(tv.mac)}"></div>
+      ${savedMac.has(tv) && savedMac.get(tv) && macKey(savedMac.get(tv)) !== macKey(tv.mac) ? `<div class="note">${t.macNote}</div>` : ''}
       <div class="sec">${t.advanced}</div>
       <div class="field"><label>${t.ssl}</label><select class="in-x" data-f="ssl">
         <option value="auto" ${(tv.ssl || 'auto') === 'auto' ? 'selected' : ''}>${t.auto}</option>
@@ -598,7 +603,7 @@
       const a = (tv.apps || []).find((x) => x.appId === el.dataset.appname); if (a) a.name = el.value.trim() || a.appId;
     } else return;
     save();
-    if (['name', 'ip', 'label'].includes(el.dataset.f) || el.dataset.sleepmin) render();
+    if (['name', 'ip', 'label', 'mac'].includes(el.dataset.f) || el.dataset.sleepmin) render();
   });
 
   // clean up before saving: no empty messages, no helper flags

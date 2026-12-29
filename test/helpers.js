@@ -43,6 +43,7 @@ function parseFrames(state, chunk, onText) {
     state.buf = state.buf.subarray(off + 4 + len);
     if (opcode === 1) onText(data.toString('utf8'));
     if (opcode === 8) state.socket.end();
+    if (opcode === 9 && !state.noPong?.()) state.socket.write(Buffer.concat([Buffer.from([0x8a, data.length]), data]));
   }
 }
 
@@ -106,7 +107,7 @@ export class FakeTv {
       return;
     }
     this.subs.set(socket, {});
-    const state = { buf: Buffer.alloc(0), socket };
+    const state = { buf: Buffer.alloc(0), socket, noPong: () => this.noPong };
     socket.on('data', (c) => parseFrames(state, c, (t) => this._message(socket, JSON.parse(t))));
     socket.on('close', () => { this.sockets.delete(socket); this.subs.delete(socket); });
     socket.on('error', () => {});

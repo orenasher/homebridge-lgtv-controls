@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.9.4 (2026-12-29)
+
+### What's new
+- 📡 **The plugin notices when a TV disappears.** It checks the connection to each TV every 30 seconds. If a TV is unplugged or drops off the network, Home shows it as off within about 40 seconds, and the plugin keeps trying to reconnect, so "turn on" works again as soon as the TV is back.
+- 🚫 **"No Response" for a TV that is skipped.** When a TV's address is wrong or empty, its accessories stay in Home (as in 2.9.3) and now show "No Response" until the address is fixed, instead of showing old values.
+- 🔁 **Correcting a MAC address keeps the app switches.** The app switches, volume, messages and timers stay with their rooms and automations as long as the IP address stays the same. The settings screen warns that the TV accessory itself is created again when its MAC changes.
+
+### מה חדש
+- 📡 **הפלאגין מזהה כשטלוויזיה נעלמת.** הוא בודק את החיבור לכל טלוויזיה כל 30 שניות. אם טלוויזיה נותקה מהחשמל או מהרשת, Home מראה אותה ככבויה תוך כ-40 שניות, והפלאגין ממשיך לנסות להתחבר, כך ש"הדלקה" עובדת שוב ברגע שהטלוויזיה חוזרת.
+- 🚫 **"אין תגובה" לטלוויזיה שדילגו עליה.** כשהכתובת של טלוויזיה שגויה או ריקה, האביזרים שלה נשארים ב-Home (כמו ב-2.9.3), ועכשיו מראים "אין תגובה" עד שמתקנים את הכתובת, במקום ערכים ישנים.
+- 🔁 **תיקון כתובת MAC שומר את מתגי האפליקציות.** מתגי האפליקציות, עוצמת הקול, ההודעות והטיימרים נשארים עם החדרים והאוטומציות, כל עוד כתובת ה-IP לא משתנה. מסך ההגדרות מזהיר שאביזר הטלוויזיה עצמו נוצר מחדש כשמשנים את ה-MAC שלו.
+
 ## 2.9.3 (2026-12-29)
 
 ### What's new
