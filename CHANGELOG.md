@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.2 (2026-12-30)
+
+### What's new
+- 🌐 **Six more languages for the settings screen:** 🇺🇦 Ukrainian, 🇬🇷 Greek, 🇬🇪 Georgian, 🇮🇳 Hindi, 🇨🇳 Chinese and 🇯🇵 Japanese – 14 languages in all, each with its flag in the language menu. English stays the default.
+
+### מה חדש
+- 🌐 **עוד שש שפות למסך ההגדרות:** 🇺🇦 אוקראינית, 🇬🇷 יוונית, 🇬🇪 גאורגית, 🇮🇳 הינדית, 🇨🇳 סינית ו-🇯🇵 יפנית – בסך הכול 14 שפות, כל אחת עם הדגל שלה בתפריט השפות. אנגלית נשארת ברירת המחדל.
+
 ## 2.12.1 (2026-12-30)
 
 ### What's new
