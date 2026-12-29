@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.12.1 (2026-12-30)
+
+### What's new
+- 🌐 **Two more languages for the settings screen:** 🇪🇸 Spanish and 🇧🇷 Portuguese.
+- 🏳️ **A flag next to every language** in the language menu: 🇺🇸 English (default), 🇮🇱 Hebrew, 🇸🇦 Arabic, 🇫🇷 French, 🇩🇪 German, 🇪🇸 Spanish, 🇧🇷 Portuguese, 🇷🇺 Russian.
+
+### מה חדש
+- 🌐 **עוד שתי שפות למסך ההגדרות:** 🇪🇸 ספרדית ו-🇧🇷 פורטוגזית.
+- 🏳️ **דגל ליד כל שפה** בתפריט השפות: 🇺🇸 אנגלית (ברירת מחדל), 🇮🇱 עברית, 🇸🇦 ערבית, 🇫🇷 צרפתית, 🇩🇪 גרמנית, 🇪🇸 ספרדית, 🇧🇷 פורטוגזית, 🇷🇺 רוסית.
+
 ## 2.12.0 (2026-12-29)
 
 ### What's new

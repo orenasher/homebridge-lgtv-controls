@@ -74,7 +74,7 @@ LG webOS TVs in Apple Home, in four parts. Each one can be turned on per TV:
 
 **🖼️ A picture next to a message.** In the message list, tap 🖼️ and enter a picture address (`https://…`, for example a camera snapshot address) or a file on the Homebridge computer (for example `/var/lib/homebridge/door.jpg`). PNG or JPG, up to 512 KB. The TV shows it small, next to the message.
 
-**🌐 Settings screen languages:** English (default), Hebrew, French, German, Arabic and Russian.
+**🌐 Settings screen languages:** 🇺🇸 English (default), 🇮🇱 Hebrew, 🇸🇦 Arabic, 🇫🇷 French, 🇩🇪 German, 🇪🇸 Spanish, 🇧🇷 Portuguese and 🇷🇺 Russian.
 
 ### Why another plugin?
 TV plugins usually put the app switches **inside the Television accessory**. Apple Home does not always handle that well: now and then the switches disappear, together with every automation built on them.
@@ -221,7 +221,7 @@ Tested on an LG webOS 4.0 TV.
 
 **🖼️ תמונה ליד הודעה.** ברשימת ההודעות לוחצים 🖼️ וכותבים כתובת תמונה (`https://…`, למשל כתובת snapshot של מצלמה) או קובץ במחשב של Homebridge (למשל `/var/lib/homebridge/door.jpg`). PNG או JPG, עד 512KB. הטלוויזיה מציגה אותה קטנה ליד ההודעה.
 
-**🌐 שפות במסך ההגדרות:** אנגלית (ברירת מחדל), עברית, צרפתית, גרמנית, ערבית ורוסית.
+**🌐 שפות במסך ההגדרות:** 🇺🇸 אנגלית (ברירת מחדל), 🇮🇱 עברית, 🇸🇦 ערבית, 🇫🇷 צרפתית, 🇩🇪 גרמנית, 🇪🇸 ספרדית, 🇧🇷 פורטוגזית ו-🇷🇺 רוסית.
 
 ### למה עוד פלאגין?
 בפלאגינים של טלוויזיה, מתגי האפליקציות יושבים **בתוך אביזר הטלוויזיה**. אפליקציית Home לא תמיד מטפלת בזה טוב: מדי פעם המתגים נעלמים, ואיתם כל האוטומציות שבנית עליהם.
