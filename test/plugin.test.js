@@ -757,3 +757,32 @@ test('a short network problem is not taken as turning off and on', async () => {
     await tv.stop();
   }
 });
+
+test('a lost connection is shown as off only after a short wait', async () => {
+  const tv = new FakeTv();
+  const port = await tv.start();
+  const { platform } = setup({ tv, apps: [], extra: { lostGraceSeconds: 0.8 } });
+  const dev = platform.tvs[0];
+  const states = [];
+  try {
+    await waitFor(() => dev.client.connected && dev.client.isOn);
+    dev.client.on('state', (s) => states.push(s.on));
+    // short problem: back within the wait, never shown as off
+    await tv.stop();
+    await waitFor(() => dev.client.connected === false);
+    assert.equal(dev.client.shownOn, true, 'still shown on while waiting');
+    await tv.start(port);
+    dev.client.retryMs = 100;
+    dev.client._attempt();
+    await waitFor(() => dev.client.connected, 8000);
+    assert.ok(!states.includes(false), 'never reported off');
+    // longer problem: shown as off once the wait is over
+    await tv.stop();
+    await waitFor(() => dev.client.connected === false);
+    await waitFor(() => dev.client.shownOn === false, 3000);
+    assert.equal(states.at(-1), false);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});

@@ -330,6 +330,13 @@
               "minimum": 0,
               "maximum": 60
             },
+            "lostGraceSeconds": {
+              "title": "Wait before showing a lost TV as off (seconds) / המתנה לפני שטלוויזיה שהחיבור אליה נפל מוצגת ככבויה (שניות)",
+              "type": "number",
+              "default": 15,
+              "minimum": 0,
+              "maximum": 120
+            },
             "afterOn": {
               "title": "Remote buttons after turning on / לחיצות שלט אחרי הדלקה",
               "type": "object",

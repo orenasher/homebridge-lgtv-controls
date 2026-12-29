@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.9.6 (2026-12-29)
+
+### What's new
+- 📶 **A short Wi-Fi problem no longer shows the TV as off.** When only the connection to the TV is lost, the plugin waits 15 seconds before showing it as off. If the TV is back by then, Home never sees it go off and on, so automations like "when the TV turns off" don't run while someone is watching. When the TV really turns off (it says so, or the plugin turns it off), Home shows it right away as before. The wait can be changed in the settings (`lostGraceSeconds`).
+
+### מה חדש
+- 📶 **בעיית Wi-Fi קצרה כבר לא מציגה את הטלוויזיה ככבויה.** כשרק החיבור לטלוויזיה נופל, הפלאגין מחכה 15 שניות לפני שהוא מציג אותה ככבויה. אם הטלוויזיה חוזרת בזמן הזה, Home בכלל לא רואה כיבוי והדלקה, ואוטומציות כמו "כשהטלוויזיה נכבית" לא רצות באמצע צפייה. כשהטלוויזיה נכבית באמת (היא מדווחת על כך, או שהפלאגין מכבה אותה), Home מראה את זה מיד, כמו קודם. אפשר לשנות את זמן ההמתנה בהגדרות (`lostGraceSeconds`).
+
 ## 2.9.5 (2026-12-29)
 
 ### What's new
