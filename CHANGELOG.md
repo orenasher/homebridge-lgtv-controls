@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.12.0 (2026-12-29)
+
+### What's new
+- 📊 **Viewing report (always on):** at the top of the settings screen – how long each TV was on and each app was on the screen, for today, yesterday, 7 or 30 days, with a chart by day. Kept only on your Homebridge, for 35 days.
+- 🎬 **A sensor per app** – "detected" while the app is open.
+- ⏯️ **Playing and paused sensors** (newer webOS).
+- 👀 **"Watching" sensor** – only while the TV shows a picture (no screen saver, screen not off).
+- 📺 **A switch per HDMI input**, with your own names.
+- ⌨️ **Button sequences as switches**, for example "Sports 1" = BACK WAIT1 5 0.
+- 🎮 **Remote buttons as switches** – home, back, OK, play, pause, arrows, channel up/down and more.
+- 💡 **Screen backlight as a dimmer.**
+- 🌿 **Energy saving switch**, with the level you choose.
+- 🖼️ **A picture next to a message** – a picture address or a file (PNG/JPG, up to 512 KB).
+- ▾ In "More controls", the settings of each item open with "▾ Settings" under it.
+
+All the new switches and sensors are **off by default**, each in its own group in Home.
+
+### מה חדש
+- 📊 **דוח צפייה (תמיד פעיל):** בראש מסך ההגדרות – כמה זמן כל טלוויזיה הייתה דלוקה וכל אפליקציה הייתה על המסך, להיום, אתמול, 7 או 30 ימים, עם גרף לפי יום. נשמר רק אצלך ב-Homebridge, ל-35 ימים.
+- 🎬 **חיישן לכל אפליקציה** – "מזוהה" כשהאפליקציה פתוחה.
+- ⏯️ **חיישני הפעלה והשהיה** (webOS חדש).
+- 👀 **חיישן "צופים בטלוויזיה"** – רק כשיש תמונה על המסך (בלי שומר מסך ובלי מסך כבוי).
+- 📺 **מתג לכל כניסת HDMI**, עם שמות משלכם.
+- ⌨️ **רצפי כפתורים כמתגים**, למשל "ספורט 1" = BACK WAIT1 5 0.
+- 🎮 **כפתורי שלט כמתגים** – בית, חזרה, אישור, הפעלה, השהיה, חצים, ערוץ הבא/הקודם ועוד.
+- 💡 **תאורת המסך כעמעם.**
+- 🌿 **מתג חיסכון באנרגיה**, ברמה שבוחרים.
+- 🖼️ **תמונה ליד הודעה** – כתובת תמונה או קובץ (PNG/JPG, עד 512KB).
+- ▾ ב"עוד שליטה" ההגדרות של כל פריט נפתחות עם "▾ הגדרות" מתחתיו.
+
+כל המתגים והחיישנים החדשים **כבויים כברירת מחדל**, כל אחד בקבוצה נפרדת ב-Home.
+
 ## 2.11.1 (2026-12-29)
 
 ### What's new

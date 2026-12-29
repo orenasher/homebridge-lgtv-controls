@@ -33,6 +33,24 @@ function send(msg) {
 
 handlers.set('/discover', () => discover());
 handlers.set('/apps', (body) => appsFor(body || {}));
+handlers.set('/report', () => readReports());
+
+// the viewing reports the plugin keeps (one file per TV)
+function readReports() {
+  const dir = path.join(storage, '.lgtvControls');
+  const out = [];
+  let files = [];
+  try {
+    files = fs.readdirSync(dir).filter((f) => /^report_.+\.json$/.test(f));
+  } catch (e) { /* no reports yet */ }
+  for (const f of files) {
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      out.push({ id: f.slice(7, -5), label: d.label || '', days: d.days || {}, names: d.names || {} });
+    } catch (e) { /* skip a broken file */ }
+  }
+  return { reports: out };
+}
 
 process.on('message', async (req) => {
   if (!req || typeof req !== 'object' || req.action !== 'request') {

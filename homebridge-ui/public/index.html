@@ -64,6 +64,25 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
   .chip { border: 1px solid var(--line); border-radius: 16px; padding: 5px 12px; font-size: 13px; cursor: pointer; user-select: none; background: rgba(127,127,127,.12); }
   .chip.own { border-color: var(--acc); }
+  .rep { border: 1px solid var(--line); background: var(--card); border-radius: 16px; margin-bottom: 14px; padding: 12px 14px; }
+  .rep-h { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .rep-h b { flex: 1; font-size: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .tile { background: rgba(127,127,127,.12); border-radius: 12px; padding: 8px 10px; }
+  .tile small { display: block; color: var(--muted); font-size: 11.5px; }
+  .tile b { font-size: 15px; display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-row { margin: 7px 0; }
+  .bar-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+  .bar-top span:last-child { color: var(--muted); white-space: nowrap; }
+  .bar { height: 8px; border-radius: 6px; background: rgba(127,127,127,.18); overflow: hidden; margin-top: 3px; }
+  .bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #f5a623, #ff5e3a); }
+  .days { display: flex; align-items: flex-end; gap: 3px; height: 90px; margin: 8px 0 2px; }
+  .days div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .days i { width: 100%; max-width: 26px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #ff5e3a, #f5a623); min-height: 2px; }
+  .days small { font-size: 10px; color: var(--muted); margin-top: 3px; }
+  .chips.sel .chip.on { border-color: var(--acc); background: rgba(245,166,35,.18); }
+  .xset { font-size: 12.5px; color: var(--acc); cursor: pointer; padding: 0 0 8px; user-select: none; }
+
   .chip .x { margin-inline-start: 6px; color: #ff453a; }
   details summary { cursor: pointer; color: var(--muted); padding: 10px 0; }
 </style>
@@ -399,6 +418,8 @@
   // the settings screen languages (English is the default)
   const LANGS = [['en', 'English'], ['he', 'עברית'], ['fr', 'Français'], ['de', 'Deutsch'], ['ar', 'العربية'], ['ru', 'Русский']];
   const RTL = ['he', 'ar'];
+  const NEW_T = {"he": {"imgMsg": "תמונה ליד ההודעה", "imgPh": "כתובת תמונה (https://…) או נתיב קובץ במחשב של Homebridge", "imgHelp": "PNG או JPG, עד 512KB. למשל תמונה ממצלמת הכניסה: כתובת snapshot של המצלמה, או קובץ כמו /var/lib/homebridge/door.jpg. הטלוויזיה מציגה אותה קטנה ליד ההודעה.", "xAppSens": "חיישן לכל אפליקציה", "xAppSensHint": "\"מזוהה\" כשהאפליקציה פתוחה. למשל: Netflix נפתח → לעמעם את האור", "pickApps": "בחר אפליקציות", "xPlay": "חיישני הפעלה והשהיה", "xPlayHint": "\"מתנגן\" ו\"בהשהיה\" (בטלוויזיות חדשות). למשל: השהיה → להדליק אור", "xWatch": "חיישן \"צופים בטלוויזיה\"", "xWatchHint": "מזוהה רק כשהטלוויזיה דלוקה עם תמונה, בלי שומר מסך ובלי מסך כבוי", "xHdmi": "מתג לכל כניסת HDMI", "xHdmiHint": "מתג שעובר לכניסה (ומדליק את הטלוויזיה אם צריך). המתג של הכניסה הנוכחית דלוק", "hdmiName": "שם (למשל PS5)", "xKeys": "רצפי כפתורים כמתגים", "xKeysHint": "מתג שלוחץ כמה כפתורים בשלט ברצף. למשל \"ספורט 1\" = BACK 5 0", "keysAdd": "הוספת רצף", "keysPh": "כפתורים, למשל BACK WAIT1 5 0", "xRemote": "כפתורי שלט כמתגים", "xRemoteHint": "כפתור לחיצה לכל כפתור שבוחרים: בית, חזרה, אישור, ערוץ הבא...", "xBack": "תאורת מסך (עמעם)", "xBackHint": "בהירות התאורה של המסך 0–100. למשל לעמעם את המסך בלילה", "xEnergy": "חיסכון באנרגיה", "xEnergyHint": "דלוק = מצב החיסכון שבוחרים, כבוי = בלי חיסכון", "energyLevel": "רמת חיסכון כשהמתג דלוק", "lvAuto": "אוטומטי", "lvMin": "מינימום", "lvMed": "בינוני", "lvMax": "מקסימום", "lvScreenOff": "מסך כבוי", "settingsArrow": "הגדרות", "report": "דוח צפייה", "reportHint": "כמה זמן כל טלוויזיה הייתה דלוקה ומה ראו בה. נשמר רק אצלך, ל-35 ימים.", "today": "היום", "yesterday": "אתמול", "d7": "7 ימים", "d30": "30 ימים", "tvOn": "הטלוויזיה הייתה דלוקה", "avgDay": "ממוצע ליום", "topApp": "הכי הרבה", "noData": "עוד אין נתונים לתקופה הזו. הדוח מתמלא לבד כשהטלוויזיה דלוקה.", "noReports": "הדוח יתחיל להתמלא אחרי העדכון, כשהטלוויזיות יידלקו.", "byApp": "לפי אפליקציה", "byDay": "לפי יום", "allTvs": "כל הטלוויזיות", "other": "מסך הבית ואחר", "h": "ש׳", "m": "ד׳", "refresh": "רענון"}, "en": {"imgMsg": "Picture next to the message", "imgPh": "Picture address (https://…) or a file on the Homebridge computer", "imgHelp": "PNG or JPG, up to 512 KB. For example a doorbell camera picture: the camera snapshot address, or a file like /var/lib/homebridge/door.jpg. The TV shows it small, next to the message.", "xAppSens": "A sensor per app", "xAppSensHint": "\"Detected\" while the app is open. For example: Netflix opens → dim the lights", "pickApps": "Choose apps", "xPlay": "Playing and paused sensors", "xPlayHint": "\"Playing\" and \"Paused\" (newer TVs). For example: paused → turn a light on", "xWatch": "\"Watching\" sensor", "xWatchHint": "Detected only while the TV is on with a picture: no screen saver, screen not off", "xHdmi": "A switch per HDMI input", "xHdmiHint": "A switch that goes to the input (and turns the TV on if needed). The switch of the current input is on", "hdmiName": "Name (e.g. PS5)", "xKeys": "Button sequences as switches", "xKeysHint": "A switch that presses several remote buttons in a row. For example \"Sports 1\" = BACK 5 0", "keysAdd": "Add a sequence", "keysPh": "Buttons, e.g. BACK WAIT1 5 0", "xRemote": "Remote buttons as switches", "xRemoteHint": "A push button for each button you choose: home, back, OK, channel up...", "xBack": "Screen backlight (dimmer)", "xBackHint": "Backlight brightness 0–100. For example to dim the screen at night", "xEnergy": "Energy saving", "xEnergyHint": "On = the saving level you choose, off = no saving", "energyLevel": "Saving level when the switch is on", "lvAuto": "Automatic", "lvMin": "Minimum", "lvMed": "Medium", "lvMax": "Maximum", "lvScreenOff": "Screen off", "settingsArrow": "Settings", "report": "Viewing report", "reportHint": "How long each TV was on and what was watched. Kept only on your Homebridge, for 35 days.", "today": "Today", "yesterday": "Yesterday", "d7": "7 days", "d30": "30 days", "tvOn": "TV was on", "avgDay": "Daily average", "topApp": "Most watched", "noData": "No data for this period yet. The report fills in by itself while the TV is on.", "noReports": "The report starts filling in after the update, when the TVs are on.", "byApp": "By app", "byDay": "By day", "allTvs": "All TVs", "other": "Home screen and other", "h": "h", "m": "min", "refresh": "Refresh"}, "fr": {"imgMsg": "Image à côté du message", "imgPh": "Adresse de l'image (https://…) ou fichier sur l'ordinateur Homebridge", "imgHelp": "PNG ou JPG, jusqu'à 512 Ko. Par exemple l'image de la caméra de porte : l'adresse snapshot de la caméra, ou un fichier comme /var/lib/homebridge/door.jpg. Le téléviseur l'affiche en petit à côté du message.", "xAppSens": "Un capteur par application", "xAppSensHint": "« Détecté » tant que l'application est ouverte. Ex. : Netflix s'ouvre → baisser les lumières", "pickApps": "Choisir des applications", "xPlay": "Capteurs lecture et pause", "xPlayHint": "« Lecture » et « Pause » (téléviseurs récents). Ex. : pause → allumer une lumière", "xWatch": "Capteur « On regarde »", "xWatchHint": "Détecté seulement quand le téléviseur est allumé avec une image : pas d'économiseur, écran non éteint", "xHdmi": "Un interrupteur par entrée HDMI", "xHdmiHint": "Passe à l'entrée (et allume le téléviseur si besoin). L'interrupteur de l'entrée actuelle est allumé", "hdmiName": "Nom (ex. PS5)", "xKeys": "Séquences de touches", "xKeysHint": "Un interrupteur qui appuie sur plusieurs touches à la suite. Ex. « Sport 1 » = BACK 5 0", "keysAdd": "Ajouter une séquence", "keysPh": "Touches, ex. BACK WAIT1 5 0", "xRemote": "Touches de télécommande", "xRemoteHint": "Un bouton pour chaque touche choisie : accueil, retour, OK, chaîne suivante...", "xBack": "Rétroéclairage de l'écran (variateur)", "xBackHint": "Luminosité du rétroéclairage 0–100. Ex. baisser l'écran la nuit", "xEnergy": "Économie d'énergie", "xEnergyHint": "Allumé = le niveau choisi, éteint = pas d'économie", "energyLevel": "Niveau quand l'interrupteur est allumé", "lvAuto": "Automatique", "lvMin": "Minimum", "lvMed": "Moyen", "lvMax": "Maximum", "lvScreenOff": "Écran éteint", "settingsArrow": "Réglages", "report": "Rapport de visionnage", "reportHint": "Combien de temps chaque téléviseur était allumé et ce qui a été regardé. Gardé seulement sur votre Homebridge, 35 jours.", "today": "Aujourd'hui", "yesterday": "Hier", "d7": "7 jours", "d30": "30 jours", "tvOn": "Téléviseur allumé", "avgDay": "Moyenne par jour", "topApp": "Le plus regardé", "noData": "Pas encore de données pour cette période. Le rapport se remplit tout seul quand le téléviseur est allumé.", "noReports": "Le rapport commence à se remplir après la mise à jour, quand les téléviseurs sont allumés.", "byApp": "Par application", "byDay": "Par jour", "allTvs": "Tous les téléviseurs", "other": "Écran d'accueil et autre", "h": "h", "m": "min", "refresh": "Actualiser"}, "de": {"imgMsg": "Bild neben der Nachricht", "imgPh": "Bildadresse (https://…) oder Datei auf dem Homebridge-Computer", "imgHelp": "PNG oder JPG, bis 512 KB. Zum Beispiel ein Bild der Türkamera: die Snapshot-Adresse der Kamera oder eine Datei wie /var/lib/homebridge/door.jpg. Der Fernseher zeigt es klein neben der Nachricht.", "xAppSens": "Ein Sensor pro App", "xAppSensHint": "„Erkannt“, solange die App offen ist. Z. B.: Netflix öffnet → Licht dimmen", "pickApps": "Apps wählen", "xPlay": "Wiedergabe- und Pause-Sensoren", "xPlayHint": "„Wiedergabe“ und „Pause“ (neuere Fernseher). Z. B.: Pause → Licht an", "xWatch": "Sensor „Es wird geschaut“", "xWatchHint": "Nur erkannt, wenn der Fernseher mit Bild an ist: kein Bildschirmschoner, Bildschirm nicht aus", "xHdmi": "Ein Schalter pro HDMI-Eingang", "xHdmiHint": "Wechselt zum Eingang (und schaltet den Fernseher bei Bedarf ein). Der Schalter des aktuellen Eingangs ist an", "hdmiName": "Name (z. B. PS5)", "xKeys": "Tastenfolgen als Schalter", "xKeysHint": "Ein Schalter, der mehrere Tasten nacheinander drückt. Z. B. „Sport 1“ = BACK 5 0", "keysAdd": "Folge hinzufügen", "keysPh": "Tasten, z. B. BACK WAIT1 5 0", "xRemote": "Fernbedienungstasten als Schalter", "xRemoteHint": "Ein Taster für jede gewählte Taste: Home, Zurück, OK, Sender hoch...", "xBack": "Bildschirm-Hintergrundlicht (Dimmer)", "xBackHint": "Helligkeit des Hintergrundlichts 0–100. Z. B. nachts den Bildschirm dimmen", "xEnergy": "Energiesparen", "xEnergyHint": "An = gewählte Stufe, aus = kein Energiesparen", "energyLevel": "Stufe, wenn der Schalter an ist", "lvAuto": "Automatisch", "lvMin": "Minimum", "lvMed": "Mittel", "lvMax": "Maximum", "lvScreenOff": "Bildschirm aus", "settingsArrow": "Einstellungen", "report": "Sehbericht", "reportHint": "Wie lange jeder Fernseher an war und was geschaut wurde. Nur auf deinem Homebridge gespeichert, 35 Tage.", "today": "Heute", "yesterday": "Gestern", "d7": "7 Tage", "d30": "30 Tage", "tvOn": "Fernseher an", "avgDay": "Durchschnitt pro Tag", "topApp": "Am meisten", "noData": "Noch keine Daten für diesen Zeitraum. Der Bericht füllt sich von selbst, wenn der Fernseher an ist.", "noReports": "Der Bericht füllt sich nach dem Update, sobald die Fernseher an sind.", "byApp": "Nach App", "byDay": "Nach Tag", "allTvs": "Alle Fernseher", "other": "Startbildschirm und anderes", "h": "Std.", "m": "Min.", "refresh": "Aktualisieren"}, "ar": {"imgMsg": "صورة بجانب الرسالة", "imgPh": "عنوان الصورة (https://…) أو ملف على حاسوب Homebridge", "imgHelp": "PNG أو JPG حتى 512KB. مثلًا صورة من كاميرا الباب: عنوان snapshot للكاميرا، أو ملف مثل /var/lib/homebridge/door.jpg. يعرضها التلفاز صغيرة بجانب الرسالة.", "xAppSens": "مستشعر لكل تطبيق", "xAppSensHint": "«مكتشف» ما دام التطبيق مفتوحًا. مثلًا: فتح Netflix ← تخفيف الإضاءة", "pickApps": "اختر تطبيقات", "xPlay": "مستشعرا التشغيل والإيقاف المؤقت", "xPlayHint": "«يعمل» و«متوقف مؤقتًا» (أجهزة حديثة). مثلًا: إيقاف مؤقت ← تشغيل ضوء", "xWatch": "مستشعر «يشاهدون»", "xWatchHint": "يُكتشف فقط عندما يكون التلفاز يعمل بصورة، بلا شاشة توقف وبلا شاشة مطفأة", "xHdmi": "مفتاح لكل مدخل HDMI", "xHdmiHint": "ينتقل إلى المدخل (ويشغّل التلفاز إذا لزم). مفتاح المدخل الحالي مشغّل", "hdmiName": "الاسم (مثلًا PS5)", "xKeys": "تسلسل أزرار كمفاتيح", "xKeysHint": "مفتاح يضغط عدة أزرار متتالية. مثلًا «رياضة 1» = BACK 5 0", "keysAdd": "إضافة تسلسل", "keysPh": "أزرار، مثلًا BACK WAIT1 5 0", "xRemote": "أزرار جهاز التحكم كمفاتيح", "xRemoteHint": "زر ضغط لكل زر تختاره: الرئيسية، رجوع، موافق، القناة التالية...", "xBack": "إضاءة الشاشة (معتِّم)", "xBackHint": "سطوع الإضاءة الخلفية 0–100. مثلًا لتخفيف الشاشة ليلًا", "xEnergy": "توفير الطاقة", "xEnergyHint": "مشغّل = المستوى الذي تختاره، مطفأ = بلا توفير", "energyLevel": "المستوى عند تشغيل المفتاح", "lvAuto": "تلقائي", "lvMin": "أدنى", "lvMed": "متوسط", "lvMax": "أقصى", "lvScreenOff": "الشاشة مطفأة", "settingsArrow": "الإعدادات", "report": "تقرير المشاهدة", "reportHint": "كم من الوقت كان كل تلفاز يعمل وماذا شوهد. يُحفظ عندك فقط لمدة 35 يومًا.", "today": "اليوم", "yesterday": "أمس", "d7": "7 أيام", "d30": "30 يومًا", "tvOn": "كان التلفاز يعمل", "avgDay": "المعدل اليومي", "topApp": "الأكثر مشاهدة", "noData": "لا توجد بيانات لهذه الفترة بعد. يمتلئ التقرير تلقائيًا عندما يعمل التلفاز.", "noReports": "يبدأ التقرير بالامتلاء بعد التحديث، عند تشغيل أجهزة التلفاز.", "byApp": "حسب التطبيق", "byDay": "حسب اليوم", "allTvs": "كل أجهزة التلفاز", "other": "الشاشة الرئيسية وغيرها", "h": "س", "m": "د", "refresh": "تحديث"}, "ru": {"imgMsg": "Картинка рядом с сообщением", "imgPh": "Адрес картинки (https://…) или файл на компьютере Homebridge", "imgHelp": "PNG или JPG, до 512 КБ. Например кадр с дверной камеры: адрес snapshot камеры или файл вроде /var/lib/homebridge/door.jpg. Телевизор показывает её маленькой рядом с сообщением.", "xAppSens": "Датчик для каждого приложения", "xAppSensHint": "«Обнаружено», пока приложение открыто. Например: открылся Netflix → приглушить свет", "pickApps": "Выберите приложения", "xPlay": "Датчики воспроизведения и паузы", "xPlayHint": "«Воспроизведение» и «Пауза» (новые телевизоры). Например: пауза → включить свет", "xWatch": "Датчик «Смотрят телевизор»", "xWatchHint": "Срабатывает только когда телевизор включён с изображением: без заставки и не с выключенным экраном", "xHdmi": "Выключатель для каждого входа HDMI", "xHdmiHint": "Переключает на вход (и включает телевизор при необходимости). Выключатель текущего входа включён", "hdmiName": "Название (например PS5)", "xKeys": "Последовательности кнопок", "xKeysHint": "Выключатель, который нажимает несколько кнопок подряд. Например «Спорт 1» = BACK 5 0", "keysAdd": "Добавить последовательность", "keysPh": "Кнопки, например BACK WAIT1 5 0", "xRemote": "Кнопки пульта как выключатели", "xRemoteHint": "Кнопка для каждой выбранной кнопки пульта: домой, назад, OK, канал вверх...", "xBack": "Подсветка экрана (диммер)", "xBackHint": "Яркость подсветки 0–100. Например приглушить экран ночью", "xEnergy": "Энергосбережение", "xEnergyHint": "Вкл = выбранный уровень, выкл = без энергосбережения", "energyLevel": "Уровень при включённом выключателе", "lvAuto": "Автоматически", "lvMin": "Минимум", "lvMed": "Средний", "lvMax": "Максимум", "lvScreenOff": "Экран выключен", "settingsArrow": "Настройки", "report": "Отчёт о просмотре", "reportHint": "Сколько был включён каждый телевизор и что смотрели. Хранится только у вас, 35 дней.", "today": "Сегодня", "yesterday": "Вчера", "d7": "7 дней", "d30": "30 дней", "tvOn": "Телевизор был включён", "avgDay": "В среднем за день", "topApp": "Больше всего", "noData": "За этот период данных пока нет. Отчёт заполняется сам, пока телевизор включён.", "noReports": "Отчёт начнёт заполняться после обновления, когда телевизоры будут включены.", "byApp": "По приложениям", "byDay": "По дням", "allTvs": "Все телевизоры", "other": "Главный экран и прочее", "h": "ч", "m": "мин", "refresh": "Обновить"}};
+  for (const [l, o] of Object.entries(NEW_T)) Object.assign(T[l], o);
   const cfgs = await homebridge.getPluginConfig();
   const cfg = cfgs[0] || { platform: 'LGTVControls', name: 'LG TV Controls', tvs: [] };
   // English by default; the choice is kept in the plugin settings
@@ -434,6 +455,11 @@
   const PIC_OPTS = { standard: ['רגיל', 'Standard'], vivid: ['חי', 'Vivid'], eco: ['חסכוני', 'Eco'], cinema: ['קולנוע', 'Cinema'], sports: ['ספורט', 'Sports'], game: ['משחק', 'Game'], filmMaker: ['במאי', 'Filmmaker'], expert1: ['מומחה (בהיר)', 'Expert (bright)'], expert2: ['מומחה (כהה)', 'Expert (dark)'] };
   const PIC_DEF = ['standard', 'vivid', 'cinema', 'sports', 'game'];
   const X_DEF = { soundOutput: SOUND_DEF, pictureMode: PIC_DEF };
+  const HDMI_DEF = [1, 2, 3, 4].map((n) => ({ id: `com.webos.app.hdmi${n}`, name: `HDMI ${n}` }));
+  const REMOTE_OPTS = { HOME: ['בית', 'Home'], BACK: ['חזרה', 'Back'], ENTER: ['אישור', 'OK'], PLAY: ['הפעלה', 'Play'], PAUSE: ['השהיה', 'Pause'], UP: ['למעלה', 'Up'], DOWN: ['למטה', 'Down'], LEFT: ['שמאלה', 'Left'], RIGHT: ['ימינה', 'Right'], CHANNELUP: ['ערוץ הבא', 'Channel up'], CHANNELDOWN: ['ערוץ קודם', 'Channel down'], INFO: ['מידע', 'Info'], EXIT: ['יציאה', 'Exit'], MENU: ['הגדרות', 'Settings'], GUIDE: ['מדריך שידורים', 'Guide'] };
+  const REMOTE_DEF = ['HOME', 'BACK', 'ENTER', 'PLAY', 'PAUSE'];
+  const openX = new Set(); // "tv:feature" whose settings are open
+  const openImg = new Set(); // "tv:message" with the picture field open
   const row = (title, hint, id, on) => `<div class="row-x"><div class="lbl">${title}${hint ? `<small>${hint}</small>` : ''}</div>${sw(id, on)}</div>`;
 
   // switch + word side by side: "add a word before the names"
@@ -514,12 +540,15 @@
         // a removed message keeps its place (empty), so the switches after it do not move
         if (!msgText(m) && j < lastFull) return;
         const long = typeof m === 'object' && m && m.long === true;
+        const img = typeof m === 'object' && m && m.image ? m.image : '';
         const nm = typeof m === 'object' && m && m.name ? `<small class="muted" dir="auto">🏠 ${esc(m.name)}</small>` : '';
         h += `<div class="msg"><div style="flex:1;min-width:0"><input class="in-x" dir="auto" data-msg="${j}" value="${esc(msgText(m))}" placeholder="${t.msgPh}">${nm}</div>
           <button class="btn-x small ${long ? 'primary' : ''}" data-act="longMsg" data-j="${j}" title="${t.longMsg}">⏱</button>
+          <button class="btn-x small ${img ? 'primary' : ''}" data-act="imgMsg" data-j="${j}" title="${t.imgMsg}">🖼️</button>
           <button class="btn-x small danger" data-act="delMsg" data-j="${j}">✕</button></div>`;
+        if (img || openImg.has(`${i}:${j}`)) h += `<div class="field" style="margin:-2px 0 8px"><input class="in-x ltr" data-mimg="${j}" value="${esc(img)}" placeholder="${t.imgPh}"><div class="muted">🖼️ ${t.imgHelp}</div></div>`;
       });
-      if (msgsOpen) h += `<div class="muted" style="margin:4px 0 8px">⏱ ${t.longMsg}</div>`;
+      if (msgsOpen) h += `<div class="muted" style="margin:4px 0 8px">⏱ ${t.longMsg} · 🖼️ ${t.imgMsg}</div>`;
       if (!msgCount) h += `<div class="note">${t.noMsgs}</div>`;
       h += `<button class="btn-x small" data-act="addMsg">＋ ${t.addMsg}</button></div>`;
     }
@@ -651,33 +680,80 @@
         ${tv.appRules.name !== undefined ? `<div class="field"><input class="in-x" dir="auto" data-sub="appRules.name" value="${esc(tv.appRules.name)}"></div>` : ''}</div>`;
     }
 
-    // more controls (each off by default)
+    // more controls (each off by default; ▾ opens the settings of each one)
     h += `<div class="sec">🎛️ ${t.moreCtl}</div><div class="muted" style="margin-bottom:6px">${t.moreCtlHint}</div>`;
     const L = lang === 'he' ? 0 : 1;
     const chips = (key, opts) => {
       const cur = tv[key].outputs || tv[key].modes || X_DEF[key];
       return `<div class="muted">${t.xPick}</div><div class="chips">${Object.entries(opts).map(([id, n]) => `<span class="chip ${cur.includes(id) ? 'own' : ''}" data-act="xItem" data-x="${key}" data-id="${id}">${cur.includes(id) ? '✓ ' : ''}${esc(n[L])}</span>`).join('')}</div>`;
     };
-    const group = (key) => `<div class="field"><label>${t.xGroup}</label><input class="in-x" dir="auto" data-sub="${key}.groupName" value="${esc(tv[key].groupName || '')}" placeholder="${esc(t[{ soundOutput: 'xSound', mute: 'xMute', pictureMode: 'xPicture', screenOff: 'xScreenOff', channels: 'xChannels', screenSaver: 'xSaver' }[key]])}"></div>`;
-    h += row(`🔊 ${t.xSound}`, t.xSoundHint, 'x:soundOutput', !!tv.soundOutput?.enabled);
-    if (tv.soundOutput?.enabled) h += `<div class="sub">${chips('soundOutput', SOUND_OPTS)}${group('soundOutput')}</div>`;
-    h += row(`🔇 ${t.xMute}`, t.xMuteHint, 'x:mute', !!tv.mute?.enabled);
-    h += row(`🖼️ ${t.xPicture}`, t.xPictureHint, 'x:pictureMode', !!tv.pictureMode?.enabled);
-    if (tv.pictureMode?.enabled) h += `<div class="sub">${chips('pictureMode', PIC_OPTS)}${group('pictureMode')}</div>`;
-    h += row(`🌑 ${t.xScreenOff}`, t.xScreenOffHint, 'x:screenOff', !!tv.screenOff?.enabled);
-    h += row(`📡 ${t.xChannels}`, t.xChannelsHint, 'x:channels', !!tv.channels?.enabled);
-    if (tv.channels?.enabled) {
+    const X_TITLE = { soundOutput: 'xSound', mute: 'xMute', pictureMode: 'xPicture', screenOff: 'xScreenOff', channels: 'xChannels', screenSaver: 'xSaver',
+      appSensors: 'xAppSens', playback: 'xPlay', watching: 'xWatch', hdmi: 'xHdmi', keySwitches: 'xKeys', remoteButtons: 'xRemote', backlight: 'xBack', energySaving: 'xEnergy' };
+    const group = (key) => `<div class="field"><label>${t.xGroup}</label><input class="in-x" dir="auto" data-sub="${key}.groupName" value="${esc(tv[key].groupName || '')}" placeholder="${esc(t[X_TITLE[key]])}"></div>`;
+    // a toggle; when it is on, "▾ Settings" opens what belongs to it
+    const xRow = (icon, key, inner) => {
+      const on = !!tv[key]?.enabled;
+      let out = row(`${icon} ${t[X_TITLE[key]]}`, t[`${X_TITLE[key]}Hint`], `x:${key}`, on);
+      if (on) {
+        const opened = openX.has(`${i}:${key}`);
+        out += `<div class="xset" data-act="xFold" data-x="${key}">${opened ? '▾' : (RTL.includes(lang) ? '◂' : '▸')} ${t.settingsArrow}</div>`;
+        if (opened) out += `<div class="sub">${inner ? inner() : ''}${group(key)}</div>`;
+      }
+      return out;
+    };
+    const appsList = () => {
+      const c = appsCache[macKey(tv.mac) || tv.ip];
+      const opts = [...(c?.apps || [])];
+      for (const a of tv.appSensors?.apps || []) if (!opts.some((o) => o.appId === a.appId)) opts.unshift(a);
+      return { opts: opts.sort((x, y) => String(x.name).localeCompare(String(y.name))), c };
+    };
+    h += xRow('🔊', 'soundOutput', () => chips('soundOutput', SOUND_OPTS));
+    h += xRow('🔇', 'mute');
+    h += xRow('🖼️', 'pictureMode', () => chips('pictureMode', PIC_OPTS));
+    h += xRow('🌑', 'screenOff');
+    h += xRow('📡', 'channels', () => {
       const list = tv.channels.list || [];
-      h += `<div class="sub">${list.map((c, j) => `<div class="two">
+      return `${list.map((c, j) => `<div class="two">
           <div class="field"><input class="in-x" dir="auto" data-ch="${j}.name" value="${esc(c.name || '')}" placeholder="${t.chName}"></div>
           <div class="field" style="display:flex;gap:6px"><input class="in-x ltr" inputmode="numeric" data-ch="${j}.number" value="${esc(c.number || '')}" placeholder="${t.chNum}"><button class="btn-x small danger" data-act="delCh" data-j="${j}">✕</button></div></div>`).join('')}
         <button class="btn-x small" data-act="addCh">➕ ${t.chAdd}</button>
         <div class="field" style="margin-top:8px"><label>${t.chMethod}</label><select class="in-x" data-sub="channels.method">
           <option value="keys" ${tv.channels.method !== 'tuner' ? 'selected' : ''}>${t.chKeys}</option>
-          <option value="tuner" ${tv.channels.method === 'tuner' ? 'selected' : ''}>${t.chTuner}</option></select></div>
-        ${group('channels')}</div>`;
-    }
-    h += row(`🖥️ ${t.xSaver}`, t.xSaverHint, 'x:screenSaver', !!tv.screenSaver?.enabled);
+          <option value="tuner" ${tv.channels.method === 'tuner' ? 'selected' : ''}>${t.chTuner}</option></select></div>`;
+    });
+    h += xRow('📺', 'hdmi', () => {
+      const cur = tv.hdmi.inputs || HDMI_DEF.map((x) => ({ ...x }));
+      return `<div class="muted">${t.xPick}</div><div class="chips">${HDMI_DEF.map((d) => {
+        const on = cur.some((x) => (x.id || x) === d.id);
+        return `<span class="chip ${on ? 'own' : ''}" data-act="hdmiPick" data-id="${d.id}">${on ? '✓ ' : ''}${d.name}</span>`;
+      }).join('')}</div>${cur.map((x, j) => `<div class="field"><label>${esc(HDMI_DEF.find((d) => d.id === (x.id || x))?.name || x.id || x)}</label>
+        <input class="in-x" dir="auto" data-hdmi="${j}" value="${esc(x.name && x.name !== HDMI_DEF.find((d) => d.id === x.id)?.name ? x.name : '')}" placeholder="${t.hdmiName}"></div>`).join('')}`;
+    });
+    h += xRow('⌨️', 'keySwitches', () => {
+      const list = tv.keySwitches.list || [];
+      return `${list.map((k, j) => `<div class="rule" style="border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px">
+          <div class="field" style="display:flex;gap:6px"><input class="in-x" dir="auto" data-ks="${j}.name" value="${esc(k.name || '')}" placeholder="${t.chName}">
+            <button class="btn-x small danger" data-act="delKs" data-j="${j}">✕</button></div>
+          <div class="field"><input class="in-x ltr" data-ks="${j}.keys" value="${esc(k.keys || '')}" placeholder="${t.keysPh}"></div></div>`).join('')}
+        <button class="btn-x small" data-act="addKs">➕ ${t.keysAdd}</button>
+        <div class="muted" style="margin-top:6px">${t.afterOnKeysHint}</div>`;
+    });
+    h += xRow('🎮', 'remoteButtons', () => {
+      const cur = tv.remoteButtons.buttons || REMOTE_DEF;
+      return `<div class="muted">${t.xPick}</div><div class="chips">${Object.entries(REMOTE_OPTS).map(([id, n]) => `<span class="chip ${cur.includes(id) ? 'own' : ''}" data-act="rbPick" data-id="${id}">${cur.includes(id) ? '✓ ' : ''}${esc(n[L])}</span>`).join('')}</div>`;
+    });
+    h += xRow('💡', 'backlight');
+    h += xRow('🌿', 'energySaving', () => `<div class="field"><label>${t.energyLevel}</label><select class="in-x" data-sub="energySaving.level">
+        ${[['auto', 'lvAuto'], ['min', 'lvMin'], ['med', 'lvMed'], ['max', 'lvMax'], ['screen_off', 'lvScreenOff']].map(([v, k]) => `<option value="${v}" ${(tv.energySaving.level || 'auto') === v ? 'selected' : ''}>${t[k]}</option>`).join('')}</select></div>`);
+    h += xRow('🎬', 'appSensors', () => {
+      const { opts, c } = appsList();
+      const cur = new Set((tv.appSensors.apps || []).map((a) => a.appId));
+      return `<div class="muted">${t.pickApps}</div><div class="chips">${opts.map((a) => `<span class="chip ${cur.has(a.appId) ? 'own' : ''}" data-act="asPick" data-id="${esc(a.appId)}" data-name="${esc(a.name)}">${cur.has(a.appId) ? '✓ ' : ''}${esc(a.name)}</span>`).join('')}</div>
+        ${!opts.length ? `<div class="muted">${c?.loading ? t.loading : t.appsEmpty}</div>` : ''}`;
+    });
+    h += xRow('⏯️', 'playback');
+    h += xRow('👀', 'watching');
+    h += xRow('🖥️', 'screenSaver');
 
     // details
     h += `<details><summary>⚙️ ${t.details}</summary>
@@ -699,6 +775,83 @@
     return h + `</div></div>`;
   }
 
+
+  // ---------- viewing report (always on) ----------
+  let reports = null;
+  let repOpen = true;
+  let repTv = 'all';
+  let repRange = 'today';
+  async function loadReports() {
+    try { reports = (await homebridge.request('/report')).reports || []; } catch (e) { reports = []; }
+    render();
+  }
+  const dk = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const fmt = (sec) => {
+    const m = Math.round(sec / 60);
+    if (m < 60) return `${m} ${t.m}`;
+    return `${Math.floor(m / 60)} ${t.h}${m % 60 ? ` ${m % 60} ${t.m}` : ''}`;
+  };
+  const tvLabel = (r) => {
+    const tv = cfg.tvs.find((x) => macKey(x.mac) === r.id.toUpperCase() || x.ip === r.id);
+    return (tv && (tv.label || tv.name)) || r.label || r.id;
+  };
+  const nice = (r, appId) => {
+    if (r.names[appId]) return r.names[appId];
+    const m = /hdmi(\d)/i.exec(appId);
+    if (m) return `HDMI ${m[1]}`;
+    if (/livetv/i.test(appId)) return 'Live TV';
+    if (/home|launcher|screensaver/i.test(appId)) return t.other;
+    return appId.split('.').pop();
+  };
+  function reportHtml() {
+    if (reports === null) return '';
+    let h = `<div class="rep"><div class="rep-h" data-act="repToggle"><span style="font-size:20px">📊</span><b>${t.report}</b><span class="muted">${repOpen ? '▾' : (RTL.includes(lang) ? '◂' : '▸')}</span></div>`;
+    if (!repOpen) return h + '</div>';
+    h += `<div class="muted" style="margin:4px 0 8px">${t.reportHint}</div>`;
+    if (!reports.length) return h + `<div class="note" style="color:var(--muted)">${t.noReports}</div></div>`;
+    const tvs = reports.length > 1 ? [['all', t.allTvs], ...reports.map((r) => [r.id, tvLabel(r)])] : reports.map((r) => [r.id, tvLabel(r)]);
+    if (reports.length === 1) repTv = reports[0].id;
+    h += `<div class="chips sel">${tvs.map(([id, n]) => `<span class="chip ${id === repTv ? 'on' : ''}" data-act="repTv" data-id="${esc(id)}">📺 ${esc(n)}</span>`).join('')}</div>`;
+    h += `<div class="chips sel" style="margin-top:6px">${['today', 'yesterday', 'd7', 'd30'].map((k) => `<span class="chip ${k === repRange ? 'on' : ''}" data-act="repRange" data-id="${k}">${t[k]}</span>`).join('')}
+      <span class="chip" data-act="repRefresh">↻ ${t.refresh}</span></div>`;
+    // the days in the range
+    const now = new Date();
+    const count = { today: 1, yesterday: 1, d7: 7, d30: 30 }[repRange];
+    const start = repRange === 'yesterday' ? 1 : 0;
+    const keys = [];
+    for (let k = start + count - 1; k >= start; k--) { const d = new Date(now); d.setDate(d.getDate() - k); keys.push([dk(d), d]); }
+    const chosen = reports.filter((r) => repTv === 'all' || r.id === repTv);
+    let total = 0; const apps = {}; const perDay = keys.map(() => 0);
+    for (const r of chosen) {
+      keys.forEach(([key], n) => {
+        const day = r.days[key]; if (!day) return;
+        total += day.on || 0; perDay[n] += day.on || 0;
+        for (const [id, sec] of Object.entries(day.apps || {})) {
+          const name = nice(r, id);
+          apps[name] = (apps[name] || 0) + sec;
+        }
+      });
+    }
+    if (total < 60) return h + `<div class="muted" style="padding:10px 0">${t.noData}</div></div>`;
+    const list = Object.entries(apps).filter(([, sec]) => sec >= 30).sort((a, b) => b[1] - a[1]);
+    const daysWithData = perDay.filter((x) => x > 0).length || 1;
+    h += `<div class="tiles"><div class="tile"><small>${t.tvOn}</small><b>${fmt(total)}</b></div>
+      <div class="tile"><small>${t.avgDay}</small><b>${fmt(total / (count > 1 ? daysWithData : 1))}</b></div>
+      <div class="tile"><small>${t.topApp}</small><b dir="auto">${esc(list[0]?.[0] || '–')}</b></div></div>`;
+    if (count > 1) {
+      const max = Math.max(...perDay, 1);
+      const names = T[lang].dayNames || T.en.dayNames;
+      h += `<div class="sec">${t.byDay}</div><div class="days">${keys.map(([, d], n) => `<div title="${fmt(perDay[n])}"><i style="height:${Math.round((perDay[n] / max) * 100)}%"></i><small>${count > 7 ? d.getDate() : names[d.getDay()]}</small></div>`).join('')}</div>`;
+    }
+    h += `<div class="sec">${t.byApp}</div>`;
+    const top = list[0]?.[1] || 1;
+    for (const [name, sec] of list.slice(0, 12)) {
+      h += `<div class="bar-row"><div class="bar-top"><span dir="auto">${esc(name)}</span><span>${fmt(sec)} · ${Math.round((sec / total) * 100)}%</span></div>
+        <div class="bar"><i style="width:${Math.max(2, Math.round((sec / top) * 100))}%"></i></div></div>`;
+    }
+    return h + '</div>';
+  }
+
   function render() {
     let h = '';
     h += `<div class="top"><h4>${t.title}</h4>
@@ -715,6 +868,7 @@
       });
       h += `</div>`;
     }
+    h += reportHtml();
     cfg.tvs.forEach((tv, i) => { h += tvCard(tv, i); });
     h += `<div class="muted">${t.saveHint}</div>`;
     app.innerHTML = h;
@@ -794,6 +948,44 @@
         if (next.length) tv[key][field] = next;
         save(); render(); break;
       }
+      case 'repToggle': repOpen = !repOpen; render(); break;
+      case 'repTv': repTv = el.dataset.id; render(); break;
+      case 'repRange': repRange = el.dataset.id; render(); break;
+      case 'repRefresh': loadReports(); break;
+      case 'xFold': {
+        const k = `${i}:${el.dataset.x}`;
+        openX.has(k) ? openX.delete(k) : openX.add(k);
+        if (el.dataset.x === 'appSensors' && openX.has(k)) loadApps(tv);
+        render(); break;
+      }
+      case 'hdmiPick': {
+        const cur = (tv.hdmi.inputs || HDMI_DEF.map((x) => ({ ...x }))).map((x) => (typeof x === 'object' ? x : { id: x }));
+        const id = el.dataset.id;
+        const next = cur.some((x) => x.id === id) ? cur.filter((x) => x.id !== id) : [...cur, { id, name: HDMI_DEF.find((d) => d.id === id).name }];
+        if (next.length) tv.hdmi.inputs = next.sort((a, b) => a.id.localeCompare(b.id));
+        save(); render(); break;
+      }
+      case 'rbPick': {
+        const cur = [...(tv.remoteButtons.buttons || REMOTE_DEF)];
+        const id = el.dataset.id;
+        const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+        if (next.length) tv.remoteButtons.buttons = Object.keys(REMOTE_OPTS).filter((k) => next.includes(k));
+        save(); render(); break;
+      }
+      case 'asPick': {
+        const cur = [...(tv.appSensors.apps || [])];
+        const id = el.dataset.id;
+        tv.appSensors.apps = cur.some((a) => a.appId === id) ? cur.filter((a) => a.appId !== id) : [...cur, { appId: id, name: el.dataset.name }];
+        save(); render(); break;
+      }
+      case 'addKs': tv.keySwitches.list = [...(tv.keySwitches.list || []), { name: '', keys: '' }]; save(); render(); break;
+      case 'delKs': tv.keySwitches.list.splice(Number(el.dataset.j), 1); save(); render(); break;
+      case 'imgMsg': {
+        const j = Number(el.dataset.j);
+        const k = `${i}:${j}`;
+        openImg.has(k) ? openImg.delete(k) : openImg.add(k);
+        render(); break;
+      }
       case 'addRule':
         tv.appRules.rules = [...(tv.appRules.rules || []), { appId: '', minutes: 60 }]; loadApps(tv); save(); render(); break;
       case 'delRule': tv.appRules.rules.splice(Number(el.dataset.j), 1); save(); render(); break;
@@ -863,6 +1055,9 @@
         const key = k.slice(2);
         tv[key] = { ...(tv[key] || {}), enabled: on };
         if (key === 'channels' && on && !(tv.channels.list || []).length) tv.channels.list = [{ name: '', number: '' }];
+        if (on) openX.add(`${i}:${key}`);
+        if (key === 'keySwitches' && on && !(tv.keySwitches.list || []).length) tv.keySwitches.list = [{ name: '', keys: '' }];
+        if (key === 'appSensors' && on) loadApps(tv);
         if (key === 'appRules' && on) { if (!(tv.appRules.rules || []).length) tv.appRules.rules = [{ appId: '', minutes: 60 }]; loadApps(tv); }
       }
       else if (k === 'rulesRename') { if (on) tv.appRules.name = lang === 'he' ? 'הגבלת אפליקציות' : 'App limits'; else delete tv.appRules.name; }
@@ -905,6 +1100,20 @@
       const [obj, key] = (el.dataset.sub || el.dataset.subn).split('.');
       const v = el.dataset.subn ? Number(el.value) : el.value.trim();
       if (el.dataset.subn ? Number.isFinite(v) && v >= 0 : v) tv[obj][key] = v; else if (key !== 'name') delete tv[obj][key];
+    } else if (el.dataset.hdmi !== undefined) {
+      const x = tv.hdmi.inputs?.[Number(el.dataset.hdmi)] || (tv.hdmi.inputs = HDMI_DEF.map((d) => ({ ...d })))[Number(el.dataset.hdmi)];
+      if (x) x.name = el.value.trim() || HDMI_DEF.find((d) => d.id === x.id)?.name || x.id;
+    } else if (el.dataset.ks) {
+      const [j, key] = el.dataset.ks.split('.');
+      const k = tv.keySwitches.list[Number(j)];
+      if (k) k[key] = key === 'keys' ? el.value.trim().toUpperCase() : el.value.trim();
+    } else if (el.dataset.mimg !== undefined) {
+      const j = Number(el.dataset.mimg);
+      const m = tv.notifications[j];
+      if (!msgText(m)) return;
+      const obj = typeof m === 'object' ? { ...m } : { message: m };
+      if (el.value.trim()) obj.image = el.value.trim(); else delete obj.image;
+      tv.notifications[j] = Object.keys(obj).length === 1 ? obj.message : obj;
     } else if (el.dataset.rule) {
       const [j, key] = el.dataset.rule.split('.');
       const r = tv.appRules.rules[Number(j)];
@@ -945,7 +1154,8 @@
       if (tv.appsEnabled !== false) delete tv.appsEnabled;
       if (tv.appRules?.rules) tv.appRules.rules = tv.appRules.rules.filter((r) => r.appId && (r.minutes || (r.from && r.to)));
       if (tv.channels?.list) tv.channels.list = tv.channels.list.filter((c) => String(c.number || '').trim());
-      for (const key of ['soundOutput', 'mute', 'pictureMode', 'screenOff', 'channels', 'screenSaver', 'appRules']) {
+      if (tv.keySwitches?.list) tv.keySwitches.list = tv.keySwitches.list.filter((k) => String(k.keys || '').trim());
+      for (const key of ['soundOutput', 'mute', 'pictureMode', 'screenOff', 'channels', 'screenSaver', 'appRules', 'appSensors', 'playback', 'watching', 'hdmi', 'keySwitches', 'remoteButtons', 'backlight', 'energySaving']) {
         if (tv[key] && !tv[key].enabled && Object.keys(tv[key]).length === 1) delete tv[key];
         if (tv[key] && tv[key].groupName === '') delete tv[key].groupName;
       }
@@ -954,6 +1164,7 @@
   };
 
   render();
+  loadReports();
   for (const i of open) if ((cfg.tvs[i].apps || []).length || cfg.tvs[i].startApp || cfg.tvs[i].afterOn || cfg.tvs[i].appRules?.enabled) loadApps(cfg.tvs[i]);
 })();
 </script>

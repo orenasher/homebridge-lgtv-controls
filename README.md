@@ -60,6 +60,20 @@ LG webOS TVs in Apple Home, in four parts. Each one can be turned on per TV:
 - **Blocked hours**, for example no Netflix between 21:00 and 07:00.
 - One switch in Home ("App limits") turns all the limits on and off, for example from a parent's automation.
 
+**📊 Viewing report (always on).** At the top of the settings screen: how long each TV was on and how long each app was on the screen, for today, yesterday, 7 days or 30 days, with a chart by day. Kept only on your Homebridge computer, for 35 days.
+
+**More switches and sensors (off by default, each in its own group):**
+- 🎬 **A sensor per app:** "detected" while the app is open, for example "Netflix opens → dim the lights".
+- ⏯️ **Playing and paused sensors** (newer webOS), for example "paused → turn a light on".
+- 👀 **Watching sensor:** only while the TV is on with a picture (no screen saver, screen not off).
+- 📺 **A switch per HDMI input**, with your own names (for example PS5). It turns the TV on if needed.
+- ⌨️ **Button sequences as switches**, for example "Sports 1" = `BACK WAIT1 5 0`.
+- 🎮 **Remote buttons as switches:** home, back, OK, play, pause, arrows, channel up/down and more.
+- 💡 **Screen backlight as a dimmer** (0–100).
+- 🌿 **Energy saving switch**, with the level you choose.
+
+**🖼️ A picture next to a message.** In the message list, tap 🖼️ and enter a picture address (`https://…`, for example a camera snapshot address) or a file on the Homebridge computer (for example `/var/lib/homebridge/door.jpg`). PNG or JPG, up to 512 KB. The TV shows it small, next to the message.
+
 **🌐 Settings screen languages:** English (default), Hebrew, French, German, Arabic and Russian.
 
 ### Why another plugin?
@@ -192,6 +206,20 @@ Tested on an LG webOS 4.0 TV.
 - **דקות ביום**, למשל יוטיוב לשעה. כמה דקות לפני שהזמן נגמר מופיעה הודעה, ואז הטלוויזיה חוזרת למסך הבית. אם פותחים שוב את האפליקציה באותו יום, היא נסגרת שוב. הזמן מתחיל מחדש כל יום בחצות.
 - **שעות חסימה**, למשל בלי נטפליקס בין 21:00 ל-07:00.
 - מתג אחד ב-Home ("הגבלת אפליקציות") מפעיל ומבטל את כל ההגבלות, למשל מאוטומציה של ההורים.
+
+**📊 דוח צפייה (תמיד פעיל).** בראש מסך ההגדרות: כמה זמן כל טלוויזיה הייתה דלוקה וכמה זמן כל אפליקציה הייתה על המסך, להיום, אתמול, 7 ימים או 30 ימים, עם גרף לפי יום. נשמר רק במחשב של Homebridge, ל-35 ימים.
+
+**עוד מתגים וחיישנים (כבויים כברירת מחדל, כל אחד בקבוצה נפרדת):**
+- 🎬 **חיישן לכל אפליקציה:** "מזוהה" כשהאפליקציה פתוחה, למשל "Netflix נפתח ← לעמעם את האור".
+- ⏯️ **חיישני הפעלה והשהיה** (webOS חדש), למשל "השהיה ← להדליק אור".
+- 👀 **חיישן "צופים בטלוויזיה":** רק כשהטלוויזיה דלוקה עם תמונה (בלי שומר מסך ובלי מסך כבוי).
+- 📺 **מתג לכל כניסת HDMI**, עם שמות משלכם (למשל PS5). מדליק את הטלוויזיה אם צריך.
+- ⌨️ **רצפי כפתורים כמתגים**, למשל "ספורט 1" = `BACK WAIT1 5 0`.
+- 🎮 **כפתורי שלט כמתגים:** בית, חזרה, אישור, הפעלה, השהיה, חצים, ערוץ הבא/הקודם ועוד.
+- 💡 **תאורת המסך כעמעם** (0–100).
+- 🌿 **מתג חיסכון באנרגיה**, ברמה שבוחרים.
+
+**🖼️ תמונה ליד הודעה.** ברשימת ההודעות לוחצים 🖼️ וכותבים כתובת תמונה (`https://…`, למשל כתובת snapshot של מצלמה) או קובץ במחשב של Homebridge (למשל `/var/lib/homebridge/door.jpg`). PNG או JPG, עד 512KB. הטלוויזיה מציגה אותה קטנה ליד ההודעה.
 
 **🌐 שפות במסך ההגדרות:** אנגלית (ברירת מחדל), עברית, צרפתית, גרמנית, ערבית ורוסית.
 

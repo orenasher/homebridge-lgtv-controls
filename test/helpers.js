@@ -65,6 +65,9 @@ export class FakeTv {
     this.alertPayloads = [];
     this.soundOutput = 'tv_speaker';
     this.pictureMode = 'standard';
+    this.picture = { backlight: 80, energySaving: 'off' };
+    this.playState = 'playing';
+    this.toastPayloads = [];
     this.channels = [];
     this.screenCalls = [];
     this.launchPoints = [{ appId: 'netflix', name: 'Netflix' }, { appId: 'youtube.leanback.v4', name: 'YouTube' }];
@@ -139,7 +142,7 @@ export class FakeTv {
       return;
     }
     const subs = this.subs.get(socket);
-    if (type === 'subscribe' && uri.endsWith('getForegroundAppInfo')) {
+    if (type === 'subscribe' && uri === 'ssap://com.webos.applicationManager/getForegroundAppInfo') {
       subs.fg = id;
       const extra = this.bigLaunchList ? { padding: 'x'.repeat(70000) } : {};
       this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, appId: this.appId, ...extra } });
@@ -190,7 +193,10 @@ export class FakeTv {
       // closing runs the alert's onclose luna:// call
       const alert = this.alertPayloads[Number(String(payload.alertId).slice(1)) - 1];
       if (alert?.onclose?.uri === 'luna://com.webos.settingsservice/setSystemSettings') {
-        this.setPicture(alert.onclose.params.settings.pictureMode);
+        const set = alert.onclose.params.settings;
+        if (set.pictureMode) this.pictureMode = set.pictureMode;
+        Object.assign(this.picture, set);
+        this.setPicture(this.pictureMode);
       }
       if (String(alert?.onclose?.uri || '').startsWith('luna://com.webos.service.tvpower/power/')) {
         this.screenCalls.push(`luna:${alert.onclose.uri.split('/').pop()}`);
@@ -200,6 +206,7 @@ export class FakeTv {
     }
     if (type === 'request' && uri === 'ssap://system.notifications/createToast') {
       this.toasts.push(payload.message);
+      this.toastPayloads.push(payload);
       this._send(socket, { type: 'response', id, payload: { returnValue: true, toastId: '1' } });
       return;
     }
@@ -226,7 +233,12 @@ export class FakeTv {
     }
     if (type === 'subscribe' && uri === 'ssap://settings/getSystemSettings' && payload?.category === 'picture') {
       subs.picture = id;
-      this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, settings: { pictureMode: this.pictureMode } } });
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, settings: this._pictureSettings() } });
+      return;
+    }
+    if (type === 'subscribe' && uri === 'ssap://com.webos.media/getForegroundAppInfo') {
+      subs.media = id;
+      this._send(socket, { type: 'response', id, payload: { returnValue: true, subscribed: true, foregroundAppInfo: [{ appId: this.appId, playState: this.playState }] } });
       return;
     }
     if (type === 'request' && uri === 'ssap://tv/openChannel') {
@@ -267,10 +279,21 @@ export class FakeTv {
     }
   }
 
+  _pictureSettings() {
+    return { pictureMode: this.pictureMode, backlight: String(this.picture.backlight), energySaving: this.picture.energySaving };
+  }
+
   setPicture(mode) {
     this.pictureMode = mode;
     for (const [socket, s] of this.subs) {
-      if (s.picture) this._send(socket, { type: 'response', id: s.picture, payload: { returnValue: true, settings: { pictureMode: mode } } });
+      if (s.picture) this._send(socket, { type: 'response', id: s.picture, payload: { returnValue: true, settings: this._pictureSettings() } });
+    }
+  }
+
+  setPlayState(state) {
+    this.playState = state;
+    for (const [socket, s] of this.subs) {
+      if (s.media) this._send(socket, { type: 'response', id: s.media, payload: { returnValue: true, foregroundAppInfo: [{ appId: this.appId, playState: state }] } });
     }
   }
 

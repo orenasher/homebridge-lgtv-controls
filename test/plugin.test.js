@@ -975,3 +975,128 @@ test('app blocked hours, and the switch turns the rules off', async () => {
     await tv.stop();
   }
 });
+
+// ---------- sensors, HDMI, buttons, backlight, energy, pictures, report ----------
+
+test('app sensors, playing/paused and watching sensors', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: {
+    appSensors: { enabled: true, apps: [{ appId: 'netflix', name: 'Netflix' }] },
+    playback: { enabled: true }, watching: { enabled: true },
+  } });
+  const dev = platform.tvs[0];
+  const occ = (role, sub) => extraAcc(api, role).getServiceById(api.hap.Service.OccupancySensor, sub).getCharacteristic(api.hap.Characteristic.OccupancyDetected);
+  try {
+    await waitFor(() => dev.client.isOn);
+    tv.setApp('netflix');
+    await waitFor(() => occ('appSensors', 'appSensor:netflix').value === 1);
+    await waitFor(() => occ('playback', 'playing').value === 1);
+    tv.setPlayState('paused');
+    await waitFor(() => occ('playback', 'paused').value === 1 && occ('playback', 'playing').value === 0);
+    assert.equal(occ('watching', 'watching').getter(), 1);
+    tv.setPower('Screen Saver');
+    await waitFor(() => occ('watching', 'watching').value === 0);
+    tv.setPower('Active');
+    tv.setApp('youtube.leanback.v4');
+    await waitFor(() => occ('appSensors', 'appSensor:netflix').value === 0);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('HDMI switches, button sequences and remote buttons', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: {
+    hdmi: { enabled: true, inputs: [{ id: 'com.webos.app.hdmi1', name: 'PS5' }, 'com.webos.app.hdmi2'] },
+    keySwitches: { enabled: true, list: [{ name: 'ספורט 1', keys: 'BACK 5 0' }, { name: 'bad', keys: '' }] },
+    remoteButtons: { enabled: true, buttons: ['HOME', 'CHANNELUP', 'NOPE'] },
+  } });
+  const dev = platform.tvs[0];
+  try {
+    const hdmi = extraAcc(api, 'hdmi');
+    assert.equal(hdmi.getServiceById(api.hap.Service.Switch, 'hdmi:com.webos.app.hdmi1').displayName, 'PS5');
+    assert.equal(hdmi.getServiceById(api.hap.Service.Switch, 'hdmi:com.webos.app.hdmi2').displayName, 'HDMI 2');
+    await waitFor(() => dev.client.isOn);
+    await sw(api, hdmi, 'hdmi:com.webos.app.hdmi1').setter(true);
+    await waitFor(() => tv.launches.includes('com.webos.app.hdmi1'));
+    await waitFor(() => sw(api, hdmi, 'hdmi:com.webos.app.hdmi1').value === true);
+    const keys = extraAcc(api, 'keySwitches');
+    assert.equal(keys.services.filter((s) => String(s.subtype).startsWith('keys:')).length, 1);
+    await sw(api, keys, 'keys:0').setter(true);
+    await waitFor(() => tv.buttons.join(',') === 'BACK,5,0', 5000);
+    const remote = extraAcc(api, 'remoteButtons');
+    assert.equal(remote.services.filter((s) => String(s.subtype).startsWith('button:')).length, 2);
+    await sw(api, remote, 'button:CHANNELUP').setter(true);
+    await waitFor(() => tv.buttons.at(-1) === 'CHANNELUP');
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('backlight dimmer and energy saving switch', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { api, platform } = setup({ tv, apps: [], extra: { backlight: { enabled: true }, energySaving: { enabled: true, level: 'max' } } });
+  const dev = platform.tvs[0];
+  try {
+    await waitFor(() => dev.client.backlight === 80);
+    const bulb = extraAcc(api, 'backlight').getServiceById(api.hap.Service.Lightbulb, 'backlight');
+    assert.equal(bulb.getCharacteristic(api.hap.Characteristic.Brightness).getter(), 80);
+    await bulb.getCharacteristic(api.hap.Characteristic.Brightness).setter(30);
+    await waitFor(() => tv.picture.backlight === 30, 3000);
+    const energy = extraAcc(api, 'energySaving');
+    assert.equal(await sw(api, energy, 'energySaving').getter(), false);
+    await sw(api, energy, 'energySaving').setter(true);
+    await waitFor(() => tv.picture.energySaving === 'max');
+    await waitFor(() => sw(api, energy, 'energySaving').value === true);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('a message with a picture', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const img = path.join(os.tmpdir(), `lgtv-${process.pid}.png`);
+  fs.writeFileSync(img, Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a6a50000000049454e44ae426082', 'hex'));
+  const { api, platform } = setup({ tv, apps: [], extra: { notificationsMode: 'separate', notifications: [{ message: 'מישהו בדלת', image: img }, { message: 'bad', image: '/nope.png' }] } });
+  const dev = platform.tvs[0];
+  try {
+    const acc = api.registered.find((a) => a.context.lgtv?.role === 'notifications');
+    await waitFor(() => dev.client.isOn);
+    await sw(api, acc, 'notify:0').setter(true);
+    await waitFor(() => tv.toastPayloads.some((p) => p.message === 'מישהו בדלת' && p.iconExtension === 'png' && p.iconData));
+    await sw(api, acc, 'notify:1').setter(true);
+    await waitFor(() => tv.toastPayloads.some((p) => p.message === 'bad' && !p.iconData));
+  } finally {
+    fs.rmSync(img, { force: true });
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
+
+test('viewing report counts TV time and app time per day', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const { platform, storage } = setup({ tv, apps: [], extra: { reportTickMs: 100 } });
+  const dev = platform.tvs[0];
+  try {
+    await waitFor(() => dev.client.isOn);
+    tv.setApp('netflix');
+    await sleep(1200);
+    dev.report.tick(true);
+    const file = path.join(storage, '.lgtvControls', fs.readdirSync(path.join(storage, '.lgtvControls')).find((f) => f.startsWith('report_')));
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const day = Object.values(data.days)[0];
+    assert.ok(day.on >= 1, `on ${day.on}`);
+    assert.ok(day.apps.netflix >= 0.8, `netflix ${day.apps.netflix}`);
+  } finally {
+    platform.tvs.forEach((t) => t.client.stop());
+    await tv.stop();
+  }
+});
