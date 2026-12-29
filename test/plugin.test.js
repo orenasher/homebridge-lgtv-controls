@@ -613,3 +613,37 @@ test('button templates with a pause, and volume at power on', async () => {
     await tv.stop();
   }
 });
+
+test('a wrong TV address does not stop Homebridge', async () => {
+  const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'hb-'));
+  const api = fakeApi(storage);
+  const log = fakeLog();
+  const platform = new LGTVControlsPlatform(log, {
+    platform: 'LGTVControls',
+    tvs: [{ name: 'Bad', ip: '10.0.0.1 /x', mac: MAC }, { name: 'Bad2', ip: 'http://[zz', mac: MAC }],
+  }, api);
+  api.emit('didFinishLaunching');
+  await sleep(100);
+  assert.equal(platform.tvs.length, 0);
+  assert.ok(log.lines.some((l) => l.startsWith('error:') && l.includes('not valid')));
+  // the WebSocket client itself also reports a bad URL as an error, not a throw
+  const { default: WebSocketClient } = await import('../lib/WebSocketClient.js');
+  const ws = new WebSocketClient('ws://bad host:3000');
+  const err = await new Promise((resolve) => { ws.on('error', resolve); ws.connect(); });
+  assert.match(err.message, /Invalid TV address/);
+});
+
+test('max inputs stays inside the HomeKit limit of 100 services', async () => {
+  const tv = new FakeTv();
+  await tv.start();
+  const notifications = Array.from({ length: 30 }, (_, i) => `הודעה ${i + 1}`);
+  const { api, log, platform } = setup({ tv, apps: APPS, extra: { tvAccessory: true, inputsLimit: 100, volume: 'inside', notificationsMode: 'inside', notifications } });
+  try {
+    const acc = api.external[0];
+    assert.ok(acc.services.length <= 100, `services: ${acc.services.length}`);
+    assert.ok(log.lines.some((l) => l.includes('100 services')));
+  } finally {
+    platform.tvs.forEach((d) => d.client.stop());
+    await tv.stop();
+  }
+});

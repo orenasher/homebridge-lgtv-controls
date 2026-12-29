@@ -219,8 +219,8 @@
               "type": "integer",
               "default": 45,
               "minimum": 1,
-              "maximum": 100,
-              "description": "Keep the number homebridge-webos-tv used (inputSourcesLimit). / השאר את המספר שהיה בפלאגין הישן."
+              "maximum": 95,
+              "description": "Keep the number homebridge-webos-tv used (inputSourcesLimit). Up to 95 (HomeKit limit). / השאר את המספר שהיה בפלאגין הישן. עד 95 (מגבלת HomeKit)."
             },
             "legacyPrefsDir": {
               "title": "homebridge-webos-tv data folder (migration)",

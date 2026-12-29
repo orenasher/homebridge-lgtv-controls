@@ -401,7 +401,7 @@
         <option value="true" ${tv.ssl === 'true' ? 'selected' : ''}>${t.always}</option>
         <option value="false" ${tv.ssl === 'false' ? 'selected' : ''}>${t.never}</option></select></div>
       <div class="field"><label>${t.wake}</label><input class="in-x" type="number" min="5" max="120" data-n="wakeTimeout" value="${esc(tv.wakeTimeout ?? 30)}"></div>
-      <div class="field"><label>${t.inputs}</label><input class="in-x" type="number" min="1" max="100" data-n="inputsLimit" value="${esc(tv.inputsLimit ?? 45)}"></div>
+      <div class="field"><label>${t.inputs}</label><input class="in-x" type="number" min="1" max="95" data-n="inputsLimit" value="${esc(tv.inputsLimit ?? 45)}"></div>
       <div class="field"><label>${t.keyFile}</label><input class="in-x ltr" data-f="keyFile" value="${esc(tv.keyFile || '')}"></div>
       <button class="btn-x small danger" data-act="removeTv">🗑 ${t.remove}</button>
     </details>`;

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.2 (2026-12-29)
+
+### What's new
+- 🛡️ **A wrong TV address no longer stops Homebridge.** A TV with an invalid IP address is skipped, and the log says which address to fix.
+- 🧮 **"Max inputs" now goes up to 95.** HomeKit allows 100 services on one accessory. If the inputs, volume and messages inside the TV accessory would go over that, the plugin lowers the number by itself and writes a warning in the log instead of stopping Homebridge.
+
+### מה חדש
+- 🛡️ **כתובת טלוויזיה שגויה כבר לא עוצרת את Homebridge.** טלוויזיה עם כתובת IP לא תקינה מדולגת, והלוג אומר איזו כתובת לתקן.
+- 🧮 **"מספר מקורות מרבי" עכשיו עד 95.** HomeKit מאפשר עד 100 שירותים באביזר אחד. אם המקורות, עוצמת הקול וההודעות בתוך אביזר הטלוויזיה היו עוברים את המספר הזה, הפלאגין מוריד את המספר לבד וכותב אזהרה בלוג, במקום לעצור את Homebridge.
+
 ## 2.9.1 (2026-12-12)
 
 ### What's new
