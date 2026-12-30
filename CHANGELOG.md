@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.12.3 (2026-12-30)
+
+### What's new
+- ✅ **Apple Home shows what really happened** – when mute, volume or backlight could not be changed, Home goes back to the real state. Sound output and picture mode follow what the TV reports.
+- 📺 **Channels, HDMI and button sequences** are no longer sent when the TV did not turn on in time; the log says so.
+- 💡 **Backlight** keeps the last known level, also after a restart.
+- 🛡️ A mistake in the settings can no longer stop Homebridge from starting.
+
+### מה חדש
+- ✅ **אפליקציית הבית מציגה מה שקרה באמת** – כשהשתקה, עוצמת קול או תאורת מסך לא השתנו, הבית חוזר למצב האמיתי. יציאת הקול ומצב התמונה מוצגים לפי מה שהטלוויזיה מדווחת.
+- 📺 **ערוצים, HDMI ורצפי כפתורים** כבר לא נשלחים אם הטלוויזיה לא נדלקה בזמן, והלוג מציין זאת.
+- 💡 **תאורת המסך** זוכרת את הרמה הידועה האחרונה, גם אחרי הפעלה מחדש.
+- 🛡️ טעות בהגדרות כבר לא יכולה למנוע מ-Homebridge לעלות.
+
 ## 2.12.2 (2026-12-30)
 
 ### What's new
