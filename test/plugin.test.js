@@ -6,6 +6,7 @@ import path from 'node:path';
 import register from '../index.js';
 import { LGTVControlsPlatform, sanitizeName } from '../lib/platform.js';
 import { inWindow } from '../lib/Timers.js';
+import { loadImage, imageSource, imageError } from '../lib/WebOsClient.js';
 import { FakeTv, fakeApi, fakeLog, waitFor, sleep } from './helpers.js';
 
 const MAC = 'A8:23:FE:5C:D9:26';
@@ -1098,5 +1099,25 @@ test('viewing report counts TV time and app time per day', async () => {
   } finally {
     platform.tvs.forEach((t) => t.client.stop());
     await tv.stop();
+  }
+});
+
+test('a picture that fails to load never shows a password, key or path in the log', async () => {
+  const cases = [
+    ['http://admin:s3cret@192.168.1.20/snap.jpg', '192.168.1.20'],
+    ['http://127.0.0.1:9/snap.jpg?user=admin&password=s3cret', '127.0.0.1'],
+    ['http://admin:s3cret@/snap.jpg', 'the given address'],
+    ['http://admin:s3cret@192.168.1.20:99999/snap.jpg', 'the given address'],
+    ['admin:s3cret@192.168.1.20/snap.jpg', 'the given address'],
+    ['rtsp://admin:s3cret@192.168.1.20/live', '192.168.1.20'],
+    ['192.168.1.20/snap.jpg?password=s3cret', 'the given address'],
+    ['/home/s3cret/admin/nope.png', 'the file "nope.png"'],
+  ];
+  for (const [src, where] of cases) {
+    assert.equal(imageSource(src), where, src);
+    const err = await loadImage(src).then(() => null, (e) => e);
+    assert.ok(err, src);
+    assert.doesNotMatch(imageError(err), /s3cret|admin/, src);
+    assert.ok(imageError(err).length > 3, src);
   }
 });

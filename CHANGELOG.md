@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.4 (2026-12-30)
+
+### What's new
+- 🔒 **Camera passwords stay out of the log** – when the picture of a TV message could not be loaded, its full address was written to the log, with any password or key in it. Now the log shows only the camera's address on the network (for example 192.168.1.20) and the reason.
+
+### מה חדש
+- 🔒 **סיסמאות של מצלמות לא מופיעות בלוג** – כשתמונה של הודעה לטלוויזיה לא נטענה, הכתובת המלאה שלה נכתבה בלוג, כולל סיסמה או מפתח אם היו בה. עכשיו הלוג מציג רק את כתובת המצלמה ברשת (למשל 192.168.1.20) ואת הסיבה.
+
 ## 2.12.3 (2026-12-30)
 
 ### What's new
